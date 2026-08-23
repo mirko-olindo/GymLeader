@@ -153,7 +153,10 @@ enum __attribute__((packed)) Stat
 #define MAX_GIFT_RIBBON 64
 
 #define MIN_LEVEL 1
-#define MAX_LEVEL 100
+// OLTRE IL CENTO. L'esperienza sta in un campo a bit: allargato da 21 a 24
+// (i tre bit accanto erano inutilizzati) ci sta comodamente fino al 130.
+// Ci fermiamo a 120, con margine.
+#define MAX_LEVEL 120
 
 #define MAX_DYNAMAX_LEVEL 10
 

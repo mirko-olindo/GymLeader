@@ -764,7 +764,7 @@ UNUSED static const struct BoxPokemon sBoxPokemonConstantsFit =
     },
 };
 
-STATIC_ASSERT(MAX_LEVEL <= 100, PokemonSubstruct0_experience_PotentiallyTooSmall); // Maximum of ~2 million exp.
+STATIC_ASSERT(MAX_LEVEL <= 130, PokemonSubstruct0_experience_PotentiallyTooSmall); // 24 bit: fino a ~16 milioni di exp.
 
 static u32 CompressStatus(u32 status)
 {

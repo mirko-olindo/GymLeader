@@ -133,9 +133,8 @@ struct PokemonSubstruct0
     enum Type teraType:5; // 30 types.
     u16 heldItem:10; // 1023 items.
     u16 unused_02:6;
-    u32 experience:21;
+    u32 experience:24;   // era 21: i tre bit in piu' servono oltre il livello 100
     u32 nickname11:8; // 11th character of nickname.
-    u32 unused_04:3;
     u8 ppBonuses;
     u8 friendship;
     u16 pokeball:6; // 63 balls.

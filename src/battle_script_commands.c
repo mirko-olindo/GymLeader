@@ -7,6 +7,7 @@
 #include "battle_ai_record.h"
 #include "battle_ai_util.h"
 #include "battle_scripts.h"
+#include "config/palestra.h"
 #include "battle_switch_in.h"
 #include "battle_environment.h"
 #include "battle_z_move.h"
@@ -3930,6 +3931,11 @@ static void Cmd_getexp(void)
 
             if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                 calculatedExp = (calculatedExp * 150) / 100;
+
+            // Il capopalestra non gira per l'erba alta: fa cinque lotte al
+            // giorno e basta. Se ognuna vale come una qualsiasi, non si sale
+            // mai. Vedi ESPERIENZA_PER in config/palestra.h.
+            calculatedExp *= ESPERIENZA_PER;
 
             if (GetConfig(B_SPLIT_EXP) < GEN_6)
             {

@@ -32,6 +32,10 @@
 #define LIVELLO_BASE          5    // livello degli sfidanti al primo giorno
 #define LIVELLO_PER_SETTIMANA 3    // di quanto sale il pavimento ogni settimana
 // IL TORNEO: l'invito arriva quando il tuo piu' forte tocca questo livello.
+// Qui non si gira per l'erba alta a livellare: si combatte cinque volte al
+// giorno e basta. Quindi ogni lotta deve pesare.
+#define ESPERIENZA_PER       4   // quante volte l'esperienza normale
+
 #define LIVELLO_TORNEO      40
 #define BONUS_TORNEO         6   // quanto sono sopra di te i capipalestra
 #define BONUS_PROMOZIONE     8   // quanto salgono gli sfidanti dopo il torneo

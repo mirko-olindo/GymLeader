@@ -197,6 +197,28 @@ Palestra_EventScript_Registro::
 	releaseall
 	end
 
+@ --- LA PAUSA fra un incontro e l'altro ---
+@ Come alla Torre Lotta: si tira il fiato, si mette in ordine la
+@ squadra, si salva. Restituisce 1 se vuoi continuare subito.
+Palestra_EventScript_Pausa::
+	msgbox Palestra_Text_Pausa, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Palestra_EventScript_PausaAvanti
+	msgbox Palestra_Text_TiFermi, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PausaSenzaSalvare
+	call Common_EventScript_SaveGame
+Palestra_EventScript_PausaSenzaSalvare::
+	msgbox Palestra_Text_QuandoVuoi, MSGBOX_DEFAULT
+	closemessage
+@ La fila resta dov'e': quando riprendi posto ricomincia da qui.
+	setvar VAR_FASE, 0
+	setvar VAR_RESULT, 0
+	return
+
+Palestra_EventScript_PausaAvanti::
+	closemessage
+	setvar VAR_RESULT, 1
+	return
+
 @ --- la giornata si chiude da sola quando la fila e' finita ---
 @ Cinque sfide e basta: non c'e' niente da decidere, e non ha senso
 @ farti attraversare la sala per dirlo al funzionario.
@@ -378,6 +400,17 @@ Palestra_Text_ApriPorta:
 Palestra_Text_FilaFinita:
 	.string "Non c'e' piu' nessuno in fila.\p"
 	.string "Per oggi hai finito.$"
+
+Palestra_Text_Pausa:
+	.string "Un altro sta gia' salendo.\p"
+	.string "Vuoi andare avanti, o ti fermi\nun attimo?$"
+
+Palestra_Text_TiFermi:
+	.string "Vuoi salvare?$"
+
+Palestra_Text_QuandoVuoi:
+	.string "Prenditi il tempo che ti serve.\p"
+	.string "Quando torni al tuo posto,\nfaccio salire il prossimo.$"
 
 Palestra_Text_Cura:
 	.string "Un attimo, che li rimetto in sesto.$"

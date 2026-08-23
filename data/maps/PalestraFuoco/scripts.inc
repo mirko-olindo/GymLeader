@@ -25,7 +25,8 @@ PalestraFuoco_EventScript_Funzionario::
 PalestraFuoco_EventScript_Apertura::
 	lockall
 	call Inizio_EventScript_ApreBottega
-	delay 30
+	setvar VAR_FASE, 1
+	delay 12
 	applymovement 6, PalestraFuoco_Mov_FunzionarioVieni
 	waitmovement 0
 	applymovement LOCALID_PLAYER, PalestraFuoco_Mov_GuardaFunzionario
@@ -35,16 +36,23 @@ PalestraFuoco_EventScript_Apertura::
 	applymovement 6, PalestraFuoco_Mov_FunzionarioTorna
 	waitmovement 0
 	msgbox Inizio_Text_Aperta, MSGBOX_DEFAULT
+	goto_if_ne VAR_FASE, 1, PalestraFuoco_EventScript_AperturaInPausa
 	call Palestra_EventScript_ChiudeDaSola
+PalestraFuoco_EventScript_AperturaInPausa::
 	releaseall
 	end
 
 @ I giorni dopo: basta prendere posto e la fila comincia.
 PalestraFuoco_EventScript_Ricevi::
 	lockall
+@ 1 = giornata in corso. La pausa lo rimette a 0, e la fila si
+@ ferma da sola invece di scorrere fino in fondo.
+	setvar VAR_FASE, 1
 	msgbox Palestra_Text_ApriPorta, MSGBOX_DEFAULT
 	call PalestraFuoco_EventScript_Fila
+	goto_if_ne VAR_FASE, 1, PalestraFuoco_EventScript_InPausa
 	call Palestra_EventScript_ChiudeDaSola
+PalestraFuoco_EventScript_InPausa::
 	releaseall
 	end
 
@@ -57,6 +65,7 @@ PalestraFuoco_EventScript_Fila::
 	return
 
 PalestraFuoco_EventScript_Fila0::
+	goto_if_ne VAR_FASE, 1, PalestraFuoco_EventScript_Fila0Fine
 	goto_if_set FLAG_SFIDANTE_0, PalestraFuoco_EventScript_Fila0Fine
 	addobject 1
 	applymovement 1, PalestraFuoco_Mov_Sfidante0Sale
@@ -69,10 +78,13 @@ PalestraFuoco_EventScript_Fila0::
 	removeobject 1
 	setflag FLAG_SFIDANTE_0
 	call Palestra_EventScript_Infermiera
+@ e ora: si continua o ci si ferma un attimo?
+	call Palestra_EventScript_Pausa
 PalestraFuoco_EventScript_Fila0Fine::
 	return
 
 PalestraFuoco_EventScript_Fila1::
+	goto_if_ne VAR_FASE, 1, PalestraFuoco_EventScript_Fila1Fine
 	goto_if_set FLAG_SFIDANTE_1, PalestraFuoco_EventScript_Fila1Fine
 	addobject 2
 	applymovement 2, PalestraFuoco_Mov_Sfidante1Sale
@@ -85,10 +97,13 @@ PalestraFuoco_EventScript_Fila1::
 	removeobject 2
 	setflag FLAG_SFIDANTE_1
 	call Palestra_EventScript_Infermiera
+@ e ora: si continua o ci si ferma un attimo?
+	call Palestra_EventScript_Pausa
 PalestraFuoco_EventScript_Fila1Fine::
 	return
 
 PalestraFuoco_EventScript_Fila2::
+	goto_if_ne VAR_FASE, 1, PalestraFuoco_EventScript_Fila2Fine
 	goto_if_set FLAG_SFIDANTE_2, PalestraFuoco_EventScript_Fila2Fine
 	addobject 3
 	applymovement 3, PalestraFuoco_Mov_Sfidante2Sale
@@ -101,10 +116,13 @@ PalestraFuoco_EventScript_Fila2::
 	removeobject 3
 	setflag FLAG_SFIDANTE_2
 	call Palestra_EventScript_Infermiera
+@ e ora: si continua o ci si ferma un attimo?
+	call Palestra_EventScript_Pausa
 PalestraFuoco_EventScript_Fila2Fine::
 	return
 
 PalestraFuoco_EventScript_Fila3::
+	goto_if_ne VAR_FASE, 1, PalestraFuoco_EventScript_Fila3Fine
 	goto_if_set FLAG_SFIDANTE_3, PalestraFuoco_EventScript_Fila3Fine
 	addobject 4
 	applymovement 4, PalestraFuoco_Mov_Sfidante3Sale
@@ -117,10 +135,13 @@ PalestraFuoco_EventScript_Fila3::
 	removeobject 4
 	setflag FLAG_SFIDANTE_3
 	call Palestra_EventScript_Infermiera
+@ e ora: si continua o ci si ferma un attimo?
+	call Palestra_EventScript_Pausa
 PalestraFuoco_EventScript_Fila3Fine::
 	return
 
 PalestraFuoco_EventScript_Fila4::
+	goto_if_ne VAR_FASE, 1, PalestraFuoco_EventScript_Fila4Fine
 	goto_if_set FLAG_SFIDANTE_4, PalestraFuoco_EventScript_Fila4Fine
 	addobject 5
 	applymovement 5, PalestraFuoco_Mov_Sfidante4Sale
@@ -133,6 +154,8 @@ PalestraFuoco_EventScript_Fila4::
 	removeobject 5
 	setflag FLAG_SFIDANTE_4
 	call Palestra_EventScript_Infermiera
+@ e ora: si continua o ci si ferma un attimo?
+	call Palestra_EventScript_Pausa
 PalestraFuoco_EventScript_Fila4Fine::
 	return
 

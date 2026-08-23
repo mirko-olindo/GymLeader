@@ -74,7 +74,6 @@ Comments can be added as C comment blocks
 
 /*Comments can also be on a single line*/
 
-
 === TRAINER_NONE ===
 Name:
 Class: Pkmn Trainer 1
@@ -16887,11 +16886,11 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Zigzagoon
+Rookidee
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Wingull
+Yamper
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16904,11 +16903,11 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Poochyena
+Shinx
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Taillow
+Fletchling
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16921,15 +16920,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Wurmple
+Grubbin
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Nincada
+Blipbug
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Shroomish
+Sewaddle
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16942,11 +16941,11 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Lotad
+Bounsweet
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Marill
+Skiddo
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16959,11 +16958,11 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Geodude
+Roggenrola
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Aron
+Rockruff
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16976,11 +16975,11 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Skitty
+Espurr
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Roselia
+Cutiefly
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16993,15 +16992,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Magikarp
+Chewtle
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Tentacool
+Wimpod
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Carvanha
+Arrokuda
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17014,11 +17013,11 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Duskull
+Litwick
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Shuppet
+Phantump
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17031,11 +17030,11 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Electrike
+Toxel
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Voltorb
+Blitzle
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17048,11 +17047,11 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Whismur
+Furfrou
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Skitty
+Purrloin
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17065,11 +17064,11 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Delcatty
+Stufful
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Pelipper
+Munna
 Level: 6
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17082,11 +17081,11 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Taillow
+Starly
 Level: 5
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Swellow
+Corvisquire
 Level: 7
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17099,15 +17098,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Swellow
+Lucario
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Manectric
+Hydreigon
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Linoone
+Dragapult
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17120,15 +17119,15 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Roselia
+Lilligant
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Breloom
+Rillaboom
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Sceptile
+Ferrothorn
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17141,15 +17140,15 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Kadabra
+Gardevoir
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Kirlia
+Reuniclus
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Medicham
+Hatterene
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17162,15 +17161,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Mightyena
+Bisharp
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Sableye
+Grimmsnarl
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Absol
+Hydreigon
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17183,15 +17182,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Vibrava
+Haxorus
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Shelgon
+Goodra
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Altaria
+Dragapult
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17204,15 +17203,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Machoke
+Conkeldurr
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Hariyama
+Lucario
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Breloom
+Falinks
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17225,15 +17224,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Swellow
+Corviknight
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Pelipper
+Talonflame
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Altaria
+Togekiss
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17246,15 +17245,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Sandslash
+Excadrill
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Trapinch
+Mudsdale
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Swampert
+Garchomp
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17267,15 +17266,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Graveler
+Gigalith
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Lairon
+Tyranitar
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Nosepass
+Coalossal
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17288,15 +17287,15 @@ Music: Male
 Double Battle: Yes
 AI: Basic Trainer
 
-Ninjask
+Volcarona
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Beautifly
+Scizor
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Heracross
+Golisopod
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17309,15 +17308,15 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Gloom
+Toxapex
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Muk
+Salazzle
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Crobat
+Dragalge
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17330,15 +17329,15 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Sneasel
+Weavile
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Dewgong
+Froslass
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Glalie
+Baxcalibur
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17351,15 +17350,15 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-Linoone
+Obstagoon
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Kecleon
+Bewear
 Level: 8
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Slaking
+Snorlax
 Level: 9
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
