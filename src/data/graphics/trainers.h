@@ -47,6 +47,9 @@ const u32 gTrainerFrontPic_AquaLeaderArchie[] = INCGFX_U32("graphics/trainers/fr
 const u16 gTrainerPalette_AquaLeaderArchie[] = INCGFX_U16("graphics/trainers/front_pics/aqua_leader_archie.png", ".gbapal");
 
 const u32 gTrainerFrontPic_HexManiac[] = INCGFX_U32("graphics/trainers/front_pics/hex_maniac.png", ".4bpp.smol");
+// JUSTINA, la prima Elite. Per cambiarle la faccia basta sovrascrivere il png.
+const u32 gTrainerFrontPic_Justina[] = INCGFX_U32("graphics/trainers/front_pics/justina.png", ".4bpp.smol");
+const u16 gTrainerPalette_Justina[] = INCGFX_U16("graphics/trainers/front_pics/justina.png", ".gbapal");
 const u16 gTrainerPalette_HexManiac[] = INCGFX_U16("graphics/trainers/front_pics/hex_maniac.png", ".gbapal");
 
 const u32 gTrainerFrontPic_AromaLady[] = INCGFX_U32("graphics/trainers/front_pics/aroma_lady.png", ".4bpp.smol");
@@ -1225,5 +1228,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PAINTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    },
+    [TRAINER_PIC_JUSTINA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Justina, gTrainerPalette_Justina),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_Hoenn),
     },
 };

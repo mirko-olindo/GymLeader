@@ -56,7 +56,14 @@ u16 SorteggiaElite(void)
     if (quanti == 0)
         return FALSE;
 
-    scelto = chiusi[Random() % quanti];
+    // LA PRIMA E' SEMPRE JUSTINA. Finche' non hai aperto nemmeno un tipo,
+    // l'Elite che arriva e' quella del Buio: una faccia che si ricorda, e un
+    // muro che insegna subito che gli Elite non si abbattono a spallate.
+    // Dalla seconda in poi si sorteggia.
+    if (quanti == TIPI_DA_APRIRE && !FlagGet(sFlagTipo[ELITE_BUIO]))
+        scelto = ELITE_BUIO;
+    else
+        scelto = chiusi[Random() % quanti];
     if (MODO_COLLAUDO) DebugPrintf("ELITE: oggi il tipo %d (allenatore %d)", scelto, PRIMO_ELITE + scelto);
     VarSet(VAR_ELITE_TIPO, scelto);
     VarSet(VAR_SFIDA_4, PRIMO_ELITE + scelto);

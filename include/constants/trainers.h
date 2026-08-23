@@ -177,6 +177,9 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_CRUSH_GIRL_FRLG,
     TRAINER_PIC_POKEMON_BREEDER_FRLG,
     TRAINER_PIC_PAINTER_FRLG,
+    // I nostri: il ritratto sta in graphics/trainers/front_pics/justina.png
+    // (64x64, PNG indicizzato a 16 colori, il colore 0 e' lo sfondo).
+    TRAINER_PIC_JUSTINA,
     TRAINER_PIC_COUNT,
 };
 

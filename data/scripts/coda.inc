@@ -344,7 +344,7 @@ Coda_EventScript_Faccia4_14::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_15::
-	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_GIOVANE
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_STREGA
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_16::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_SCAVATORE
@@ -1081,7 +1081,7 @@ Coda_Text_Sconfitta14:
 	.string "Buona. Torno.$"
 
 Coda_Text_Sfida15:
-	.string "Non serve luce per colpire.$"
+	.string "Senti che pezzaccio.$"
 
 Coda_Text_Sconfitta15:
 	.string "Buona. Torno.$"
