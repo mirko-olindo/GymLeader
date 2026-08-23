@@ -81,13 +81,20 @@ void ApreIlBar(void)
 }
 
 // Con chi stai parlando: lo script passa il posto e riceve la persona.
-void AvventoreDelPosto(void)
+//
+// RESTITUISCE il valore, non lo lascia in gSpecialVar_Result: 'specialvar'
+// scrive nella variabile quello che la funzione RITORNA. Dichiarata void, la
+// variabile riceveva quel che restava nel registro — l'indirizzo del nome
+// appena copiato — e lo script cadeva sempre sul ramo "qui non c'e' nessuno".
+// Al bar non parlava nessuno e non si poteva sfidare nessuno.
+u16 AvventoreDelPosto(void)
 {
     u32 chi = ChiSiedeAl(VarGet(VAR_0x8000));
 
-    gSpecialVar_Result = chi;
     if (chi != NESSUNO)
         StringCopy(gStringVar1, sNomiAlBar[chi]);
+    gSpecialVar_Result = chi;
+    return chi;
 }
 
 // LA PORTA DI CASA.

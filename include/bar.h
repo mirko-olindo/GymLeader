@@ -6,7 +6,7 @@
 
 u32 ChiSiedeAl(u32 posto);
 void ApreIlBar(void);
-void AvventoreDelPosto(void);
+u16 AvventoreDelPosto(void);
 void PortaDelBar(void);
 void SegnaChiHaiBattuto(void);
 void ProvaRiempiIlBar(void);
