@@ -526,6 +526,12 @@ enum TrainerClassID
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
 
+    // Chi non ha bisogno di essere presentato. Gli Elite si annunciano da
+    // soli: "HEX MANIAC JUSTINA" la faceva sembrare una delle dodici della
+    // fila, e invece e' il muro che ti insegna che gli Elite non si abbattono
+    // a spallate. Il nome nudo pesa di piu'.
+    TRAINER_CLASS_SENZA_TITOLO,
+
     TRAINER_CLASS_COUNT,
 };
 

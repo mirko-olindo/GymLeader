@@ -648,6 +648,7 @@ gSpecials::
 	def_special TempoDelPassivo
 
 	def_special SorteggiaElite
+	def_special ProvaEliteInTesta
 	def_special SbloccaTipoElite
 
 	def_special TempoDelTorneo

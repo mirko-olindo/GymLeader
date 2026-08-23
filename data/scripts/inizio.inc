@@ -14,6 +14,8 @@ Inizio_EventScript_ApreBottega::
 	@ il primo sfidante e' sempre lo stesso, il piu' facile: la prima volta
 	@ si impara come si fa, non si perde
 	setvar VAR_SFIDA_0, 0
+	@ banco di prova: con PROVA_ELITE_SUBITO spento questo non fa niente
+	special ProvaEliteInTesta
 	call Coda_EventScript_MettoFacce
 	@ le facce erano gia' state assegnate quando la mappa e' entrata, con le
 	@ variabili ancora a zero: senza rinascere resterebbero quelle sbagliate

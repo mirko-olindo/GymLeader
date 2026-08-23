@@ -65,6 +65,18 @@ Coda_EventScript_MettoFacce::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Faccia0_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Faccia0_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Faccia0_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Faccia0_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Faccia0_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Faccia0_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Faccia0_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Faccia0_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Faccia0_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Faccia0_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Faccia0_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Faccia0_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia0_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia0_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia0_24
 	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_Faccia0_0::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ORFANA
@@ -105,6 +117,42 @@ Coda_EventScript_Faccia0_11::
 Coda_EventScript_Faccia0_12::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_GIOVANE
 	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_13::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_14::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_15::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_16::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_17::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_VECCHIO
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_18::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_UOMODEICORVI
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_19::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_20::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_21::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_22::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_23::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PITTRICE
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_24::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_FatteFacce0::
 	copyvar VAR_0x8000, VAR_SFIDA_1
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Faccia1_0
@@ -120,6 +168,18 @@ Coda_EventScript_FatteFacce0::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Faccia1_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Faccia1_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Faccia1_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Faccia1_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Faccia1_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Faccia1_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Faccia1_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Faccia1_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Faccia1_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Faccia1_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Faccia1_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Faccia1_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia1_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia1_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia1_24
 	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_Faccia1_0::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_ORFANA
@@ -160,6 +220,42 @@ Coda_EventScript_Faccia1_11::
 Coda_EventScript_Faccia1_12::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GIOVANE
 	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_13::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_14::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_15::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_16::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_17::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_VECCHIO
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_18::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_UOMODEICORVI
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_19::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_20::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_21::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_22::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_23::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_PITTRICE
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_24::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_FatteFacce1::
 	copyvar VAR_0x8000, VAR_SFIDA_2
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Faccia2_0
@@ -175,6 +271,18 @@ Coda_EventScript_FatteFacce1::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Faccia2_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Faccia2_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Faccia2_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Faccia2_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Faccia2_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Faccia2_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Faccia2_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Faccia2_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Faccia2_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Faccia2_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Faccia2_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Faccia2_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia2_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia2_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia2_24
 	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_Faccia2_0::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_ORFANA
@@ -215,6 +323,42 @@ Coda_EventScript_Faccia2_11::
 Coda_EventScript_Faccia2_12::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_GIOVANE
 	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_13::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_14::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_15::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_16::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_17::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_VECCHIO
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_18::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_UOMODEICORVI
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_19::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_20::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_21::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_22::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_23::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_PITTRICE
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_24::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_FatteFacce2::
 	copyvar VAR_0x8000, VAR_SFIDA_3
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Faccia3_0
@@ -230,6 +374,18 @@ Coda_EventScript_FatteFacce2::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Faccia3_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Faccia3_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Faccia3_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Faccia3_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Faccia3_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Faccia3_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Faccia3_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Faccia3_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Faccia3_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Faccia3_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Faccia3_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Faccia3_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia3_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia3_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia3_24
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_Faccia3_0::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_ORFANA
@@ -269,6 +425,42 @@ Coda_EventScript_Faccia3_11::
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_Faccia3_12::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_GIOVANE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_13::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_14::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_15::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_16::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_17::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_VECCHIO
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_18::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_UOMODEICORVI
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_19::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_20::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_21::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_22::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_23::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_PITTRICE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_24::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_FatteFacce3::
 	copyvar VAR_0x8000, VAR_SFIDA_4
@@ -411,6 +603,18 @@ Coda_EventScript_Sfida0::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Duello0_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Duello0_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Duello0_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Duello0_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Duello0_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Duello0_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Duello0_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Duello0_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Duello0_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Duello0_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Duello0_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Duello0_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello0_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello0_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello0_24
 	return
 
 Coda_EventScript_Duello0_0::
@@ -491,6 +695,78 @@ Coda_EventScript_Duello0_12::
 	trainerbattle_no_intro TRAINER_SFIDANTE_13, Coda_Text_Sconfitta12
 	goto Coda_EventScript_Esito0
 
+Coda_EventScript_Duello0_13::
+	msgbox Coda_Text_Sfida13, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_14, Coda_Text_Sconfitta13
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_14::
+	msgbox Coda_Text_Sfida14, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_15, Coda_Text_Sconfitta14
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_15::
+	msgbox Coda_Text_Sfida15, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_16, Coda_Text_Sconfitta15
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_16::
+	msgbox Coda_Text_Sfida16, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_17, Coda_Text_Sconfitta16
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_17::
+	msgbox Coda_Text_Sfida17, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_18, Coda_Text_Sconfitta17
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_18::
+	msgbox Coda_Text_Sfida18, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_19, Coda_Text_Sconfitta18
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_19::
+	msgbox Coda_Text_Sfida19, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_20, Coda_Text_Sconfitta19
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_20::
+	msgbox Coda_Text_Sfida20, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_21, Coda_Text_Sconfitta20
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_21::
+	msgbox Coda_Text_Sfida21, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_22, Coda_Text_Sconfitta21
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_22::
+	msgbox Coda_Text_Sfida22, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_23, Coda_Text_Sconfitta22
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_23::
+	msgbox Coda_Text_Sfida23, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_24, Coda_Text_Sconfitta23
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_24::
+	msgbox Coda_Text_Sfida24, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
+	goto Coda_EventScript_Esito0
+
 Coda_EventScript_Sfida1::
 	copyvar VAR_0x8000, VAR_SFIDA_1
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello1_0
@@ -506,6 +782,18 @@ Coda_EventScript_Sfida1::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Duello1_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Duello1_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Duello1_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Duello1_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Duello1_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Duello1_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Duello1_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Duello1_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Duello1_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Duello1_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Duello1_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Duello1_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello1_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello1_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello1_24
 	return
 
 Coda_EventScript_Duello1_0::
@@ -586,6 +874,78 @@ Coda_EventScript_Duello1_12::
 	trainerbattle_no_intro TRAINER_SFIDANTE_13, Coda_Text_Sconfitta12
 	goto Coda_EventScript_Esito1
 
+Coda_EventScript_Duello1_13::
+	msgbox Coda_Text_Sfida13, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_14, Coda_Text_Sconfitta13
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_14::
+	msgbox Coda_Text_Sfida14, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_15, Coda_Text_Sconfitta14
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_15::
+	msgbox Coda_Text_Sfida15, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_16, Coda_Text_Sconfitta15
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_16::
+	msgbox Coda_Text_Sfida16, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_17, Coda_Text_Sconfitta16
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_17::
+	msgbox Coda_Text_Sfida17, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_18, Coda_Text_Sconfitta17
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_18::
+	msgbox Coda_Text_Sfida18, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_19, Coda_Text_Sconfitta18
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_19::
+	msgbox Coda_Text_Sfida19, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_20, Coda_Text_Sconfitta19
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_20::
+	msgbox Coda_Text_Sfida20, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_21, Coda_Text_Sconfitta20
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_21::
+	msgbox Coda_Text_Sfida21, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_22, Coda_Text_Sconfitta21
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_22::
+	msgbox Coda_Text_Sfida22, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_23, Coda_Text_Sconfitta22
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_23::
+	msgbox Coda_Text_Sfida23, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_24, Coda_Text_Sconfitta23
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_24::
+	msgbox Coda_Text_Sfida24, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
+	goto Coda_EventScript_Esito1
+
 Coda_EventScript_Sfida2::
 	copyvar VAR_0x8000, VAR_SFIDA_2
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello2_0
@@ -601,6 +961,18 @@ Coda_EventScript_Sfida2::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Duello2_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Duello2_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Duello2_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Duello2_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Duello2_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Duello2_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Duello2_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Duello2_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Duello2_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Duello2_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Duello2_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Duello2_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello2_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello2_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello2_24
 	return
 
 Coda_EventScript_Duello2_0::
@@ -681,6 +1053,78 @@ Coda_EventScript_Duello2_12::
 	trainerbattle_no_intro TRAINER_SFIDANTE_13, Coda_Text_Sconfitta12
 	goto Coda_EventScript_Esito2
 
+Coda_EventScript_Duello2_13::
+	msgbox Coda_Text_Sfida13, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_14, Coda_Text_Sconfitta13
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_14::
+	msgbox Coda_Text_Sfida14, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_15, Coda_Text_Sconfitta14
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_15::
+	msgbox Coda_Text_Sfida15, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_16, Coda_Text_Sconfitta15
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_16::
+	msgbox Coda_Text_Sfida16, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_17, Coda_Text_Sconfitta16
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_17::
+	msgbox Coda_Text_Sfida17, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_18, Coda_Text_Sconfitta17
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_18::
+	msgbox Coda_Text_Sfida18, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_19, Coda_Text_Sconfitta18
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_19::
+	msgbox Coda_Text_Sfida19, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_20, Coda_Text_Sconfitta19
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_20::
+	msgbox Coda_Text_Sfida20, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_21, Coda_Text_Sconfitta20
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_21::
+	msgbox Coda_Text_Sfida21, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_22, Coda_Text_Sconfitta21
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_22::
+	msgbox Coda_Text_Sfida22, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_23, Coda_Text_Sconfitta22
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_23::
+	msgbox Coda_Text_Sfida23, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_24, Coda_Text_Sconfitta23
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_24::
+	msgbox Coda_Text_Sfida24, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
+	goto Coda_EventScript_Esito2
+
 Coda_EventScript_Sfida3::
 	copyvar VAR_0x8000, VAR_SFIDA_3
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello3_0
@@ -696,6 +1140,18 @@ Coda_EventScript_Sfida3::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Duello3_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Duello3_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Duello3_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Duello3_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Duello3_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Duello3_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Duello3_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Duello3_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Duello3_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Duello3_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Duello3_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Duello3_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello3_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello3_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello3_24
 	return
 
 Coda_EventScript_Duello3_0::
@@ -774,6 +1230,78 @@ Coda_EventScript_Duello3_12::
 	msgbox Coda_Text_Sfida12, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_SFIDANTE_13, Coda_Text_Sconfitta12
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_13::
+	msgbox Coda_Text_Sfida13, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_14, Coda_Text_Sconfitta13
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_14::
+	msgbox Coda_Text_Sfida14, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_15, Coda_Text_Sconfitta14
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_15::
+	msgbox Coda_Text_Sfida15, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_16, Coda_Text_Sconfitta15
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_16::
+	msgbox Coda_Text_Sfida16, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_17, Coda_Text_Sconfitta16
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_17::
+	msgbox Coda_Text_Sfida17, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_18, Coda_Text_Sconfitta17
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_18::
+	msgbox Coda_Text_Sfida18, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_19, Coda_Text_Sconfitta18
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_19::
+	msgbox Coda_Text_Sfida19, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_20, Coda_Text_Sconfitta19
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_20::
+	msgbox Coda_Text_Sfida20, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_21, Coda_Text_Sconfitta20
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_21::
+	msgbox Coda_Text_Sfida21, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_22, Coda_Text_Sconfitta21
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_22::
+	msgbox Coda_Text_Sfida22, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_23, Coda_Text_Sconfitta22
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_23::
+	msgbox Coda_Text_Sfida23, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_24, Coda_Text_Sconfitta23
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_24::
+	msgbox Coda_Text_Sfida24, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
 	goto Coda_EventScript_Esito3
 
 Coda_EventScript_Sfida4::
@@ -958,21 +1486,41 @@ Coda_EventScript_Duello4_24::
 Coda_EventScript_Esito0::
 	special GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+@ era un Elite? allora hai appena aperto il suo tipo
+	goto_if_lt VAR_SFIDA_0, 13, Palestra_EventScript_HaiVinto
+	special SbloccaTipoElite
+	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
+	closemessage
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito1::
 	special GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+@ era un Elite? allora hai appena aperto il suo tipo
+	goto_if_lt VAR_SFIDA_1, 13, Palestra_EventScript_HaiVinto
+	special SbloccaTipoElite
+	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
+	closemessage
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito2::
 	special GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+@ era un Elite? allora hai appena aperto il suo tipo
+	goto_if_lt VAR_SFIDA_2, 13, Palestra_EventScript_HaiVinto
+	special SbloccaTipoElite
+	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
+	closemessage
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito3::
 	special GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+@ era un Elite? allora hai appena aperto il suo tipo
+	goto_if_lt VAR_SFIDA_3, 13, Palestra_EventScript_HaiVinto
+	special SbloccaTipoElite
+	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
+	closemessage
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito4::

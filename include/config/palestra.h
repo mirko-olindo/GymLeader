@@ -21,6 +21,11 @@
 // col collaudo acceso, parte dritto dal torneo
 #define COLLAUDO_TORNEO FALSE
 
+// Per guardare gli Elite senza farsi quattro sfide prima: il contatore parte
+// gia' a un passo dalla soglia, cosi' il primo della fila e' un Elite.
+// Va spento per giocare: altrimenti il primo giorno si apre con Justina.
+#define PROVA_ELITE_SUBITO TRUE
+
 // Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
 // giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.
 #define SQUADRA_SFIDA      3

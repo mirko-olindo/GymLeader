@@ -89,3 +89,14 @@ void SbloccaTipoPerNumero(u32 i)
     if (i < TIPI_DA_APRIRE)
         FlagSet(sFlagTipo[i]);
 }
+
+// SOLO PER GUARDARE GLI ELITE. Il primo giorno il tutorial impone lo
+// sfidante piu' facile: giusto, si impara come si fa senza perdere. Ma per
+// vedere in faccia un Elite toccava vincere quattro volte. Con
+// PROVA_ELITE_SUBITO spento questo non fa nulla.
+void ProvaEliteInTesta(void)
+{
+#if PROVA_ELITE_SUBITO
+    VarSet(VAR_SFIDA_0, VarGet(VAR_SFIDA_4));
+#endif
+}

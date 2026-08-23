@@ -3270,8 +3270,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                     textStart[classLength] = classString[classLength];
                     classLength++;
                 }
-                textStart[classLength] = CHAR_SPACE;
-                textStart += classLength + 1;
+                // Niente classe, niente spazio: chi non ha titolo non si
+                // porta dietro il vuoto dove sarebbe andato.
+                if (classLength != 0)
+                {
+                    textStart[classLength] = CHAR_SPACE;
+                    classLength++;
+                }
+                textStart += classLength;
                 nameString = BattleStringGetOpponentNameByTrainerId(TRAINER_BATTLE_PARAM.opponentA, textStart, multiplayerId, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT));
                 if (nameString != textStart)
                 {
@@ -3417,8 +3423,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                     textStart[classLength] = classString[classLength];
                     classLength++;
                 }
-                textStart[classLength] = CHAR_SPACE;
-                textStart += classLength + 1;
+                // Niente classe, niente spazio: chi non ha titolo non si
+                // porta dietro il vuoto dove sarebbe andato.
+                if (classLength != 0)
+                {
+                    textStart[classLength] = CHAR_SPACE;
+                    classLength++;
+                }
+                textStart += classLength;
                 nameString = BattleStringGetOpponentNameByTrainerId(TRAINER_BATTLE_PARAM.opponentB, textStart, multiplayerId, GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT));
                 if (nameString != textStart)
                 {
@@ -3482,8 +3494,14 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                     textStart[classLength] = classString[classLength];
                     classLength++;
                 }
-                textStart[classLength] = CHAR_SPACE;
-                textStart += classLength + 1;
+                // Niente classe, niente spazio: chi non ha titolo non si
+                // porta dietro il vuoto dove sarebbe andato.
+                if (classLength != 0)
+                {
+                    textStart[classLength] = CHAR_SPACE;
+                    classLength++;
+                }
+                textStart += classLength;
                 nameString = BattleStringGetPlayerName(textStart, GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
                 if (nameString != textStart)
                 {
