@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
+#include "config/palestra.h"
 #include "battle_tower.h"
 #include "battle_transition.h"
 #include "main.h"

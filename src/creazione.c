@@ -61,10 +61,10 @@ enum {
 #define N_CORPI      2
 #define N_TIPI       18
 #define N_TIPI_APERTI 6
-// UNO SOLO. La squadra si compone vincendo, non qui: e' il senso della
-// corsa. Con quattro Pokemon di partenza le prime dieci vittorie non
-// contavano niente.
-#define SQUADRA_MAX  1
+// DUE. Si combatte sempre in doppio, quindi la coppia di partenza e' la
+// scelta vera: non "quale e' piu' forte" ma "quali due stanno insieme".
+// Il resto della squadra si compone vincendo.
+#define SQUADRA_MAX  2
 #define MAX_CANDIDATI 160
 #define COLONNE       5
 #define RIGHE         3
@@ -477,7 +477,7 @@ static void DisegnaSquadra(void)
     StringCopy(riga, GetSpeciesName(sC->candidati[sC->cursore]));
     Scrivi(FIN_TITOLO, riga, TRUE);
     StringExpandPlaceholders(gStringVar4,
-        COMPOUND_STRING("{STR_VAR_2}/{STR_VAR_3}   {DPAD_UPDOWN}{DPAD_LEFTRIGHT} scorri   {A_BUTTON} scegli"));
+        COMPOUND_STRING("presi {STR_VAR_1}/2   {DPAD_UPDOWN}{DPAD_LEFTRIGHT} scorri   {A_BUTTON} scegli"));
     Scrivi(FIN_AIUTO, gStringVar4, TRUE);
     FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(0));
     CopyWindowToVram(FIN_NOME, COPYWIN_GFX);

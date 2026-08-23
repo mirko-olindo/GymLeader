@@ -19,7 +19,7 @@
 // da quale allenatore parte il pilota automatico (per riprodurre una scelta)
 #define COLLAUDO_AVATAR 1
 // col collaudo acceso, parte dritto dal torneo
-#define COLLAUDO_TORNEO TRUE
+#define COLLAUDO_TORNEO FALSE
 
 // Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
 // giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.

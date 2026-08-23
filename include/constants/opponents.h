@@ -889,6 +889,22 @@
 #define SFIDANTE_PRIMO                    855
 #define SFIDANTE_ULTIMO                   879
 
+// Il torneo dei capipalestra
+#define TRAINER_CAPO_1                         880
+#define TRAINER_CAPO_2                         881
+#define TRAINER_CAPO_3                         882
+#define TRAINER_CAPO_4                         883
+#define TRAINER_CAPO_5                         884
+#define TRAINER_CAPO_6                         885
+#define TRAINER_CAPO_7                         886
+#define TRAINER_CAPO_8                         887
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   879
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   879
+
 #define SFIDANTE_PRIMO                    855
 #define SFIDANTE_ULTIMO                   879
 
@@ -936,7 +952,7 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     880
+#define TRAINERS_COUNT_EMERALD     888
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

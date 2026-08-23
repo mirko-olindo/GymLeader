@@ -152,35 +152,35 @@ SalaTorneo_EventScript_Duello::
 	return
 
 SalaTorneo_EventScript_Duello0::
-	trainerbattle_no_intro TRAINER_ROXANNE_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_1, Torneo_Text_Sconfitto
 	return
 
 SalaTorneo_EventScript_Duello1::
-	trainerbattle_no_intro TRAINER_BRAWLY_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_2, Torneo_Text_Sconfitto
 	return
 
 SalaTorneo_EventScript_Duello2::
-	trainerbattle_no_intro TRAINER_WATTSON_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_3, Torneo_Text_Sconfitto
 	return
 
 SalaTorneo_EventScript_Duello3::
-	trainerbattle_no_intro TRAINER_FLANNERY_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_4, Torneo_Text_Sconfitto
 	return
 
 SalaTorneo_EventScript_Duello4::
-	trainerbattle_no_intro TRAINER_NORMAN_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_5, Torneo_Text_Sconfitto
 	return
 
 SalaTorneo_EventScript_Duello5::
-	trainerbattle_no_intro TRAINER_WINONA_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_6, Torneo_Text_Sconfitto
 	return
 
 SalaTorneo_EventScript_Duello6::
-	trainerbattle_no_intro TRAINER_TATE_AND_LIZA_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_7, Torneo_Text_Sconfitto
 	return
 
 SalaTorneo_EventScript_Duello7::
-	trainerbattle_no_intro TRAINER_JUAN_5, Torneo_Text_Sconfitto
+	trainerbattle_no_intro TRAINER_CAPO_8, Torneo_Text_Sconfitto
 	return
 
 Torneo_Text_Quarti:
