@@ -647,3 +647,6 @@ gSpecials::
 	def_special ApriSchermataPassivo, waitstate=1
 	def_special TempoDelPassivo
 
+	def_special SorteggiaElite
+	def_special SbloccaTipoElite
+

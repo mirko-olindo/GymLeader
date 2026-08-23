@@ -26,6 +26,10 @@ Coda_EventScript_ForseElite::
 	addvar VAR_ELITE, 1
 	goto_if_lt VAR_ELITE, 4, Coda_EventScript_NienteElite
 	setvar VAR_ELITE, 0
+@ SorteggiaElite sceglie fra i tipi ancora chiusi e scrive lui
+@ VAR_SFIDA dell'ultimo posto. Se li hai aperti tutti, l'asso.
+	specialvar VAR_RESULT, SorteggiaElite
+	goto_if_ne VAR_RESULT, 0, Coda_EventScript_NienteElite
 	setvar VAR_SFIDA_4, 12
 Coda_EventScript_NienteElite::
 	return
@@ -281,6 +285,18 @@ Coda_EventScript_FatteFacce3::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Faccia4_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Faccia4_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Faccia4_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Faccia4_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Faccia4_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Faccia4_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Faccia4_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Faccia4_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Faccia4_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Faccia4_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Faccia4_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Faccia4_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia4_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia4_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia4_24
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_0::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_ORFANA
@@ -320,6 +336,42 @@ Coda_EventScript_Faccia4_11::
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_12::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_GIOVANE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_13::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_CONTADINA
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_14::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_MAESTRA
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_15::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_GIOVANE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_16::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_17::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_VECCHIO
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_18::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_UOMODEICORVI
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_19::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_20::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_SCAVATORE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_21::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_CACCIATORE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_22::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_STREGA
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_23::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_PITTRICE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_24::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_FatteFacce4::
 	return
@@ -739,6 +791,18 @@ Coda_EventScript_Sfida4::
 	goto_if_eq VAR_0x8000, 10, Coda_EventScript_Duello4_10
 	goto_if_eq VAR_0x8000, 11, Coda_EventScript_Duello4_11
 	goto_if_eq VAR_0x8000, 12, Coda_EventScript_Duello4_12
+	goto_if_eq VAR_0x8000, 13, Coda_EventScript_Duello4_13
+	goto_if_eq VAR_0x8000, 14, Coda_EventScript_Duello4_14
+	goto_if_eq VAR_0x8000, 15, Coda_EventScript_Duello4_15
+	goto_if_eq VAR_0x8000, 16, Coda_EventScript_Duello4_16
+	goto_if_eq VAR_0x8000, 17, Coda_EventScript_Duello4_17
+	goto_if_eq VAR_0x8000, 18, Coda_EventScript_Duello4_18
+	goto_if_eq VAR_0x8000, 19, Coda_EventScript_Duello4_19
+	goto_if_eq VAR_0x8000, 20, Coda_EventScript_Duello4_20
+	goto_if_eq VAR_0x8000, 21, Coda_EventScript_Duello4_21
+	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello4_22
+	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello4_23
+	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello4_24
 	return
 
 Coda_EventScript_Duello4_0::
@@ -819,6 +883,78 @@ Coda_EventScript_Duello4_12::
 	trainerbattle_no_intro TRAINER_SFIDANTE_13, Coda_Text_Sconfitta12
 	goto Coda_EventScript_Esito4
 
+Coda_EventScript_Duello4_13::
+	msgbox Coda_Text_Sfida13, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_14, Coda_Text_Sconfitta13
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_14::
+	msgbox Coda_Text_Sfida14, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_15, Coda_Text_Sconfitta14
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_15::
+	msgbox Coda_Text_Sfida15, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_16, Coda_Text_Sconfitta15
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_16::
+	msgbox Coda_Text_Sfida16, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_17, Coda_Text_Sconfitta16
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_17::
+	msgbox Coda_Text_Sfida17, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_18, Coda_Text_Sconfitta17
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_18::
+	msgbox Coda_Text_Sfida18, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_19, Coda_Text_Sconfitta18
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_19::
+	msgbox Coda_Text_Sfida19, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_20, Coda_Text_Sconfitta19
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_20::
+	msgbox Coda_Text_Sfida20, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_21, Coda_Text_Sconfitta20
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_21::
+	msgbox Coda_Text_Sfida21, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_22, Coda_Text_Sconfitta21
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_22::
+	msgbox Coda_Text_Sfida22, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_23, Coda_Text_Sconfitta22
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_23::
+	msgbox Coda_Text_Sfida23, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_24, Coda_Text_Sconfitta23
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_24::
+	msgbox Coda_Text_Sfida24, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
+	goto Coda_EventScript_Esito4
+
 Coda_EventScript_Esito0::
 	special GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
@@ -842,7 +978,17 @@ Coda_EventScript_Esito3::
 Coda_EventScript_Esito4::
 	special GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+@ era un Elite? allora hai appena aperto il suo tipo
+	goto_if_lt VAR_SFIDA_4, 13, Palestra_EventScript_HaiVinto
+	special SbloccaTipoElite
+	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
+	closemessage
 	goto Palestra_EventScript_HaiVinto
+
+Coda_Text_TipoAperto:
+	.string "Hai battuto un Elite.\p"
+	.string "Il tipo {STR_VAR_1} e' tuo: nella\n"
+	.string "prossima corsa potrai sceglierlo.$"
 
 Coda_Text_Sfida0:
 	.string "Ho sentito che qui c'e' una palestra nuova.$"
@@ -920,5 +1066,77 @@ Coda_Text_Sfida12:
 	.string "Vengo a vedere se la voce e' vera.$"
 
 Coda_Text_Sconfitta12:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida13:
+	.string "Cresce piano, ma non si ferma.$"
+
+Coda_Text_Sconfitta13:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida14:
+	.string "So gia' come va a finire.$"
+
+Coda_Text_Sconfitta14:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida15:
+	.string "Non serve luce per colpire.$"
+
+Coda_Text_Sconfitta15:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida16:
+	.string "Sono venuto da molto lontano.$"
+
+Coda_Text_Sconfitta16:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida17:
+	.string "Niente trucchi. Solo braccia.$"
+
+Coda_Text_Sconfitta17:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida18:
+	.string "Guarda in alto, capopalestra.$"
+
+Coda_Text_Sconfitta18:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida19:
+	.string "Sotto i piedi c'e' piu' di quanto credi.$"
+
+Coda_Text_Sconfitta19:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida20:
+	.string "Sono qui da prima di te.$"
+
+Coda_Text_Sconfitta20:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida21:
+	.string "Piccoli. Ma sono tanti.$"
+
+Coda_Text_Sconfitta21:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida22:
+	.string "Ti passa. Prima o poi.$"
+
+Coda_Text_Sconfitta22:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida23:
+	.string "Fa freddo, qui dentro? Aspetta.$"
+
+Coda_Text_Sconfitta23:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida24:
+	.string "Niente di speciale. E' il punto.$"
+
+Coda_Text_Sconfitta24:
 	.string "Buona. Torno.$"
 

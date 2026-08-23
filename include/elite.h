@@ -1,0 +1,15 @@
+#ifndef GUARD_ELITE_H
+#define GUARD_ELITE_H
+
+// Dodici tipi bloccati, dodici Elite, dodici flag: batti l'Elite Erba e apri
+// l'Erba. Non "sblocca tutto": sblocca QUELLO.
+#define TIPI_APERTI_SUBITO 6
+#define TIPI_DA_APRIRE    12
+// il primo Elite nella tabella degli allenatori (dopo i 12 sfidanti e l'asso)
+#define PRIMO_ELITE       13
+
+bool32 TipoSbloccato(u32 indiceTipo);
+u16 SorteggiaElite(void);
+void SbloccaTipoElite(void);
+
+#endif // GUARD_ELITE_H

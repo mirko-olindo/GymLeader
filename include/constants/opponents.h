@@ -874,6 +874,24 @@
 #define TRAINER_SFIDANTE_11                    865
 #define TRAINER_SFIDANTE_12                    866
 #define TRAINER_SFIDANTE_13                    867
+#define TRAINER_SFIDANTE_14                    868
+#define TRAINER_SFIDANTE_15                    869
+#define TRAINER_SFIDANTE_16                    870
+#define TRAINER_SFIDANTE_17                    871
+#define TRAINER_SFIDANTE_18                    872
+#define TRAINER_SFIDANTE_19                    873
+#define TRAINER_SFIDANTE_20                    874
+#define TRAINER_SFIDANTE_21                    875
+#define TRAINER_SFIDANTE_22                    876
+#define TRAINER_SFIDANTE_23                    877
+#define TRAINER_SFIDANTE_24                    878
+#define TRAINER_SFIDANTE_25                    879
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   879
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   879
+
 #define SFIDANTE_PRIMO                    855
 #define SFIDANTE_ULTIMO                   867
 
@@ -918,7 +936,7 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     868
+#define TRAINERS_COUNT_EMERALD     880
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

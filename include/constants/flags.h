@@ -61,18 +61,18 @@
 #define FLAG_SFIDANTE_3 0x27 // gia' affrontato oggi (o assente)
 #define FLAG_SFIDANTE_4 0x28 // gia' affrontato oggi (o assente)
 #define FLAG_EXP_CONDIVISA 0x29 // tutta la squadra prende esperienza
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
+#define FLAG_TIPO_00 0x2A // tipo bloccato 0 aperto da un Elite
+#define FLAG_TIPO_01 0x2B // tipo bloccato 1 aperto da un Elite
+#define FLAG_TIPO_02 0x2C // tipo bloccato 2 aperto da un Elite
+#define FLAG_TIPO_03 0x2D // tipo bloccato 3 aperto da un Elite
+#define FLAG_TIPO_04 0x2E // tipo bloccato 4 aperto da un Elite
+#define FLAG_TIPO_05 0x2F // tipo bloccato 5 aperto da un Elite
+#define FLAG_TIPO_06 0x30 // tipo bloccato 6 aperto da un Elite
+#define FLAG_TIPO_07 0x31 // tipo bloccato 7 aperto da un Elite
+#define FLAG_TIPO_08 0x32 // tipo bloccato 8 aperto da un Elite
+#define FLAG_TIPO_09 0x33 // tipo bloccato 9 aperto da un Elite
+#define FLAG_TIPO_10 0x34 // tipo bloccato 10 aperto da un Elite
+#define FLAG_TIPO_11 0x35 // tipo bloccato 11 aperto da un Elite
 #define FLAG_UNUSED_0x036    0x36 // Unused Flag
 #define FLAG_UNUSED_0x037    0x37 // Unused Flag
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag

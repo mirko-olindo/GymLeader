@@ -14,6 +14,7 @@
 #include "constants/trainers.h"
 #include "config/palestra.h"
 #include "creazione.h"
+#include "elite.h"
 #include "palestre.h"
 #include "decompress.h"
 #include "malloc.h"
@@ -121,7 +122,8 @@ static const u8 sTipiScelti[N_TIPI] = {
 
 static bool32 TipoAperto(u32 i)
 {
-    return i < N_TIPI_APERTI || FlagGet(FLAG_TIPI_SBLOCCATI);
+    // Una flag per tipo, non una sola per tutti: l'apre l'Elite di QUEL tipo.
+    return TipoSbloccato(i);
 }
 // Quattro facce note per OGNI tipo, anche per quelli ancora chiusi: vedere
 // cosa ti aspetta e' meta' del motivo per rigiocare.
