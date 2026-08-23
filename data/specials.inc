@@ -650,3 +650,13 @@ gSpecials::
 	def_special SorteggiaElite
 	def_special SbloccaTipoElite
 
+	def_special TempoDelTorneo
+	def_special SorteggiaTorneo
+	def_special AvversarioDelTurno
+	def_special PremioPromozione
+	def_special FineDellaCorsa
+
+	def_special SalvaLaPartita
+
+	def_special TornaInPalestra, waitstate=1
+

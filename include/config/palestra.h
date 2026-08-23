@@ -18,6 +18,8 @@
 #define COLLAUDO_SALTA_SCELTE FALSE
 // da quale allenatore parte il pilota automatico (per riprodurre una scelta)
 #define COLLAUDO_AVATAR 1
+// col collaudo acceso, parte dritto dal torneo
+#define COLLAUDO_TORNEO TRUE
 
 // Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
 // giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.
@@ -29,6 +31,11 @@
 // prepara), ma e' la fama a decidere ogni quanto arriva quello fuori scala.
 #define LIVELLO_BASE          5    // livello degli sfidanti al primo giorno
 #define LIVELLO_PER_SETTIMANA 3    // di quanto sale il pavimento ogni settimana
+// IL TORNEO: l'invito arriva quando il tuo piu' forte tocca questo livello.
+#define LIVELLO_TORNEO      40
+#define BONUS_TORNEO         6   // quanto sono sopra di te i capipalestra
+#define BONUS_PROMOZIONE     8   // quanto salgono gli sfidanti dopo il torneo
+
 #define FAMA_PER_ASSO       250    // quanta fama serve perche' arrivi un asso
 
 #define BONUS_ASSO            8    // quanto e' sopra la media, quello fuori scala

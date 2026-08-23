@@ -73,8 +73,8 @@
 #define FLAG_TIPO_09 0x33 // tipo bloccato 9 aperto da un Elite
 #define FLAG_TIPO_10 0x34 // tipo bloccato 10 aperto da un Elite
 #define FLAG_TIPO_11 0x35 // tipo bloccato 11 aperto da un Elite
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
+#define FLAG_TORNEO 0x36 // sei dentro il torneo
+#define FLAG_PROMOSSO 0x37 // hai vinto il torneo
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag

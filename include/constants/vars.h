@@ -271,11 +271,10 @@
 #define VAR_SFIDA_4 0x40F9 // chi c'e' oggi al posto 4
 #define VAR_ELITE 0x40FA // quante giornate mancano all'Elite
 #define VAR_ELITE_TIPO 0x40FB // di che tipo e' l'Elite di oggi
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
-
+#define VAR_TORNEO 0x40FC // a che punto sei col torneo
+#define VAR_TORNEO_TURNO 0x40FD // quale turno del tabellone
+#define VAR_TORNEO_0 0x40FE // primo avversario sorteggiato
+#define VAR_TORNEO_1 0x40FF // secondo avversario sorteggiato
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
 

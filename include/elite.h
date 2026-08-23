@@ -11,5 +11,6 @@
 bool32 TipoSbloccato(u32 indiceTipo);
 u16 SorteggiaElite(void);
 void SbloccaTipoElite(void);
+void SbloccaTipoPerNumero(u32 i);
 
 #endif // GUARD_ELITE_H

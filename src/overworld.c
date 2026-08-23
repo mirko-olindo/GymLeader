@@ -70,6 +70,7 @@
 #include "time_events.h"
 #include "trainer_hill.h"
 #include "naming_screen.h"
+#include "torneo.h"
 #include "trainer_pokemon_sprites.h"
 #include "tv.h"
 #include "scanline_effect.h"
@@ -1955,7 +1956,38 @@ void CB2_NuovaPartitaConCreazione(void)
     {
         VarSet(VAR_TIPO, 1);
         VarSet(VAR_CITTA, 0);
-        ScriptGiveMon(SPECIES_TORCHIC, 5, ITEM_NONE);
+        if (!COLLAUDO_TORNEO)
+            ScriptGiveMon(SPECIES_TORCHIC, 5, ITEM_NONE);
+        if (COLLAUDO_TORNEO)
+        {
+            // dritti al torneo: serve a provarlo senza giocare venti giornate
+            ScriptGiveMon(SPECIES_GROUDON, 80, ITEM_NONE);
+            {
+                // Il pilota automatico preme sempre la PRIMA mossa: se e' una
+                // mossa di stato la lotta non finisce mai. Gliene mettiamo una
+                // che fa danno.
+                u32 slot = CalculatePlayerPartyCount() - 1;
+                u16 mossa = MOVE_EARTHQUAKE;
+                u8 pp = 10;
+
+                SetMonData(&gPlayerParty[slot], MON_DATA_MOVE1, &mossa);
+                SetMonData(&gPlayerParty[slot], MON_DATA_PP1, &pp);
+            }
+            SorteggiaTorneo();
+            VarSet(VAR_TORNEO_TURNO, 2);   // dritti alla finale
+            AvversarioDelTurno();
+            SetWarpDestination(MAP_GROUP(MAP_SALA_TORNEO), MAP_NUM(MAP_SALA_TORNEO),
+                               WARP_ID_NONE, 4, 6);
+            WarpIntoMap();
+            gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+            gFieldCallback2 = NULL;
+            gMain.state = 0;
+            DoMapLoadLoop(&gMain.state);
+            SetFieldVBlankCallback();
+            SetMainCallback1(CB1_Overworld);
+            SetMainCallback2(CB2_Overworld);
+            return;
+        }
         SetMainCallback2(CB2_NewGameAppenaCreato);
         return;
     }

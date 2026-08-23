@@ -630,7 +630,8 @@
     "PalestraElettro",
     "PalestraSpettro",
     "PalestraAcciaio",
-    "PalestraFolletto"
+    "PalestraFolletto",
+    "SalaTorneo"
   ],
   "gMapGroup_IndoorRoute104Prototype": [
     "Route104_Prototype",

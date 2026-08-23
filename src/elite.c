@@ -74,3 +74,11 @@ void SbloccaTipoElite(void)
     if (MODO_COLLAUDO) DebugPrintf("ELITE: aperto il tipo %d", quale);
     StringCopy(gStringVar1, sNomiTipo[quale]);
 }
+
+// Serve alla fine della corsa: i tipi aperti sono l'unica cosa che
+// sopravvive al ricominciare.
+void SbloccaTipoPerNumero(u32 i)
+{
+    if (i < TIPI_DA_APRIRE)
+        FlagSet(sFlagTipo[i]);
+}

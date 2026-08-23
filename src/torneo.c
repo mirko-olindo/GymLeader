@@ -1,0 +1,172 @@
+// IL TORNEO DEI CAPIPALESTRA — e la fine della corsa.
+
+#include "global.h"
+#include "config/palestra.h"
+#include "constants/flags.h"
+#include "constants/items.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
+#include "elite.h"
+#include "event_data.h"
+#include "load_save.h"
+#include "save.h"
+#include "main.h"
+#include "new_game.h"
+#include "overworld.h"
+#include "creazione.h"
+#include "pokemon.h"
+#include "random.h"
+#include "script_pokemon_util.h"
+#include "string_util.h"
+#include "text.h"
+#include "field_screen_effect.h"
+#include "palestre.h"
+#include "torneo.h"
+
+static const u8 sNomiCapi[CAPIPALESTRA][12] = {
+    _("PETRA"), _("ROVIGO"), _("MAX"), _("FIAMMETTA"),
+    _("NORMAN"), _("VOLANTE"), _("OLIVIA"), _("SPARTACO"),
+};
+
+// Un leggendario per ogni tipo, nell'ordine di sTipiScelti. Se in questa
+// versione del gioco non esiste, il premio salta il Pokemon e resta il
+// passivo: meglio niente che una specie che non c'e'.
+static const u16 sLeggendari[18] = {
+    SPECIES_ENTEI, SPECIES_SUICUNE, SPECIES_RAIKOU, SPECIES_LATIOS,
+    SPECIES_REGISTEEL, SPECIES_LATIAS, SPECIES_CELEBI, SPECIES_MEWTWO,
+    SPECIES_HOUNDOOM, SPECIES_RAYQUAZA, SPECIES_MACHAMP, SPECIES_LUGIA,
+    SPECIES_GROUDON, SPECIES_REGIROCK, SPECIES_HERACROSS, SPECIES_CROBAT,
+    SPECIES_REGICE, SPECIES_REGIGIGAS,
+};
+
+// --- l'invito ---------------------------------------------------------------
+// Arriva quando il tuo piu' forte tocca il livello: e' una soglia che si vede
+// arrivare, e ti lascia il tempo di prepararti.
+u16 TempoDelTorneo(void)
+{
+    u32 i, massimo = 0;
+
+    if (VarGet(VAR_TORNEO) != TORNEO_NIENTE)
+        return FALSE;
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        u32 liv = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL, NULL);
+
+        if (liv > massimo)
+            massimo = liv;
+    }
+    return massimo >= LIVELLO_TORNEO;
+}
+
+// --- il tabellone -----------------------------------------------------------
+// Tre avversari diversi, sorteggiati fra gli otto: due tornei non sono mai
+// uguali, e uno resta sempre fuori. Stanno tutti e tre in una variabile sola,
+// quattro bit per uno: di variabili libere nel gioco non ne restano molte.
+void SorteggiaTorneo(void)
+{
+    u32 urna[CAPIPALESTRA], quanti = CAPIPALESTRA, i, imballo = 0;
+
+    for (i = 0; i < CAPIPALESTRA; i++)
+        urna[i] = i;
+    for (i = 0; i < TURNI_TORNEO; i++)
+    {
+        u32 preso = Random() % quanti;
+
+        imballo |= urna[preso] << (i * 4);
+        urna[preso] = urna[--quanti];
+    }
+    VarSet(VAR_TORNEO_0, imballo);
+    VarSet(VAR_TORNEO_TURNO, 0);
+    VarSet(VAR_TORNEO, TORNEO_IN_CORSO);
+    if (MODO_COLLAUDO)
+        DebugPrintf("TORNEO: parto con %d Pokemon, il primo ha %d PS su %d",
+                    CalculatePlayerPartyCount(),
+                    GetMonData(&gPlayerParty[0], MON_DATA_HP, NULL),
+                    GetMonData(&gPlayerParty[0], MON_DATA_MAX_HP, NULL));
+    FlagSet(FLAG_TORNEO);
+}
+
+// Chi tocca adesso: si spacchetta il turno e si mette il nome in VAR_1.
+void AvversarioDelTurno(void)
+{
+    u32 turno = VarGet(VAR_TORNEO_TURNO);
+    u32 chi = (VarGet(VAR_TORNEO_0) >> (turno * 4)) & 0xF;
+
+    if (chi >= CAPIPALESTRA)
+        chi = 0;
+    VarSet(VAR_TORNEO_1, chi);
+    if (MODO_COLLAUDO) DebugPrintf("TORNEO: turno %d contro il capo %d", turno, chi);
+    StringCopy(gStringVar1, sNomiCapi[chi]);
+}
+
+// --- la vittoria ------------------------------------------------------------
+void PremioPromozione(void)
+{
+    u32 tipo = VarGet(VAR_TIPO);
+    u32 specie;
+
+    if (MODO_COLLAUDO) DebugPrintf("TORNEO: VINTO, promosso");
+    FlagSet(FLAG_PROMOSSO);
+    VarSet(VAR_TORNEO, TORNEO_VINTO);
+    FlagClear(FLAG_TORNEO);
+
+    // il leggendario del tuo tipo, se in questa versione esiste
+    specie = sLeggendari[(tipo >= 1 && tipo <= 18) ? tipo - 1 : 0];
+    if (IsSpeciesEnabled(specie) && CalculatePlayerPartyCount() < PARTY_SIZE)
+    {
+        ScriptGiveMon(specie, LivelloSfidanteOggi(), ITEM_NONE);
+        StringCopy(gStringVar1, GetSpeciesName(specie));
+        gSpecialVar_Result = TRUE;
+    }
+    else
+    {
+        gSpecialVar_Result = FALSE;   // squadra piena o specie assente
+    }
+}
+
+// --- la fine della corsa ----------------------------------------------------
+// Perdere un turno del torneo chiude la corsa. Si ricomincia da capo, ma i
+// tipi aperti dagli Elite RESTANO: sono l'unica cosa che passa da una corsa
+// all'altra, ed e' il motivo per rigiocare.
+void FineDellaCorsa(void)
+{
+    bool8 tipi[TIPI_DA_APRIRE];
+    u32 i;
+
+    for (i = 0; i < TIPI_DA_APRIRE; i++)
+        tipi[i] = TipoSbloccato(TIPI_APERTI_SUBITO + i);
+
+    if (MODO_COLLAUDO) DebugPrintf("TORNEO: corsa finita, si ricomincia");
+    NewGameInitData();            // azzera tutto, salvataggio compreso
+
+    for (i = 0; i < TIPI_DA_APRIRE; i++)
+        if (tipi[i])
+            SbloccaTipoPerNumero(i);
+
+    AzzeraCreazione();
+    SetMainCallback2(CB2_CreazioneCapopalestra);
+}
+
+// Salvare qui non e' un vezzo: i tipi aperti dagli Elite vivono nel
+// salvataggio, e senza scriverli su disco una corsa finita male se li
+// porterebbe via.
+void SalvaLaPartita(void)
+{
+    TrySavingData(SAVE_NORMAL);
+}
+
+// Il ritorno in palestra: la mappa dipende dal tipo, quindi il warp lo
+// prepara il codice come fa l'ingresso a inizio partita.
+void TornaInPalestra(void)
+{
+    u32 tipo = VarGet(VAR_TIPO);
+
+    if (tipo < 1 || tipo > 6)
+        tipo = 1;
+    SetWarpDestination(sPalestreDelTipo[tipo - 1].gruppo,
+                       sPalestreDelTipo[tipo - 1].numero, WARP_ID_NONE,
+                       sPalestreDelTipo[tipo - 1].x,
+                       sPalestreDelTipo[tipo - 1].y);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
+}

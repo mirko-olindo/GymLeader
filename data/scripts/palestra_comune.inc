@@ -4,12 +4,38 @@
 Palestra_EventScript_Funzionario::
 	lock
 	faceplayer
+@ prima di tutto: e' arrivato l'invito al torneo?
+	goto_if_eq VAR_TORNEO, 1, Palestra_EventScript_OffriTorneo
+	specialvar VAR_RESULT, TempoDelTorneo
+	goto_if_ne VAR_RESULT, 0, Palestra_EventScript_Invito
 	msgbox Palestra_Text_ChiudereOggi, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Palestra_EventScript_ChiudiGiornata
 	buffernumberstring 0, VAR_GIORNO
 	buffernumberstring 1, VAR_FAMA
 	buffernumberstring 2, VAR_RISPETTO
 	msgbox Palestra_Text_Rapporto, MSGBOX_DEFAULT
+	release
+	end
+
+@ --- IL TORNEO: l'invito, e la partenza ---
+Palestra_EventScript_Invito::
+	setvar VAR_TORNEO, 1
+	msgbox Palestra_Text_Invito, MSGBOX_DEFAULT
+	release
+	end
+
+Palestra_EventScript_OffriTorneo::
+	msgbox Palestra_Text_Andiamo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_ForseDopo
+	closemessage
+	special SorteggiaTorneo
+	special AvversarioDelTurno
+	warp MAP_SALA_TORNEO, 4, 6
+	waitstate
+	end
+
+Palestra_EventScript_ForseDopo::
+	msgbox Palestra_Text_ForseDopo, MSGBOX_DEFAULT
 	release
 	end
 
@@ -322,6 +348,22 @@ Palestra_Text_PassivoPreso:
 
 Palestra_Text_PresoStrumento:
 	.string "Hai preso {STR_VAR_1}.$"
+
+Palestra_Text_Invito:
+	.string "Fermo. E' arrivata una cosa.\p"
+	.string "La Lega organizza un torneo fra\n"
+	.string "capipalestra, e ci vuole anche te.\p"
+	.string "Otto partecipanti, tre turni.\n"
+	.string "Chi perde e' fuori. Fuori davvero.$"
+
+Palestra_Text_Andiamo:
+	.string "Il torneo aspetta te.\p"
+	.string "Ti avverto: se perdi un turno,\n"
+	.string "la Lega ti revoca la palestra.\pAndiamo?$"
+
+Palestra_Text_ForseDopo:
+	.string "Fai con calma. Allenati.\n"
+	.string "Quando sei pronto, sono qui.$"
 
 Palestra_Text_Mercante:
 	.string "Rifornimenti per la palestra.\nGuardi pure.$"

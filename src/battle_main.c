@@ -2013,6 +2013,9 @@ u32 LivelloSfidanteOggi(void)
 {
     u32 livello = LIVELLO_BASE + (VarGet(VAR_GIORNO) / 7) * LIVELLO_PER_SETTIMANA;
 
+    // dopo il torneo la palestra e' di grado piu' alto: arriva gente piu' forte
+    if (FlagGet(FLAG_PROMOSSO))
+        livello += BONUS_PROMOZIONE;
     if (livello > MAX_LEVEL)
         livello = MAX_LEVEL;
     return livello;
@@ -2075,7 +2078,19 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         retVal = CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum), halfTeam, gBattleTypeFlags);
     }
     if (trainerNum >= SFIDANTE_PRIMO && trainerNum <= SFIDANTE_ULTIMO)
-        ScalaSquadraSfidante(party, retVal, trainerNum == SFIDANTE_ULTIMO ? BONUS_ASSO : 0);
+    {
+        // l'asso e gli Elite stanno sopra la fila normale: sono i numeri dal
+        // tredicesimo in su della nostra tabella
+        u32 bonus = (trainerNum >= SFIDANTE_PRIMO + 12) ? BONUS_ASSO : 0;
+
+        ScalaSquadraSfidante(party, retVal, bonus);
+    }
+    else if (FlagGet(FLAG_TORNEO))
+    {
+        // al torneo si combattono i capipalestra veri, con le loro squadre:
+        // i livelli pero' li riportiamo sulla tua giornata, un po' sopra
+        ScalaSquadraSfidante(party, retVal, BONUS_TORNEO);
+    }
     return retVal;
 }
 
