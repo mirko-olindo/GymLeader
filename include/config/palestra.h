@@ -45,6 +45,12 @@
 // aggirarla allevandoli da piccoli.
 #define DISUBBIDIENZA FALSE
 
+// Anche gli sfidanti possono avere un cromatico. Uno su quaranta: piu' raro
+// del tuo (uno su dieci fra i premi), perche' il tuo te lo sei scelto e il
+// suo te lo trovi davanti. Serve a far esistere il momento in cui esce dalla
+// palla qualcosa che non ti aspettavi.
+#define CROMATICO_AVVERSARIO 40
+
 // Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
 // giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.
 #define SQUADRA_SFIDA      3

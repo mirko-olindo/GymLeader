@@ -643,6 +643,7 @@ gSpecials::
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
 	def_special ApriSchermataPremio, waitstate=1
+	def_special DaiStrumentoAlMon
 
 	def_special ApriSchermataPassivo, waitstate=1
 	def_special TempoDelPassivo

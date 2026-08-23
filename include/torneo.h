@@ -39,5 +39,6 @@ void FineDellaCorsa(void);
 void SalvaLaPartita(void);
 void TornaInPalestra(void);
 void ProvaPreparaTorneo(void);
+u32 TettoSquadraAvversaria(void);
 
 #endif // GUARD_TORNEO_H

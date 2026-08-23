@@ -1,4 +1,6 @@
 #include "global.h"
+#include "torneo.h"
+#include "config/palestra.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -1885,6 +1887,12 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             monsCount = trainer->partySize;
         }
 
+        // IL TETTO DELLA CORSA. Qui gli sfidanti sono cinque al giorno e il
+        // torneo sale di turno in turno: quanti ne schierano lo decide il
+        // momento, non la scheda dell'allenatore. Vedi TettoSquadraAvversaria.
+        if (monsCount > TettoSquadraAvversaria())
+            monsCount = TettoSquadraAvversaria();
+
         u32 monIndices[monsCount];
         DoTrainerPartyPool(trainer, monIndices, monsCount, battleTypeFlags);
 
@@ -1912,7 +1920,11 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             else if (partyData[monIndex].gender == TRAINER_MON_RANDOM_GENDER)
                 personalityValue = (personalityValue & 0xFFFFFF00) | GeneratePersonalityForGender(Random() & 1 ? MON_MALE : MON_FEMALE, partyData[monIndex].species);
             ModifyPersonalityForNature(&personalityValue, partyData[monIndex].nature);
-            if (partyData[monIndex].isShiny)
+            // Cromatico per scelta di chi ha scritto la scheda, oppure per
+            // fortuna: anche chi ti sfida puo' tirare fuori dalla palla
+            // qualcosa che non ti aspettavi.
+            if (partyData[monIndex].isShiny
+             || (CROMATICO_AVVERSARIO && (Random() % CROMATICO_AVVERSARIO) == 0))
             {
                 otId.method = OT_ID_PRESET;
                 otId.value = HIHALF(personalityValue) ^ LOHALF(personalityValue);

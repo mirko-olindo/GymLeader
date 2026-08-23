@@ -83,8 +83,25 @@ Palestra_EventScript_PremioCromatico::
 	msgbox Palestra_Text_PresoCromatico, MSGBOX_DEFAULT
 	goto Palestra_EventScript_PremioFine
 
+@ LO STRUMENTO SI DA' SUBITO, se vuoi.
+@ Uno strumento che finisce in borsa e' uno strumento che ti dimentichi:
+@ dopo cinque lotte non ricordi piu' di averlo vinto. Il momento per
+@ decidere a chi darlo e' questo.
 Palestra_EventScript_PresoStrumento::
 	msgbox Palestra_Text_PresoStrumento, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+@ ChoosePartyMon riscrive VAR_0x8004 col posto scelto: l'oggetto va messo
+@ al sicuro prima, o si perde per strada.
+	copyvar VAR_0x8006, VAR_0x8004
+	msgbox Palestra_Text_DarloSubito, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PremioFine
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Palestra_EventScript_PremioFine
+	special DaiStrumentoAlMon
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_PremioFine
+	msgbox Palestra_Text_Consegnato, MSGBOX_DEFAULT
 Palestra_EventScript_PremioFine::
 	waitfanfare
 	closemessage
@@ -358,6 +375,12 @@ Palestra_Text_PassivoPreso:
 
 Palestra_Text_PresoStrumento:
 	.string "Hai preso {STR_VAR_1}.$"
+
+Palestra_Text_DarloSubito:
+	.string "Lo dai subito a qualcuno?$"
+
+Palestra_Text_Consegnato:
+	.string "{STR_VAR_1} adesso tiene\n{STR_VAR_2}.$"
 
 Palestra_Text_Invito:
 	.string "Fermo. E' arrivata una cosa.\p"

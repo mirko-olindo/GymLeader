@@ -695,3 +695,37 @@ u16 TempoDelPassivo(void)
             return TRUE;
     return FALSE;   // li hai gia' tutti
 }
+
+// LO STRUMENTO SI DA' SUBITO.
+//
+// Un ferrivecchi che finisce in borsa e' un ferrivecchi che ti dimentichi:
+// dopo cinque lotte non ricordi piu' di averlo vinto. Il momento in cui
+// serve decidere a chi darlo e' quello in cui te lo consegnano.
+//
+// L'oggetto arriva in VAR_0x8006 (VAR_0x8004 lo riscrive ChoosePartyMon con
+// il posto scelto), e chi lo teneva prima se lo vede restituire in borsa
+// invece di perderlo.
+void DaiStrumentoAlMon(void)
+{
+    u32 posto = VarGet(VAR_0x8004);
+    u16 nuovo = VarGet(VAR_0x8006);
+    u16 vecchio;
+
+    if (posto >= CalculatePlayerPartyCount() || nuovo == ITEM_NONE)
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+
+    vecchio = GetMonData(&gPlayerParty[posto], MON_DATA_HELD_ITEM, NULL);
+    if (vecchio != ITEM_NONE)
+        AddBagItem(vecchio, 1);
+
+    SetMonData(&gPlayerParty[posto], MON_DATA_HELD_ITEM, &nuovo);
+    RemoveBagItem(nuovo, 1);
+
+    GetMonData(&gPlayerParty[posto], MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    StringCopy(gStringVar2, GetItemName(nuovo));
+    gSpecialVar_Result = TRUE;
+}

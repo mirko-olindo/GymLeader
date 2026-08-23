@@ -56,13 +56,18 @@ SalaTorneo_EventScript_Combatti::
 @ qualcuno che attraversa la sala per farla.
 	msgbox Torneo_Text_TurnoVinto, MSGBOX_DEFAULT
 	closemessage
-	call SalaTorneo_EventScript_EsceAvversario
+@ Un turno del torneo vale una vittoria come le altre: premio.
+	addvar VAR_VITTORIE, 1
+	call Palestra_EventScript_Premio
 	call SalaTorneo_EventScript_GioiCura
 	addvar VAR_TORNEO_TURNO, 1
 	goto_if_lt VAR_TORNEO_TURNO, 3, SalaTorneo_EventScript_Prossimo
 	goto SalaTorneo_EventScript_Vinto
 
 SalaTorneo_EventScript_Prossimo::
+@ Se ne va SOLO se ne arriva un altro: dopo l'ultima lotta resta sul
+@ ring, perche' e' l'unico che ti ha visto vincere tutte e tre.
+	call SalaTorneo_EventScript_EsceAvversario
 	special AvversarioDelTurno
 	call SalaTorneo_EventScript_MettoFaccia
 @ Rinasce FUORI DALLO SCHERMO, al fondo della sala: lo sprite si
@@ -106,6 +111,13 @@ SalaTorneo_EventScript_GioiCura::
 	return
 
 @ Le si puo' parlare anche fra un turno e l'altro.
+SalaTorneo_EventScript_Funzionario::
+	lock
+	faceplayer
+	msgbox Torneo_Text_Funzionario, MSGBOX_DEFAULT
+	release
+	end
+
 SalaTorneo_EventScript_Gioi::
 	lock
 	faceplayer
@@ -115,9 +127,31 @@ SalaTorneo_EventScript_Gioi::
 	release
 	end
 
-@ --- hai vinto tutto ---
+@ --- hai vinto tutto: la premiazione ---
+@
+@ Prima non succedeva niente: una riga di testo e via a casa. Tre
+@ lotte per arrivarci meritano che qualcuno te lo dica in faccia.
 SalaTorneo_EventScript_Vinto::
+	fadedefaultbgm
+	playbgm MUS_VICTORY_LEAGUE, 0
 	msgbox Torneo_Text_Vinto, MSGBOX_DEFAULT
+	closemessage
+@ l'ultimo battuto resta li' e ti guarda, invece di sparire
+	applymovement 1, SalaTorneo_Mov_Applaude
+	waitmovement 0
+@ il funzionario della Lega scende dal bordo campo
+	applymovement 3, SalaTorneo_Mov_FunzionarioPremia
+	waitmovement 0
+	applymovement LOCALID_PLAYER, SalaTorneo_Mov_GuardaSu
+	waitmovement 0
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Torneo_Text_Cerimonia, MSGBOX_DEFAULT
+	closemessage
+@ Gioi si avvicina anche lei
+	applymovement 2, SalaTorneo_Mov_GioiArriva
+	waitmovement 0
+	msgbox Torneo_Text_GioiComplimenti, MSGBOX_DEFAULT
 	closemessage
 	special PremioPromozione
 	playfanfare MUS_OBTAIN_TMHM
@@ -373,6 +407,19 @@ Torneo_Text_Aspetta:
 Torneo_Text_Sconfitto:
 	.string "Non me l'aspettavo.$"
 
+Torneo_Text_Cerimonia:
+	.string "A nome della Lega.\p"
+	.string "{PLAYER}, capopalestra da {STR_VAR_1} giorni,\n"
+	.string "{STR_VAR_2} incontri vinti.\p"
+	.string "Nessuno qui dentro ci era mai\narrivato al primo tentativo.$"
+
+Torneo_Text_GioiComplimenti:
+	.string "Te li ho rimessi in piedi tre volte\noggi.\p"
+	.string "La quarta te la risparmio:\nhai vinto.$"
+
+Torneo_Text_Funzionario:
+	.string "Tre turni. Chi perde torna a casa.$"
+
 Torneo_Text_Vinto:
 	.string "HAI VINTO IL TORNEO.\p"
 	.string "Otto capipalestra, e in piedi\nsei rimasto tu.$"
@@ -425,6 +472,24 @@ SalaTorneo_Mov_GuardaDestra:
 
 SalaTorneo_Mov_GuardaSinistra:
 	face_left
+	step_end
+
+SalaTorneo_Mov_GuardaSu:
+	face_up
+	step_end
+
+SalaTorneo_Mov_Applaude:
+	face_left
+	delay_16
+	emote_exclamation_mark
+	step_end
+
+SalaTorneo_Mov_FunzionarioPremia:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_down
 	step_end
 
 Torneo_Text_Promosso:

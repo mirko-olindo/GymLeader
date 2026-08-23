@@ -10,4 +10,6 @@ void CB2_SchermataPassivo(void);
 void ApriSchermataPassivo(void);
 u16 TempoDelPassivo(void);
 
+void DaiStrumentoAlMon(void);
+
 #endif // GUARD_PREMIO_H

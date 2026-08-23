@@ -215,3 +215,26 @@ void ProvaPreparaTorneo(void)
     SbloccaTipoPerNumero(ELITE_ERBA);
 #endif
 }
+
+// QUANTI POKEMON SCHIERA CHI TI SFIDA.
+//
+// Nel torneo la squadra cresce a ogni turno: tre ai quarti, quattro in
+// semifinale, sei in finale. Cosi' la difficolta' sale mentre sali, e la
+// finale e' l'unica lotta piena del gioco. Prima schieravano tutti sei
+// dall'inizio, e il primo turno era gia' il piu' lungo.
+//
+// Fuori dal torneo vale SQUADRA_SFIDA: cinque lotte al giorno devono starci
+// in una giornata.
+u32 TettoSquadraAvversaria(void)
+{
+    static const u8 sTettoDelTurno[TURNI_TORNEO] = { 3, 4, 6 };
+    u32 turno;
+
+    if (VarGet(VAR_TORNEO) != TORNEO_IN_CORSO)
+        return SQUADRA_SFIDA;
+
+    turno = VarGet(VAR_TORNEO_TURNO);
+    if (turno >= TURNI_TORNEO)
+        return SQUADRA_EVENTO;
+    return sTettoDelTurno[turno];
+}
