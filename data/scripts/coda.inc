@@ -34,6 +34,9 @@ Coda_EventScript_ForseElite::
 Coda_EventScript_NienteElite::
 	return
 
+@ TUTTI, Elite compresi. Ne ripuliva tredici su venticinque: le flag
+@ degli Elite restavano su per sempre, e trainerbattle vede la flag
+@ alzata e non combatte. Il primo Elite che tornava era muto.
 Coda_EventScript_PuliscoFlag::
 	cleartrainerflag TRAINER_SFIDANTE_1
 	cleartrainerflag TRAINER_SFIDANTE_2
@@ -48,6 +51,18 @@ Coda_EventScript_PuliscoFlag::
 	cleartrainerflag TRAINER_SFIDANTE_11
 	cleartrainerflag TRAINER_SFIDANTE_12
 	cleartrainerflag TRAINER_SFIDANTE_13
+	cleartrainerflag TRAINER_SFIDANTE_14
+	cleartrainerflag TRAINER_SFIDANTE_15
+	cleartrainerflag TRAINER_SFIDANTE_16
+	cleartrainerflag TRAINER_SFIDANTE_17
+	cleartrainerflag TRAINER_SFIDANTE_18
+	cleartrainerflag TRAINER_SFIDANTE_19
+	cleartrainerflag TRAINER_SFIDANTE_20
+	cleartrainerflag TRAINER_SFIDANTE_21
+	cleartrainerflag TRAINER_SFIDANTE_22
+	cleartrainerflag TRAINER_SFIDANTE_23
+	cleartrainerflag TRAINER_SFIDANTE_24
+	cleartrainerflag TRAINER_SFIDANTE_25
 	return
 
 Coda_EventScript_MettoFacce::

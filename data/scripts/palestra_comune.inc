@@ -228,6 +228,16 @@ Palestra_EventScript_ChiudiGiornata::
 	call Common_EventScript_OutOfCenterPartyHeal
 	setvar VAR_FASE, 0
 	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
+	closemessage
+@ TI ALZI DALLA POSTAZIONE.
+@ La giornata dopo la fa partire il trigger sulla casella della postazione,
+@ e i trigger scattano solo quando ci ENTRI. Chiudendo la giornata pero' sei
+@ gia' fermo li' sopra: il trigger non poteva scattare, e il giorno dopo non
+@ cominciava mai finche' non ti spostavi per caso e tornavi indietro.
+@ Quindi ti si fa alzare: rimetterti al posto e' il gesto che apre la
+@ giornata, ed e' anche il momento per girare, salvare, riordinare.
+	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
+	waitmovement 0
 Palestra_EventScript_BastaTutto::
 	releaseall
 	end
@@ -397,3 +407,8 @@ Palestra_Text_CuraChiesta:
 Palestra_Text_InFila:
 	.string "Aspetto il mio turno.$"
 
+
+@ un passo indietro: libera la casella della postazione
+Palestra_Mov_AlzatiDalPosto:
+	walk_down
+	step_end

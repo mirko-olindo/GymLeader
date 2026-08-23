@@ -30,6 +30,10 @@ SalaTorneo_EventScript_Avversario::
 SalaTorneo_EventScript_Turno::
 	lockall
 	special AvversarioDelTurno
+@ PRIMA lo si vede salire sul ring. Partiva la lotta e basta, con
+@ l'avversario fermo al bordo dello schermo: non si capiva nemmeno
+@ chi fosse arrivato.
+	call SalaTorneo_EventScript_EntraAvversario
 	buffernumberstring 1, VAR_TORNEO_TURNO
 	goto_if_eq VAR_TORNEO_TURNO, 0, SalaTorneo_EventScript_DiciQuarti
 	goto_if_eq VAR_TORNEO_TURNO, 1, SalaTorneo_EventScript_DiciSemi
@@ -47,10 +51,13 @@ SalaTorneo_EventScript_Combatti::
 	call SalaTorneo_EventScript_Duello
 	special GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, SalaTorneo_EventScript_Perso
-@ vinto il turno: si cura e si va avanti
+@ vinto il turno: l'avversario se ne va, Gioi arriva e ti rimette
+@ in sesto. La cura c'era gia', ma avveniva nel vuoto: adesso c'e'
+@ qualcuno che attraversa la sala per farla.
 	msgbox Torneo_Text_TurnoVinto, MSGBOX_DEFAULT
 	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
+	call SalaTorneo_EventScript_EsceAvversario
+	call SalaTorneo_EventScript_GioiCura
 	addvar VAR_TORNEO_TURNO, 1
 	goto_if_lt VAR_TORNEO_TURNO, 3, SalaTorneo_EventScript_Prossimo
 	goto SalaTorneo_EventScript_Vinto
@@ -58,11 +65,54 @@ SalaTorneo_EventScript_Combatti::
 SalaTorneo_EventScript_Prossimo::
 	special AvversarioDelTurno
 	call SalaTorneo_EventScript_MettoFaccia
+@ Rinasce FUORI DALLO SCHERMO, al fondo della sala: lo sprite si
+@ legge solo alla nascita, quindi il cambio di faccia va fatto
+@ mentre nessuno guarda. Poi rientrera' camminando.
 	removeobject 1
 	clearflag FLAG_SFIDANTE_0
 	addobject 1
 	msgbox Torneo_Text_Prossimo, MSGBOX_DEFAULT
 	releaseall
+	end
+
+@ --- la scena: chi entra, chi esce, chi cura -----------------
+
+@ L'avversario sale sul ring. Entra dal fondo, si ferma a tre
+@ caselle e ti guarda: e' il momento in cui capisci chi hai davanti.
+SalaTorneo_EventScript_EntraAvversario::
+	applymovement 1, SalaTorneo_Mov_SaliSulRing
+	waitmovement 0
+	applymovement LOCALID_PLAYER, SalaTorneo_Mov_GuardaDestra
+	waitmovement 0
+	return
+
+@ Battuto, se ne torna da dove e' venuto.
+SalaTorneo_EventScript_EsceAvversario::
+	applymovement 1, SalaTorneo_Mov_ScendiDalRing
+	waitmovement 0
+	return
+
+@ GIOI. Attraversa la sala, ti rimette in sesto, torna al suo posto.
+SalaTorneo_EventScript_GioiCura::
+	applymovement 2, SalaTorneo_Mov_GioiArriva
+	waitmovement 0
+	applymovement LOCALID_PLAYER, SalaTorneo_Mov_GuardaSinistra
+	waitmovement 0
+	msgbox Torneo_Text_Gioi, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	applymovement 2, SalaTorneo_Mov_GioiTorna
+	waitmovement 0
+	return
+
+@ Le si puo' parlare anche fra un turno e l'altro.
+SalaTorneo_EventScript_Gioi::
+	lock
+	faceplayer
+	msgbox Torneo_Text_GioiFerma, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	release
 	end
 
 @ --- hai vinto tutto ---
@@ -304,8 +354,15 @@ Torneo_Text_Finale:
 	.string "Sei arrivato fin qui. Manca\n{STR_VAR_1}.$"
 
 Torneo_Text_TurnoVinto:
-	.string "Passi il turno.\p"
-	.string "Ti rimettono in sesto la squadra.\nNon puoi cambiarla: e' quella.$"
+	.string "Passi il turno.$"
+
+Torneo_Text_Gioi:
+	.string "Fermo li', ci penso io.\p"
+	.string "La squadra non puoi cambiarla,\nma almeno te la rimetto in piedi.$"
+
+Torneo_Text_GioiFerma:
+	.string "Vuoi che dia un'occhiata?\p"
+	.string "Ecco fatto. Torna quando vuoi.$"
 
 Torneo_Text_Prossimo:
 	.string "Il prossimo e' {STR_VAR_1}.$"
@@ -322,6 +379,53 @@ Torneo_Text_Vinto:
 
 Torneo_Text_Leggendario:
 	.string "La Lega ti affida {STR_VAR_1}.$"
+
+@ --- i movimenti della scena ---
+
+SalaTorneo_Mov_SaliSulRing:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+SalaTorneo_Mov_ScendiDalRing:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+SalaTorneo_Mov_GioiArriva:
+	walk_right
+	walk_right
+	face_right
+	step_end
+
+SalaTorneo_Mov_GioiTorna:
+	walk_left
+	walk_left
+	face_right
+	step_end
+
+SalaTorneo_Mov_GuardaDestra:
+	face_right
+	step_end
+
+SalaTorneo_Mov_GuardaSinistra:
+	face_left
+	step_end
 
 Torneo_Text_Promosso:
 	.string "La tua palestra sale di grado.\p"
