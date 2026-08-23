@@ -63,28 +63,6 @@ Palestra_EventScript_NienteMosse::
 	release
 	end
 
-@ --- il mercante ---
-Palestra_EventScript_Mercante::
-	lock
-	faceplayer
-	msgbox Palestra_Text_Mercante, MSGBOX_DEFAULT
-	pokemart Palestra_Merce
-	release
-	end
-
-	.align 2
-Palestra_Merce:
-	.2byte ITEM_POTION
-	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_BURN_HEAL
-	.2byte ITEM_ICE_HEAL
-	.2byte ITEM_REVIVE
-	.2byte ITEM_ETHER
-	.2byte ITEM_NONE
-
 Palestra_EventScript_Basta::
 	release
 	end
@@ -386,9 +364,6 @@ Palestra_Text_Andiamo:
 Palestra_Text_ForseDopo:
 	.string "Fai con calma. Allenati.\n"
 	.string "Quando sei pronto, sono qui.$"
-
-Palestra_Text_Mercante:
-	.string "Rifornimenti per la palestra.\nGuardi pure.$"
 
 Palestra_Text_ChiudereOggi:
 	.string "Vuole che chiuda per oggi?$"
