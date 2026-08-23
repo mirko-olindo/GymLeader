@@ -32,6 +32,10 @@
 // Va spento per giocare sul serio.
 #define PROVA_TORNEO TRUE
 
+// Per vedere il bar pieno senza battere prima mezzo mondo: segna come gia'
+// battuti qualche Elite e qualche capopalestra. Va spento per giocare.
+#define PROVA_BAR TRUE
+
 // LA DISUBBIDIENZA NON HA SENSO QUI.
 //
 // Nel gioco originale i Pokemon oltre un certo livello ti ignorano finche'

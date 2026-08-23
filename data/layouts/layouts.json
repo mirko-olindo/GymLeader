@@ -9393,6 +9393,16 @@
       "secondary_tileset": "gTileset_BattleDome",
       "border_filepath": "data/layouts/SalaTorneo/border.bin",
       "blockdata_filepath": "data/layouts/SalaTorneo/map.bin"
+    },
+    {
+      "id": "LAYOUT_BAR",
+      "name": "Bar_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_RestaurantHotel",
+      "border_filepath": "data/layouts/Bar/border.bin",
+      "blockdata_filepath": "data/layouts/Bar/map.bin"
     }
   ]
 }

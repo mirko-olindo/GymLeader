@@ -105,8 +105,8 @@
       "x": 6,
       "y": 17,
       "elevation": 0,
-      "dest_map": "MAP_FALLARBOR_TOWN_COZMOS_HOUSE",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_BAR",
+      "dest_warp_id": "1"
     },
     {
       "x": 1,

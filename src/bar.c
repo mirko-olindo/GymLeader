@@ -1,0 +1,139 @@
+// IL BAR — chi c'e' stasera.
+//
+// Il bar mostra CINQUE persone fra tutte quelle che hai battuto. Non venti:
+// gli sprite scelti a tempo di gioco vengono da una riserva di dieci, e ogni
+// avventore ne consuma due, uno lui e uno il suo Pokemon simbolo.
+//
+// CHI C'E' DIPENDE DAL GIORNO, e non e' scritto da nessuna parte.
+// Di variabili libere nel gioco non ne resta nemmeno una, quindi la
+// compagnia di stasera non si puo' ricordare: si RICALCOLA. Stesso giorno e
+// stesse persone battute danno sempre lo stesso risultato, quindi chi apre la
+// porta e chi poi ci parla vedono la stessa gente. E siccome il giorno
+// avanza, la compagnia gira da sola: gente diversa ogni sera, gratis.
+
+#include "global.h"
+#include "bar.h"
+#include "config/palestra.h"
+#include "constants/flags.h"
+#include "constants/event_objects.h"
+#include "elite.h"
+#include "event_data.h"
+#include "string_util.h"
+#include "overworld.h"
+#include "constants/maps.h"
+#include "torneo.h"
+#include "nomi_bar.h"
+
+static const u16 sFlagCapo[CAPIPALESTRA] = {
+    FLAG_CAPO_0, FLAG_CAPO_1, FLAG_CAPO_2, FLAG_CAPO_3,
+    FLAG_CAPO_4, FLAG_CAPO_5, FLAG_CAPO_6, FLAG_CAPO_7,
+};
+
+// Chi hai battuto, in ordine fisso: prima i dodici Elite, poi gli otto
+// capipalestra. L'ordine e' quello delle tabelle in monta_bar.py.
+static u32 CompagniaDiStasera(u8 *fuori)
+{
+    u32 i, quanti = 0;
+
+    for (i = 0; i < TIPI_DA_APRIRE; i++)
+        if (TipoSbloccato(TIPI_APERTI_SUBITO + i))
+            fuori[quanti++] = i;
+    for (i = 0; i < CAPIPALESTRA; i++)
+        if (FlagGet(sFlagCapo[i]))
+            fuori[quanti++] = TIPI_DA_APRIRE + i;
+    return quanti;
+}
+
+// Il posto n di stasera: chi ci siede, oppure NESSUNO.
+u32 ChiSiedeAl(u32 posto)
+{
+    u8 gente[QUANTI_AL_BAR];
+    u32 quanti = CompagniaDiStasera(gente);
+
+    if (posto >= POSTI_AL_BAR || quanti == 0)
+        return NESSUNO;
+    if (quanti <= POSTI_AL_BAR)
+        return posto < quanti ? gente[posto] : NESSUNO;
+    // piu' gente che posti: si scorre di uno al giorno, cosi' col tempo li
+    // rivedi tutti invece di trovare sempre gli stessi cinque
+    return gente[(VarGet(VAR_GIORNO) + posto) % quanti];
+}
+
+// All'ingresso: si accendono i posti occupati e si sceglie ogni sprite.
+void ApreIlBar(void)
+{
+    u32 posto;
+
+    for (posto = 0; posto < POSTI_AL_BAR; posto++)
+    {
+        u32 chi = ChiSiedeAl(posto);
+
+        if (chi == NESSUNO)
+        {
+            // la flag ALZATA nasconde l'oggetto: il posto resta vuoto
+            FlagSet(FLAG_AVVENTORE_0 + posto);
+            continue;
+        }
+        FlagClear(FLAG_AVVENTORE_0 + posto);
+        VarSet(VAR_OBJ_GFX_ID_0 + posto, sSpriteAlBar[chi]);
+        VarSet(VAR_OBJ_GFX_ID_5 + posto, sSimboloAlBar[chi]);
+    }
+}
+
+// Con chi stai parlando: lo script passa il posto e riceve la persona.
+void AvventoreDelPosto(void)
+{
+    u32 chi = ChiSiedeAl(VarGet(VAR_0x8000));
+
+    gSpecialVar_Result = chi;
+    if (chi != NESSUNO)
+        StringCopy(gStringVar1, sNomiAlBar[chi]);
+}
+
+// LA PORTA DI CASA.
+//
+// Al bar si entra da cinque citta' diverse — quella la sceglie la palestra a
+// inizio corsa — e la stessa porta deve riportarti nella tua. Non si puo'
+// scrivere una destinazione fissa nella mappa: si mette qui, ogni volta che
+// il bar si apre, e le uscite la seguono.
+//
+// La tabella sPortaInCitta la genera monta_bar.py: le stesse coordinate
+// agganciano la porta in citta' e ti riportano fuori, e scritte due volte
+// prima o poi divergono.
+
+void PortaDelBar(void)
+{
+    u32 citta = VarGet(VAR_CITTA);
+
+    if (citta >= ARRAY_COUNT(sPortaInCitta))
+        citta = 0;
+    SetDynamicWarpWithCoords(0, sPortaInCitta[citta].gruppo, sPortaInCitta[citta].numero,
+                             WARP_ID_NONE, sPortaInCitta[citta].x, sPortaInCitta[citta].y);
+}
+
+// Chi hai appena battuto nel torneo. Gli Elite li segna gia' SbloccaTipoElite
+// quando apri il loro tipo; i capipalestra invece non li segnava nessuno, e
+// senza questo il bar non li avrebbe visti arrivare mai.
+void SegnaChiHaiBattuto(void)
+{
+    u32 chi = VarGet(VAR_TORNEO_1);
+
+    if (chi < CAPIPALESTRA)
+        FlagSet(sFlagCapo[chi]);
+    else if (chi < IN_TABELLONE)
+        SbloccaTipoPerNumero(chi - CAPIPALESTRA);
+}
+
+// SOLO PER GUARDARE IL BAR. Con nessuno battuto il locale e' vuoto, e vuoto
+// non si capisce se funziona. Con PROVA_BAR spento non fa nulla.
+void ProvaRiempiIlBar(void)
+{
+#if PROVA_BAR
+    u32 i;
+
+    for (i = 0; i < 4; i++)
+        SbloccaTipoPerNumero(i);
+    for (i = 0; i < 4; i++)
+        FlagSet(sFlagCapo[i]);
+#endif
+}

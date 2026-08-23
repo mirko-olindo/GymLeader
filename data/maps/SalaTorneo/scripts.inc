@@ -57,6 +57,8 @@ SalaTorneo_EventScript_Combatti::
 	msgbox Torneo_Text_TurnoVinto, MSGBOX_DEFAULT
 	closemessage
 @ Un turno del torneo vale una vittoria come le altre: premio.
+@ E chi hai battuto va segnato: e' cosi' che poi lo ritrovi al bar.
+	special SegnaChiHaiBattuto
 	addvar VAR_VITTORIE, 1
 	call Palestra_EventScript_Premio
 	call SalaTorneo_EventScript_GioiCura

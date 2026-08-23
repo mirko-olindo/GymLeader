@@ -1747,4 +1747,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PalestraAcciaio/scripts.inc"
 	.include "data/maps/PalestraFolletto/scripts.inc"
 	.include "data/scripts/coda.inc"
+	.include "data/maps/Bar/scripts.inc"
 	.include "data/maps/SalaTorneo/scripts.inc"

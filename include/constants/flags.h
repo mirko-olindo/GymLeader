@@ -75,19 +75,19 @@
 #define FLAG_TIPO_11 0x35 // tipo bloccato 11 aperto da un Elite
 #define FLAG_TORNEO 0x36 // sei dentro il torneo
 #define FLAG_PROMOSSO 0x37 // hai vinto il torneo
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
+#define FLAG_AVVENTORE_0 0x38 // bar: il posto 0 e occupato
+#define FLAG_AVVENTORE_1 0x39 // bar: il posto 1 e occupato
+#define FLAG_AVVENTORE_2 0x3A // bar: il posto 2 e occupato
+#define FLAG_AVVENTORE_3 0x3B // bar: il posto 3 e occupato
+#define FLAG_AVVENTORE_4 0x3C // bar: il posto 4 e occupato
+#define FLAG_CAPO_0 0x3D // hai battuto il capopalestra 0
+#define FLAG_CAPO_1 0x3E // hai battuto il capopalestra 1
+#define FLAG_CAPO_2 0x3F // hai battuto il capopalestra 2
+#define FLAG_CAPO_3 0x40 // hai battuto il capopalestra 3
+#define FLAG_CAPO_4 0x41 // hai battuto il capopalestra 4
+#define FLAG_CAPO_5 0x42 // hai battuto il capopalestra 5
+#define FLAG_CAPO_6 0x43 // hai battuto il capopalestra 6
+#define FLAG_CAPO_7 0x44 // hai battuto il capopalestra 7
 #define FLAG_UNUSED_0x045    0x45 // Unused Flag
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag

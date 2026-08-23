@@ -644,6 +644,10 @@ gSpecials::
 	def_special CheckAddCoins
 	def_special ApriSchermataPremio, waitstate=1
 	def_special DaiStrumentoAlMon
+	def_special ApreIlBar
+	def_special AvventoreDelPosto
+	def_special PortaDelBar
+	def_special SegnaChiHaiBattuto
 
 	def_special ApriSchermataPassivo, waitstate=1
 	def_special TempoDelPassivo

@@ -2,6 +2,7 @@
 #include "clock.h"
 #include "new_game.h"
 #include "torneo.h"
+#include "bar.h"
 #include "script_pokemon_util.h"
 #include "random.h"
 #include "pokemon.h"
@@ -159,6 +160,7 @@ static void WarpToTruck(void)
     // alta a livellare, si sta in palestra a ricevere.
     FlagSet(FLAG_EXP_CONDIVISA);
     ProvaPreparaTorneo();   // banco di prova: con PROVA_TORNEO spento non fa nulla
+    ProvaRiempiIlBar();     // idem, con PROVA_BAR
     // la mappa la sceglie la schermata di creazione, in base al tipo
 #else
     if (IS_FRLG)

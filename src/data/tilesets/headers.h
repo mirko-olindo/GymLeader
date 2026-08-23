@@ -836,16 +836,6 @@ const struct Tileset gTileset_UnionRoom =
 #else
 
 // FRLG tilesets
-const struct Tileset gTileset_BuildingFrlg =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_Building_Frlg,
-    .palettes = gTilesetPalettes_Building_Frlg,
-    .metatiles = gMetatiles_Building_Frlg,
-    .metatileAttributes = gMetatileAttributes_Building_Frlg,
-    .callback = NULL,
-};
 
 const struct Tileset gTileset_General_Frlg =
 {
@@ -1364,16 +1354,6 @@ const struct Tileset gTileset_PokemonMansion =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_RestaurantHotel =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RestaurantHotel,
-    .palettes = gTilesetPalettes_RestaurantHotel,
-    .metatiles = gMetatiles_RestaurantHotel,
-    .metatileAttributes = gMetatileAttributes_RestaurantHotel,
-    .callback = NULL,
-};
 
 const struct Tileset gTileset_School =
 {
@@ -1541,3 +1521,27 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+// Le due che servono al BAR: vedi la nota in graphics.h.
+const struct Tileset gTileset_BuildingFrlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Building_Frlg,
+    .palettes = gTilesetPalettes_Building_Frlg,
+    .metatiles = gMetatiles_Building_Frlg,
+    .metatileAttributes = gMetatileAttributes_Building_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RestaurantHotel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RestaurantHotel,
+    .palettes = gTilesetPalettes_RestaurantHotel,
+    .metatiles = gMetatiles_RestaurantHotel,
+    .metatileAttributes = gMetatileAttributes_RestaurantHotel,
+    .callback = NULL,
+};
+
