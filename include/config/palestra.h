@@ -3,8 +3,13 @@
 
 // IL CAPOPALESTRA — configurazione del gioco.
 
-// Salta introduzione e professore: nuova partita = subito in gioco.
-// Mettere a FALSE prima di giocare sul serio.
+// Nuova partita = schermata di creazione e poi subito in palestra, senza
+// camion e senza professore.
+//
+// IL NOME INGANNA: non e' un banco di prova, e' il gioco. Si chiamava cosi'
+// quando la schermata di creazione non esisteva ancora. Mettendolo a FALSE
+// torna l'apertura di Smeraldo — il camion, Birch, il Pokemon da scegliere —
+// che con un capopalestra non c'entra niente.
 #define MODO_PROVA TRUE
 
 // COLLAUDO: la partita si avvia da sola, senza toccare un tasto, e finisce
@@ -30,11 +35,11 @@
 // gia' con una squadra alla soglia, e coi tipi di Justina e Mirmo aperti,
 // cosi' finiscono nel tabellone. Le scelte le fai comunque tu.
 // Va spento per giocare sul serio.
-#define PROVA_TORNEO TRUE
+#define PROVA_TORNEO FALSE
 
 // Per vedere il bar pieno senza battere prima mezzo mondo: segna come gia'
 // battuti qualche Elite e qualche capopalestra. Va spento per giocare.
-#define PROVA_BAR TRUE
+#define PROVA_BAR FALSE
 
 // LA DISUBBIDIENZA NON HA SENSO QUI.
 //
