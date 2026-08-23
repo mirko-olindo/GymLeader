@@ -1404,8 +1404,21 @@ static void NamingScreen_CreatePlayerIcon(void)
     u16 rivalGfxId;
     u8 spriteId;
 
-    rivalGfxId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
+    // Il ritratto e' quello del corpo scelto (VAR_ASPETTO), ma con le spalle
+    // coperte: CreateObjectGraphicsSprite restituisce MAX_SPRITES quando non
+    // ce la fa, e scriverci sopra esce dall'array. Con i corpi di Kanto
+    // succedeva davvero, e il gioco si schiantava uscendo di qui.
+    rivalGfxId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
     spriteId = CreateObjectGraphicsSprite(rivalGfxId, SpriteCallbackDummy, 56, 37, 0);
+    if (spriteId >= MAX_SPRITES)
+    {
+        // ripiego sul corpo standard: meglio la faccia sbagliata che niente
+        rivalGfxId = (((enum Gender)sNamingScreen->monSpecies) == FEMALE)
+                     ? OBJ_EVENT_GFX_MAY_NORMAL : OBJ_EVENT_GFX_BRENDAN_NORMAL;
+        spriteId = CreateObjectGraphicsSprite(rivalGfxId, SpriteCallbackDummy, 56, 37, 0);
+    }
+    if (spriteId >= MAX_SPRITES)
+        return;                       // senza ritratto, ma vivi
     gSprites[spriteId].oam.priority = 3;
     StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_SOUTH);
 }

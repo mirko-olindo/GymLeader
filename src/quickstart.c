@@ -96,7 +96,11 @@ static void CB2_SkipToNewGame(void)
         ResetSpriteData();
         FreeAllSpritePalettes();
         ResetTasks();
+#if MODO_PROVA
+        SetMainCallback2(CB2_NuovaPartitaConCreazione);
+#else
         SetMainCallback2(CB2_NewGame);
+#endif
     }
 }
 

@@ -91,7 +91,7 @@
       "x": 8,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_FALLARBOR_TOWN_BATTLE_TENT_LOBBY",
+      "dest_map": "MAP_DYNAMIC",
       "dest_warp_id": "0"
     },
     {

@@ -530,6 +530,9 @@ gSpecials::
 	def_special ShowBerryCrushRankings, waitstate=1
 	def_special TryBufferWaldaPhrase
 	def_special DoWaldaNamingScreen, waitstate=1
+	def_special SceltaNomeGiocatore, waitstate=1
+	def_special SceltaSessoDalCorpo
+	def_special RimettiSpriteGiocatore
 	def_special TryGetWallpaperWithWaldaPhrase
 	def_special PlayerNotAtTrainerHillEntrance
 	def_special GetBattlePyramidHint
@@ -639,3 +642,5 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special ApriSchermataPremio, waitstate=1
+

@@ -4533,6 +4533,28 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
     return TRUE;
 }
 
+// NEL CAPOPALESTRA SI EVOLVE SOLO SALENDO DI LIVELLO.
+//
+// Scambi, pietre e amicizia non esistono: un capopalestra allena, e basta.
+// Ogni metodo speciale diventa una soglia di livello, scelta in modo che
+// l'ordine naturale resti (chi si evolveva con l'amicizia lo fa prima di chi
+// aveva bisogno di una pietra).
+static u32 LivelloPerMetodoSpeciale(u32 metodo)
+{
+    switch (metodo)
+    {
+    case EVO_LEVEL:
+    case EVO_LEVEL_BATTLE_ONLY:
+        return 0;          // il livello sta gia' nei dati
+    case EVO_ITEM:
+        return 30;
+    case EVO_TRADE:
+        return 36;
+    default:
+        return 34;
+    }
+}
+
 enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode mode, u16 evolutionItem, struct Pokemon *tradePartner, bool32 *canStopEvo, enum EvoState evoState)
 {
     int i;
@@ -4726,6 +4748,34 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
      && GetGMaxTargetSpecies(targetSpecies) == targetSpecies)
     {
         return SPECIES_NONE;
+    }
+
+
+    // SECONDA PASSATA — nel Capopalestra si evolve solo salendo di livello.
+    //
+    // Se la via normale non ha trovato niente, si riprova ignorando le
+    // condizioni (amicizia, ora del giorno, oggetto tenuto) e guardando solo
+    // il livello: ogni metodo speciale ha la sua soglia.
+    if (targetSpecies == SPECIES_NONE && mode == EVO_MODE_NORMAL)
+    {
+        for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+        {
+            u32 soglia;
+
+            if (SanitizeSpeciesId(evolutions[i].targetSpecies) == SPECIES_NONE)
+                continue;
+            if (evolutions[i].method == EVO_NONE
+             || evolutions[i].method == EVO_SPLIT_FROM_EVO)
+                continue;
+            soglia = LivelloPerMetodoSpeciale(evolutions[i].method);
+            if (soglia == 0)
+                soglia = evolutions[i].param;   // le evoluzioni a livello
+            if (soglia > 0 && level >= soglia)
+            {
+                targetSpecies = evolutions[i].targetSpecies;
+                break;
+            }
+        }
     }
 
     return targetSpecies;

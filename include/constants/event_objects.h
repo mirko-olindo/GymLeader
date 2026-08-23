@@ -413,6 +413,18 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    OBJ_EVENT_GFX_PITTRICE,
+    OBJ_EVENT_GFX_UOMODEICORVI,
+    OBJ_EVENT_GFX_CACCIATORE,
+    OBJ_EVENT_GFX_MAESTRA,
+    OBJ_EVENT_GFX_ORFANA,
+    OBJ_EVENT_GFX_VECCHIO,
+    OBJ_EVENT_GFX_SCAVATORE,
+    OBJ_EVENT_GFX_PALOMBARO,
+    OBJ_EVENT_GFX_CONTADINA,
+    OBJ_EVENT_GFX_GIOVANE,
+    OBJ_EVENT_GFX_SUONATORE,
+    OBJ_EVENT_GFX_STREGA,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -611,6 +623,23 @@ enum
 #define OBJ_EVENT_PAL_TAG_EMOTES                  0x8003
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
 // Not a real OW palette tag; used for the white flash applied to followers
+#define OBJ_EVENT_PAL_TAG_INCAPPUCCIATO             0x1200
+#define OBJ_EVENT_PAL_TAG_STREGA                    0x1200
+#define OBJ_EVENT_PAL_TAG_PITTRICE                  0x1200
+#define OBJ_EVENT_PAL_TAG_UOMODEICORVI              0x1200
+#define OBJ_EVENT_PAL_TAG_CACCIATORE                0x1200
+#define OBJ_EVENT_PAL_TAG_MAESTRA                   0x1200
+#define OBJ_EVENT_PAL_TAG_ORFANA                    0x1200
+#define OBJ_EVENT_PAL_TAG_VECCHIO                   0x1200
+#define OBJ_EVENT_PAL_TAG_SCAVATORE                 0x1200
+#define OBJ_EVENT_PAL_TAG_PALOMBARO                 0x1200
+#define OBJ_EVENT_PAL_TAG_CONTADINA                 0x1200
+#define OBJ_EVENT_PAL_TAG_GIOVANE                   0x1200
+#define OBJ_EVENT_PAL_TAG_VIANDANTE                 0x1200
+#define OBJ_EVENT_PAL_TAG_PELLEGRINA                0x1200
+#define OBJ_EVENT_PAL_TAG_RAGAZZA                   0x1200
+#define OBJ_EVENT_PAL_TAG_STUDIOSO                  0x1200
+#define OBJ_EVENT_PAL_TAG_SUONATORE                 0x1200
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

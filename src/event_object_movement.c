@@ -100,7 +100,6 @@ struct SpecialEmote
 #define sActionFuncId data[2] // Index into corresponding gMovementActionFuncs_* table
 #define sDirection    data[3]
 
-
 #define movement_type_def(setup, table) \
 static u8 setup##_callback(struct ObjectEvent *, struct Sprite *);\
 void setup(struct Sprite *sprite)\
@@ -2012,7 +2011,6 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
     spriteTemplate = Alloc(sizeof(struct SpriteTemplate));
     CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, callback, spriteTemplate, &subspriteTables);
 
-
     if (OW_GFX_COMPRESS)
     {
         // Checking only for compressed here so as not to mess with decorations
@@ -3368,8 +3366,61 @@ static u8 LoadSpritePaletteIfTagExists(const struct SpritePalette *spritePalette
     return paletteNum;
 }
 
+// Gli abitanti stanno nel buio. Il protagonista no: porta addosso una luce
+// sua, e in trama sapremo perche'.
+
+
+
+
+// La divisa del capopalestra: una per corpo e per tipo.
+// Red e Leaf condividono la palette, quindi le basi sono tre.
+static const u16 *const sDivise[3][6] = {
+    {gObjectEventPal_DivisaBrendanFuoco, gObjectEventPal_DivisaBrendanAcqua, gObjectEventPal_DivisaBrendanElettro, gObjectEventPal_DivisaBrendanSpettro, gObjectEventPal_DivisaBrendanAcciaio, gObjectEventPal_DivisaBrendanFolletto},
+    {gObjectEventPal_DivisaMayFuoco, gObjectEventPal_DivisaMayAcqua, gObjectEventPal_DivisaMayElettro, gObjectEventPal_DivisaMaySpettro, gObjectEventPal_DivisaMayAcciaio, gObjectEventPal_DivisaMayFolletto},
+    {gObjectEventPal_DivisaRedLeafFuoco, gObjectEventPal_DivisaRedLeafAcqua, gObjectEventPal_DivisaRedLeafElettro, gObjectEventPal_DivisaRedLeafSpettro, gObjectEventPal_DivisaRedLeafAcciaio, gObjectEventPal_DivisaRedLeafFolletto},
+};
+
+
+// La divisa del capopalestra prende il colore del tipo scelto.
+// Stesso sprite del protagonista di Smeraldo, altri vestiti.
+static const u16 *const sDiviseDelTipo[] = {
+    gObjectEventPal_DivisaFuoco,
+    gObjectEventPal_DivisaAcqua,
+    gObjectEventPal_DivisaElettro,
+    gObjectEventPal_DivisaSpettro,
+    gObjectEventPal_DivisaAcciaio,
+    gObjectEventPal_DivisaFolletto,
+};
+
 void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
 {
+    if (paletteTag == OBJ_EVENT_PAL_TAG_BRENDAN || paletteTag == OBJ_EVENT_PAL_TAG_MAY)
+    {
+        u32 tipo = VarGet(VAR_TIPO);   // 0 = non ancora scelto, poi 1..6
+
+        if (tipo >= 1 && tipo <= ARRAY_COUNT(sDiviseDelTipo))
+        {
+            LoadPalette(sDiviseDelTipo[tipo - 1], OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+            return;
+        }
+    }
+
+    if (paletteSlot == PALSLOT_PLAYER)
+    {
+        u32 aspetto = VarGet(VAR_ASPETTO);   // 0 = non scelto, poi 1..4
+        u32 tipo = VarGet(VAR_TIPO);         // 0 = non scelto, poi 1..6
+
+        if (aspetto >= 1 && aspetto <= 4 && tipo >= 1 && tipo <= 6)
+        {
+            // Brendan 0, May 1, Red e Leaf 2 (stessa palette)
+            u32 base = (aspetto == 1) ? 0 : (aspetto == 2) ? 1 : 2;
+
+            LoadPalette(sDivise[base][tipo - 1], OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+            return;
+        }
+    }
+
+
     // paletteTag is assumed to exist in sObjectEventSpritePalettes
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
@@ -6982,7 +7033,6 @@ enum Direction GetNinetyDegreeDirection(enum Direction direction, bool32 clockwi
     return sRotate90Direction[direction][clockwise];
 }
 
-
 // Takes the player's original and current direction and gives a direction the copy NPC should consider as the player's direction.
 // See comments at the table's definition.
 static u32 GetPlayerDirectionForCopy(u8 initDir, u8 moveDir)
@@ -7718,7 +7768,6 @@ bool8 MovementAction_WalkFastRight_Step1(struct ObjectEvent *objectEvent, struct
     }
     return FALSE;
 }
-
 
 static void InitMoveInPlace(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction direction, u8 animNum, u16 duration)
 {

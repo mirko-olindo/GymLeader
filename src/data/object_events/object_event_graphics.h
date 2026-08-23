@@ -633,3 +633,60 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const u32 gObjectEventPic_Pittrice[] = INCGFX_U32("graphics/object_events/pics/people/pittrice.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Uomodeicorvi[] = INCGFX_U32("graphics/object_events/pics/people/uomodeicorvi.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Cacciatore[] = INCGFX_U32("graphics/object_events/pics/people/cacciatore.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Maestra[] = INCGFX_U32("graphics/object_events/pics/people/maestra.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u32 gObjectEventPic_Orfana[] = INCGFX_U32("graphics/object_events/pics/people/orfana.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Vecchio[] = INCGFX_U32("graphics/object_events/pics/people/vecchio.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Scavatore[] = INCGFX_U32("graphics/object_events/pics/people/scavatore.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u32 gObjectEventPic_Palombaro[] = INCGFX_U32("graphics/object_events/pics/people/palombaro.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Contadina[] = INCGFX_U32("graphics/object_events/pics/people/contadina.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Giovane[] = INCGFX_U32("graphics/object_events/pics/people/giovane.png", ".4bpp", "-mwidth 2 -mheight 4");
+
+const u32 gObjectEventPic_Suonatore[] = INCGFX_U32("graphics/object_events/pics/people/suonatore.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Strega[] = INCGFX_U32("graphics/object_events/pics/people/strega.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_DivisaBrendanFuoco[] = INCGFX_U16("graphics/object_events/palettes/divisa_brendan_fuoco.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaBrendanAcqua[] = INCGFX_U16("graphics/object_events/palettes/divisa_brendan_acqua.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaBrendanElettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_brendan_elettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaBrendanSpettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_brendan_spettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaBrendanAcciaio[] = INCGFX_U16("graphics/object_events/palettes/divisa_brendan_acciaio.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaBrendanFolletto[] = INCGFX_U16("graphics/object_events/palettes/divisa_brendan_folletto.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaMayFuoco[] = INCGFX_U16("graphics/object_events/palettes/divisa_may_fuoco.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaMayAcqua[] = INCGFX_U16("graphics/object_events/palettes/divisa_may_acqua.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaMayElettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_may_elettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaMaySpettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_may_spettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaMayAcciaio[] = INCGFX_U16("graphics/object_events/palettes/divisa_may_acciaio.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaMayFolletto[] = INCGFX_U16("graphics/object_events/palettes/divisa_may_folletto.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaRedLeafFuoco[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_fuoco.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaRedLeafAcqua[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_acqua.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaRedLeafElettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_elettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaRedLeafSpettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_spettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaRedLeafAcciaio[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_acciaio.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaRedLeafFolletto[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_folletto.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaFuoco[] = INCGFX_U16("graphics/object_events/palettes/divisa_fuoco.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaAcqua[] = INCGFX_U16("graphics/object_events/palettes/divisa_acqua.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaElettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_elettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaSpettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_spettro.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaAcciaio[] = INCGFX_U16("graphics/object_events/palettes/divisa_acciaio.pal", ".gbapal");
+const u16 gObjectEventPal_DivisaFolletto[] = INCGFX_U16("graphics/object_events/palettes/divisa_folletto.pal", ".gbapal");

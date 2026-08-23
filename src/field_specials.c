@@ -5779,3 +5779,29 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+// Il nome del capopalestra: la stessa schermata di Smeraldo, chiamata dallo
+// script del primo giorno.
+void SceltaNomeGiocatore(void)
+{
+    DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName,
+                   gSaveBlock2Ptr->playerGender, 0, 0, CB2_ReturnToFieldContinueScript);
+}
+
+
+// Il sesso lo decide il corpo scelto: serve alla schermata del nome, che
+// mostra il ritratto giusto accanto a quello che stai scrivendo.
+void SceltaSessoDalCorpo(void)
+{
+    u32 aspetto = VarGet(VAR_ASPETTO);   // 1 Brendan, 2 May, 3 Red, 4 Leaf
+
+    gSaveBlock2Ptr->playerGender = (aspetto == 2 || aspetto == 4) ? FEMALE : MALE;
+}
+
+// Rifa' lo sprite del giocatore sul posto, cosi' il cambio si vede subito
+// invece che al prossimo ingresso in mappa.
+void RimettiSpriteGiocatore(void)
+{
+    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId],
+                             GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
+}

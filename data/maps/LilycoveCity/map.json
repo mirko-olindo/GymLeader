@@ -355,8 +355,8 @@
       "x": 39,
       "y": 14,
       "elevation": 0,
-      "dest_map": "MAP_LILYCOVE_CITY_POKEMON_TRAINER_FAN_CLUB",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "0"
     },
     {
       "x": 70,

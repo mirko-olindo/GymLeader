@@ -9323,6 +9323,66 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_FUOCO",
+      "name": "PalestraFuoco_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/PalestraFuoco/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraFuoco/map.bin"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_ACQUA",
+      "name": "PalestraAcqua_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/PalestraAcqua/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraAcqua/map.bin"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_ELETTRO",
+      "name": "PalestraElettro_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/PalestraElettro/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraElettro/map.bin"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_SPETTRO",
+      "name": "PalestraSpettro_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/PalestraSpettro/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraSpettro/map.bin"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_ACCIAIO",
+      "name": "PalestraAcciaio_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/PalestraAcciaio/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraAcciaio/map.bin"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_FOLLETTO",
+      "name": "PalestraFolletto_Layout",
+      "width": 23,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleDome",
+      "border_filepath": "data/layouts/PalestraFolletto/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraFolletto/map.bin"
     }
   ]
 }

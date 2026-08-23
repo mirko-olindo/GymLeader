@@ -860,11 +860,65 @@
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
 
+// La coda del mattino
+#define TRAINER_SFIDANTE_1                     855
+#define TRAINER_SFIDANTE_2                     856
+#define TRAINER_SFIDANTE_3                     857
+#define TRAINER_SFIDANTE_4                     858
+#define TRAINER_SFIDANTE_5                     859
+#define TRAINER_SFIDANTE_6                     860
+#define TRAINER_SFIDANTE_7                     861
+#define TRAINER_SFIDANTE_8                     862
+#define TRAINER_SFIDANTE_9                     863
+#define TRAINER_SFIDANTE_10                    864
+#define TRAINER_SFIDANTE_11                    865
+#define TRAINER_SFIDANTE_12                    866
+#define TRAINER_SFIDANTE_13                    867
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   867
+
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     855
+#define TRAINERS_COUNT_EMERALD     868
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

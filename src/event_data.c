@@ -1,4 +1,5 @@
 #include "global.h"
+#include "config/palestra.h"
 #include "event_data.h"
 #include "pokedex.h"
 
@@ -215,6 +216,11 @@ bool8 VarSet(u16 id, u16 value)
     u16 *ptr = GetVarPointer(id);
     if (!ptr)
         return FALSE;
+#if MODO_COLLAUDO
+    if (id == VAR_GIORNO)
+        DebugPrintf("VAR_GIORNO <- %d  (chiamato da %08X)",
+                    value, (u32)__builtin_return_address(0));
+#endif
     *ptr = value;
     return TRUE;
 }
@@ -240,6 +246,11 @@ u8 *GetFlagPointer(u16 id)
 
 u8 FlagSet(u16 id)
 {
+#if MODO_COLLAUDO
+    if (id >= FLAG_SFIDANTE_0 && id <= FLAG_SFIDANTE_2)
+        DebugPrintf("FLAG_SFIDANTE %d SU (da %08X)", id - FLAG_SFIDANTE_0,
+                    (u32)__builtin_return_address(0));
+#endif
     u8 *ptr = GetFlagPointer(id);
     if (ptr)
         *ptr |= 1 << (id & 7);

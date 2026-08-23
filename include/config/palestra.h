@@ -1,0 +1,38 @@
+#ifndef GUARD_CONFIG_PALESTRA_H
+#define GUARD_CONFIG_PALESTRA_H
+
+// IL CAPOPALESTRA — configurazione del gioco.
+
+// Salta introduzione e professore: nuova partita = subito in gioco.
+// Mettere a FALSE prima di giocare sul serio.
+#define MODO_PROVA TRUE
+
+// COLLAUDO: la partita si avvia da sola, senza toccare un tasto, e finisce
+// dritta in palestra. Serve a far girare il gioco sotto il debugger per
+// vedere DOVE si atterra davvero, invece di indovinarlo. Va spento prima di
+// giocare: salta tutte le scelte.
+#define MODO_COLLAUDO FALSE
+
+// Con FALSE il collaudo attraversa la schermata di creazione vera invece di
+// saltarla: serve a provare proprio quel pezzo.
+#define COLLAUDO_SALTA_SCELTE FALSE
+// da quale allenatore parte il pilota automatico (per riprodurre una scelta)
+#define COLLAUDO_AVATAR 1
+
+// Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
+// giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.
+#define SQUADRA_SFIDA      3
+#define SQUADRA_EVENTO     6
+
+// Gli sfidanti: il tempo alza il pavimento, la fama alza il soffitto.
+// Cioe': tutti crescono col passare delle settimane (prevedibile, ci si
+// prepara), ma e' la fama a decidere ogni quanto arriva quello fuori scala.
+#define LIVELLO_BASE          5    // livello degli sfidanti al primo giorno
+#define LIVELLO_PER_SETTIMANA 3    // di quanto sale il pavimento ogni settimana
+#define FAMA_PER_ASSO       250    // quanta fama serve perche' arrivi un asso
+
+#define BONUS_ASSO            8    // quanto e' sopra la media, quello fuori scala
+
+u32 LivelloSfidanteOggi(void);
+
+#endif // GUARD_CONFIG_PALESTRA_H

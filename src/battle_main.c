@@ -2001,6 +2001,53 @@ static enum BattleTrainer GetBattlerTrainerFromParty(struct Pokemon *party)
     return ((party - gParties[B_TRAINER_PLAYER]) / PARTY_SIZE);
 }
 
+
+// GLI SFIDANTI CRESCONO COL MONDO.
+//
+// Le squadre degli allenatori sono dati fissi in ROM: per farle scalare si
+// riscrivono i livelli qui, appena la squadra nemica e' stata creata. Si
+// conserva lo scarto fra un Pokemon e l'altro, cosi' la forma della squadra
+// resta quella scritta nei dati.
+u32 LivelloSfidanteOggi(void)
+{
+    u32 livello = LIVELLO_BASE + (VarGet(VAR_GIORNO) / 7) * LIVELLO_PER_SETTIMANA;
+
+    if (livello > MAX_LEVEL)
+        livello = MAX_LEVEL;
+    return livello;
+}
+
+static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, u32 bonus)
+{
+    u32 i, base = 0;
+
+    for (i = 0; i < quanti; i++)
+    {
+        u32 liv = GetMonData(&party[i], MON_DATA_LEVEL, NULL);
+
+        if (i == 0)
+            base = liv;
+    }
+    for (i = 0; i < quanti; i++)
+    {
+        u32 specie = GetMonData(&party[i], MON_DATA_SPECIES, NULL);
+        u32 vecchio = GetMonData(&party[i], MON_DATA_LEVEL, NULL);
+        u32 nuovo, exp;
+
+        if (specie == SPECIES_NONE)
+            continue;
+        nuovo = LivelloSfidanteOggi() + bonus + (vecchio - base);
+        if (nuovo < 2)
+            nuovo = 2;
+        if (nuovo > MAX_LEVEL)
+            nuovo = MAX_LEVEL;
+        exp = gExperienceTables[gSpeciesInfo[specie].growthRate][nuovo];
+        SetMonData(&party[i], MON_DATA_EXP, &exp);
+        SetMonData(&party[i], MON_DATA_LEVEL, &nuovo);
+        CalculateMonStats(&party[i]);
+    }
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u8 retVal;
@@ -2026,6 +2073,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     {
         retVal = CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum), halfTeam, gBattleTypeFlags);
     }
+    if (trainerNum >= SFIDANTE_PRIMO && trainerNum <= SFIDANTE_ULTIMO)
+        ScalaSquadraSfidante(party, retVal, trainerNum == SFIDANTE_ULTIMO ? BONUS_ASSO : 0);
     return retVal;
 }
 

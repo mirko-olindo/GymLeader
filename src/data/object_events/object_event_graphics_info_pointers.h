@@ -39,6 +39,18 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PsychicM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maniac;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HexManiac;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Strega;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Suonatore;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Giovane;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Contadina;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Palombaro;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scavatore;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Vecchio;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Orfana;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maestra;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cacciatore;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Uomodeicorvi;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pittrice;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RayquazaStill;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerF;
@@ -443,6 +455,18 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SCHOOL_KID_M] =             &gObjectEventGraphicsInfo_SchoolKidM,
     [OBJ_EVENT_GFX_MANIAC] =                   &gObjectEventGraphicsInfo_Maniac,
     [OBJ_EVENT_GFX_HEX_MANIAC] =               &gObjectEventGraphicsInfo_HexManiac,
+    [OBJ_EVENT_GFX_STREGA] = &gObjectEventGraphicsInfo_Strega,
+    [OBJ_EVENT_GFX_SUONATORE] = &gObjectEventGraphicsInfo_Suonatore,
+    [OBJ_EVENT_GFX_GIOVANE] = &gObjectEventGraphicsInfo_Giovane,
+    [OBJ_EVENT_GFX_CONTADINA] = &gObjectEventGraphicsInfo_Contadina,
+    [OBJ_EVENT_GFX_PALOMBARO] = &gObjectEventGraphicsInfo_Palombaro,
+    [OBJ_EVENT_GFX_SCAVATORE] = &gObjectEventGraphicsInfo_Scavatore,
+    [OBJ_EVENT_GFX_VECCHIO] = &gObjectEventGraphicsInfo_Vecchio,
+    [OBJ_EVENT_GFX_ORFANA] = &gObjectEventGraphicsInfo_Orfana,
+    [OBJ_EVENT_GFX_MAESTRA] = &gObjectEventGraphicsInfo_Maestra,
+    [OBJ_EVENT_GFX_CACCIATORE] = &gObjectEventGraphicsInfo_Cacciatore,
+    [OBJ_EVENT_GFX_UOMODEICORVI] = &gObjectEventGraphicsInfo_Uomodeicorvi,
+    [OBJ_EVENT_GFX_PITTRICE] = &gObjectEventGraphicsInfo_Pittrice,
     [OBJ_EVENT_GFX_RAYQUAZA_STILL] =           &gObjectEventGraphicsInfo_RayquazaStill,
     [OBJ_EVENT_GFX_SWIMMER_M] =                &gObjectEventGraphicsInfo_SwimmerM,
     [OBJ_EVENT_GFX_SWIMMER_F] =                &gObjectEventGraphicsInfo_SwimmerF,

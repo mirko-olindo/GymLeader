@@ -51,16 +51,16 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
+#define FLAG_NON_SVIENI 0x20 // in palestra si perde senza svenire
+#define FLAG_SFIDANTE_0 0x21 // gia' affrontato oggi (o assente)
+#define FLAG_SFIDANTE_1 0x22 // gia' affrontato oggi (o assente)
+#define FLAG_SFIDANTE_2 0x23 // gia' affrontato oggi (o assente)
+#define FLAG_PALESTRA_APERTA 0x24 // il primo giorno e' passato
+#define FLAG_TUTORIAL_FATTO 0x25 // il funzionario ha gia' spiegato
+#define FLAG_TIPI_SBLOCCATI 0x26 // gli altri dodici tipi sono aperti
+#define FLAG_SFIDANTE_3 0x27 // gia' affrontato oggi (o assente)
+#define FLAG_SFIDANTE_4 0x28 // gia' affrontato oggi (o assente)
+#define FLAG_EXP_CONDIVISA 0x29 // tutta la squadra prende esperienza
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag

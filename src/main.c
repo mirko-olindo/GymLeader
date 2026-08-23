@@ -1,4 +1,5 @@
 #include "global.h"
+#include "config/palestra.h"
 #include "crt0.h"
 #include "malloc.h"
 #include "link.h"
@@ -269,6 +270,24 @@ void InitKeys(void)
 static void ReadKeys(void)
 {
     u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;
+
+#if MODO_COLLAUDO
+    // Il banco di prova preme A da solo, ogni mezzo secondo: cosi' la
+    // giornata va avanti fino alla battaglia senza nessuno alla tastiera.
+    {
+        static u16 battito;
+
+        if (++battito >= 8)
+        {
+            battito = 0;
+            keyInput |= A_BUTTON;
+        }
+        else
+        {
+            keyInput &= ~A_BUTTON;
+        }
+    }
+#endif
     gMain.newKeysRaw = keyInput & ~gMain.heldKeysRaw;
     gMain.newKeys = gMain.newKeysRaw;
     gMain.newAndRepeatedKeys = gMain.newKeysRaw;

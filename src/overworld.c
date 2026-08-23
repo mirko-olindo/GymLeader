@@ -1,5 +1,7 @@
 #include "global.h"
 #include "overworld.h"
+#include "creazione.h"
+#include "palestre.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "battle_util.h"
@@ -67,6 +69,7 @@
 #include "tileset_anims.h"
 #include "time_events.h"
 #include "trainer_hill.h"
+#include "naming_screen.h"
 #include "trainer_pokemon_sprites.h"
 #include "tv.h"
 #include "scanline_effect.h"
@@ -1924,6 +1927,101 @@ static bool8 RunFieldCallback(void)
     return TRUE;
 }
 
+// Partita nuova: prima la schermata di creazione del capopalestra, e solo
+// dopo si entra nel mondo. NewGameInitData deve girare per primo, altrimenti
+// le variabili che la schermata scrive finirebbero nel vuoto.
+void CB2_NuovaPartitaConCreazione(void)
+{
+    // GUARDIA. Dopo la schermata del nome questa funzione veniva rieseguita:
+    // rifaceva NewGameInitData (cancellando tipo, aspetto e squadra) e
+    // rimetteva la creazione al primo passo. Il giro si ripeteva finche' il
+    // gioco non si schiantava — ed e' per questo che il nome veniva chiesto
+    // due volte e che scegliendo un allenatore si bloccava tutto.
+    if (CreazioneInCorso())
+    {
+        SetMainCallback2(CB2_CreazioneCapopalestra);
+        return;
+    }
+    FieldClearVBlankHBlankCallbacks();
+    StopMapMusic();
+    ResetSafariZoneFlag_();
+    NewGameInitData();
+    ResetInitialPlayerAvatarState();
+    PlayTimeCounter_Start();
+    ScriptContext_Init();
+    UnlockPlayerFieldControls();
+    gMain.state = 0;
+    if (MODO_COLLAUDO && COLLAUDO_SALTA_SCELTE)
+    {
+        VarSet(VAR_TIPO, 1);
+        VarSet(VAR_CITTA, 0);
+        ScriptGiveMon(SPECIES_TORCHIC, 5, ITEM_NONE);
+        SetMainCallback2(CB2_NewGameAppenaCreato);
+        return;
+    }
+    // Il nome NON si chiede qui: lo chiede la schermata di creazione, subito
+    // dopo che hai scelto la faccia. Chiederlo anche qui voleva dire
+    // chiederlo due volte.
+    AzzeraCreazione();
+    SetMainCallback2(CB2_CreazioneCapopalestra);
+}
+
+// Fatte le scelte, si entra nel mondo.
+void CB2_NewGameAppenaCreato(void)
+{
+    if (MODO_COLLAUDO) DebugPrintf("TAPPA 5: mondo. squadra=%d borsa=%d exp=%d",
+                                   FlagGet(FLAG_SYS_POKEMON_GET),
+                                   FlagGet(FLAG_SYS_POKEDEX_GET),
+                                   IsGen6ExpShareEnabled());
+    // SI TORNA DALLA SCHERMATA DEL NOME, che non e' nostra: lascia dietro
+    // BG configurati a modo suo, task, sprite e tavolozze. Il gioco, quando
+    // torna dal nome nella partita normale, rimette tutto a zero prima di
+    // andare avanti (CB2_NewGameBirchSpeech_ReturnFromNamingScreen). Noi non
+    // lo facevamo, e si finiva da un'altra parte invece che in palestra.
+    SetVBlankCallback(NULL);
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    ResetBgsAndClearDma3BusyFlags(0);
+    ResetTasks();
+    ResetSpriteData();
+    ResetPaletteFade();
+    FreeAllSpritePalettes();
+    FreeAllWindowBuffers();
+    ResetAllPicSprites();
+
+    FieldClearVBlankHBlankCallbacks();
+    StopMapMusic();
+    ResetSafariZoneFlag_();
+    ResetInitialPlayerAvatarState();
+    PlayTimeCounter_Start();
+    ScriptContext_Init();
+    UnlockPlayerFieldControls();
+    // La destinazione si decide QUI, un istante prima di caricare: fra la
+    // scelta e questo momento c'e' di mezzo la schermata del nome, e sistemare
+    // il warp prima significava lasciarlo esposto a tutto quello che fa lei.
+    {
+        u32 tipo = VarGet(VAR_TIPO);
+
+        // SEMPRE in palestra. Prima, se VAR_TIPO era fuori posto, non si
+        // impostava niente e si finiva dove puntava il warp lasciato da
+        // NewGameInitData: Littleroot, cioe' Emerald normale. Un buco che non
+        // diceva niente e sembrava tutto un altro problema.
+        if (tipo < 1 || tipo > 6)
+            tipo = 1;
+        SetWarpDestination(sPalestreDelTipo[tipo - 1].gruppo,
+                           sPalestreDelTipo[tipo - 1].numero, WARP_ID_NONE,
+                           sPalestreDelTipo[tipo - 1].x,
+                           sPalestreDelTipo[tipo - 1].y);
+        WarpIntoMap();
+    }
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    gFieldCallback2 = NULL;
+    gMain.state = 0;
+    DoMapLoadLoop(&gMain.state);
+    SetFieldVBlankCallback();
+    SetMainCallback1(CB1_Overworld);
+    SetMainCallback2(CB2_Overworld);
+}
+
 void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
@@ -1934,10 +2032,16 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
+#if MODO_PROVA
+    // Il camion parte a OGNI nuova partita, dovunque tu atterri: se non sei
+    // dentro il camion resta a girare a vuoto sullo schermo nero.
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+#else
     if (IS_FRLG)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
+#endif
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();

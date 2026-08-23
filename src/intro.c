@@ -1105,7 +1105,16 @@ static u8 SetUpCopyrightScreen(void)
     case COPYRIGHT_START_INTRO:
         if (UpdatePaletteFade())
             break;
-#if EXPANSION_INTRO == TRUE
+#if MODO_PROVA
+        // Niente filmato d'apertura: dal logo si va dritti al titolo.
+        //
+        // Si cambia SOLO il callback, e si lascia proseguire il resto del
+        // ramo: piu' sotto chiude il multiboot e fa "return 0", ed e' quel
+        // valore che fa caricare il salvataggio e inizializzare la memoria.
+        // Uscendo di qui con un break si restituisce 1, la memoria non viene
+        // mai preparata, e il gioco salta a un indirizzo inventato.
+        SetMainCallback2(CB2_InitTitleScreen);
+#elif EXPANSION_INTRO == TRUE
         SetMainCallback2(CB2_ExpansionIntro);
         CreateTask(Task_HandleExpansionIntro, 0);
 #else

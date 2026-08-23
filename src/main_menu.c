@@ -14,6 +14,7 @@
 #include "link.h"
 #include "main.h"
 #include "main_menu.h"
+#include "quickstart.h"
 #include "menu.h"
 #include "list_menu.h"
 #include "mystery_event_menu.h"
@@ -1077,6 +1078,13 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         {
         case ACTION_NEW_GAME:
         default:
+#if MODO_PROVA
+            // Niente professore: la nuova partita entra dritta nel mondo.
+            // Riusa il Quickstart dell'espansione, che pensa gia' a nome e
+            // genere del protagonista.
+            Quickstart();
+            return;
+#endif
             if (IS_FRLG)
             {
                 DestroyTask(taskId);

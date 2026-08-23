@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "config/quickstart.h"
 #include "quickstart.h"
+#include "config/palestra.h"
 #include "title_screen.h"
 #include "sprite.h"
 #include "gba/m4a_internal.h"

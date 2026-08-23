@@ -1,4 +1,5 @@
 #include "global.h"
+#include "config/palestra.h"
 #include "script.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
@@ -111,6 +112,20 @@ bool8 RunScriptCommand(struct ScriptContext *ctx)
             }
 
             cmdCode = *(ctx->scriptPtr);
+#if MODO_COLLAUDO
+            // TRACCIA DI COLLAUDO: ogni comando eseguito, con l'indirizzo.
+            // Serve a vedere DOVE si ferma uno script, invece di indovinarlo.
+            // Si spegne con MODO_COLLAUDO in config/palestra.h.
+            {
+                static u32 quanti;
+
+                if (quanti < 4000)
+                {
+                    quanti++;
+                    DebugPrintf("SCR %08X cmd %d", (u32)ctx->scriptPtr, cmdCode);
+                }
+            }
+#endif
             ctx->scriptPtr++;
             func = &ctx->cmdTable[cmdCode];
 
@@ -363,6 +378,19 @@ const u8 *MapHeaderCheckScriptTable(u8 tag)
         varIndex2 = T1_READ_16(ptr);
         ptr += 2;
 
+#if MODO_COLLAUDO
+        {
+            static u32 detto;
+
+            if (detto < 12)
+            {
+                detto++;
+                DebugPrintf("ONFRAME tag=%d var %04X=%d  contro %04X=%d",
+                            tag, varIndex1, VarGet(varIndex1),
+                            varIndex2, VarGet(varIndex2));
+            }
+        }
+#endif
         // Run map script if vars are equal
         if (VarGet(varIndex1) == VarGet(varIndex2))
         {

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "clock.h"
 #include "new_game.h"
+#include "script_pokemon_util.h"
 #include "random.h"
 #include "pokemon.h"
 #include "roamer.h"
@@ -135,11 +136,32 @@ static void ClearFrontierRecord(void)
 
 static void WarpToTruck(void)
 {
+#if MODO_PROVA
+    // Nuova partita = subito in palestra, senza camion ne' professore.
+    //
+    // VAR_GIORNO RESTA A ZERO. Qui c'era scritto "= 1", avanzo di quando il
+    // giorno uno era lo stato iniziale — e siccome la scena d'apertura parte
+    // con "map_script_2 VAR_GIORNO, 0", quella riga la rendeva impossibile.
+    // Il funzionario non e' mai arrivato per colpa di questa riga. A uno lo
+    // mette Inizio_EventScript_ApreBottega, quando la giornata comincia.
+    VarSet(VAR_FAMA, 0);
+    VarSet(VAR_RISPETTO, 0);
+    // Il menu START serve subito: senza queste il gioco non mostra ne'
+    // SQUADRA ne' BORSA, e non c'era modo di riordinare i Pokemon.
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    FlagSet(FLAG_SYS_POKEMON_GET);
+    FlagSet(FLAG_SYS_POKENAV_GET);
+    // Tutta la squadra cresce a ogni incontro: qui non si gira per l'erba
+    // alta a livellare, si sta in palestra a ricevere.
+    FlagSet(FLAG_EXP_CONDIVISA);
+    // la mappa la sceglie la schermata di creazione, in base al tipo
+#else
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
         SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
     WarpIntoMap();
+#endif
 }
 
 void Sav2_ClearSetDefault(void)
