@@ -15,6 +15,16 @@
 #define IN_TABELLONE  (CAPIPALESTRA + TIPI_DA_APRIRE)
 #define TURNI_TORNEO   3
 
+// I tre avversari stanno tutti in una variabile sola: di variabili libere nel
+// gioco non ne restano. Venti possibili vogliono cinque bit, tre turni ne
+// vogliono quindici, e in una variabile ce ne stanno sedici.
+//
+// La larghezza sta QUI e non in due posti: chi imballa e chi spacchetta la
+// leggevano ognuno per conto suo, e leggendone quattro invece di cinque il
+// secondo e il terzo turno pescavano un avversario a caso.
+#define BIT_PER_AVVERSARIO   5
+#define MASCHERA_AVVERSARIO  ((1 << BIT_PER_AVVERSARIO) - 1)
+
 // dove sta il torneo: 0 non invitato, 1 invitato, 2 in corso, 3 vinto
 #define TORNEO_NIENTE   0
 #define TORNEO_INVITATO 1

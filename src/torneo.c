@@ -83,7 +83,7 @@ void SorteggiaTorneo(void)
     {
         u32 preso = Random() % quanti;
 
-        imballo |= urna[preso] << (i * 5);
+        imballo |= urna[preso] << (i * BIT_PER_AVVERSARIO);
         urna[preso] = urna[--quanti];
     }
     VarSet(VAR_TORNEO_0, imballo);
@@ -98,16 +98,28 @@ void SorteggiaTorneo(void)
 }
 
 // Chi tocca adesso: si spacchetta il turno e si mette il nome in VAR_1.
+//
+// CINQUE BIT, come li ha imballati SorteggiaTorneo. Qui ne leggeva quattro:
+// il primo turno usciva giusto per caso (i primi cinque bit cominciano da
+// zero come i primi quattro), il secondo e il terzo pescavano a meta' fra un
+// avversario e l'altro. Un torneo di tre turni sbagliava gli ultimi due.
 void AvversarioDelTurno(void)
 {
     u32 turno = VarGet(VAR_TORNEO_TURNO);
-    u32 chi = (VarGet(VAR_TORNEO_0) >> (turno * 4)) & 0xF;
+    u32 chi = (VarGet(VAR_TORNEO_0) >> (turno * BIT_PER_AVVERSARIO)) & MASCHERA_AVVERSARIO;
 
-    if (chi >= CAPIPALESTRA)
+    if (chi >= IN_TABELLONE)
         chi = 0;
     VarSet(VAR_TORNEO_1, chi);
-    if (MODO_COLLAUDO) DebugPrintf("TORNEO: turno %d contro il capo %d", turno, chi);
-    StringCopy(gStringVar1, sNomiCapi[chi]);
+    // Gli Elite entrano nel tabellone da IN_TABELLONE in giu': sono facce che
+    // ti sei guadagnato battendole, e il torneo e' il posto dove tornano.
+    // Qui venivano schiacciati tutti sul capopalestra numero zero, cioe'
+    // sparivano: nel tabellone c'era sempre e solo PETRA al posto loro.
+    if (chi < CAPIPALESTRA)
+        StringCopy(gStringVar1, sNomiCapi[chi]);
+    else
+        StringCopy(gStringVar1, sNomiElite[chi - CAPIPALESTRA]);
+    if (MODO_COLLAUDO) DebugPrintf("TORNEO: turno %d contro il numero %d (%s)", turno, chi, gStringVar1);
 }
 
 // --- la vittoria ------------------------------------------------------------
