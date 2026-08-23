@@ -1,3 +1,5 @@
+@ GENERATO DA assets/tools/monta_torneo.py. NON SI MODIFICA A MANO:
+@ il prossimo che lancia lo strumento cancella tutto senza dirlo.
 SalaTorneo_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SalaTorneo_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SalaTorneo_OnFrame

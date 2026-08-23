@@ -1,3 +1,6 @@
+@ GENERATO DA assets/tools/monta_palestre.py. NON SI MODIFICA A MANO:
+@ il prossimo che lancia lo strumento cancella tutto senza dirlo.
+
 @ Quello che c'e' in ogni palestra, di qualunque tipo sia.
 
 @ --- il funzionario della Lega: e' lui a spiegarti il mestiere ---
@@ -77,22 +80,42 @@ Palestra_EventScript_Premio::
 	goto_if_eq VAR_RESULT, 1, Palestra_EventScript_PresoStrumento
 	goto_if_eq VAR_0x8005, TRUE, Palestra_EventScript_PremioCromatico
 	msgbox Palestra_Text_PresoMon, MSGBOX_DEFAULT
-	goto Palestra_EventScript_PremioFine
+	goto Palestra_EventScript_ForseSquadraPiena
 
 Palestra_EventScript_PremioCromatico::
 	msgbox Palestra_Text_PresoCromatico, MSGBOX_DEFAULT
+
+@ SQUADRA PIENA: si sceglie chi lasciare andare.
+@ Il settimo veniva scritto sopra al primo della squadra, senza
+@ chiedere e senza dirlo: te ne accorgevi molto dopo, cercando
+@ qualcuno che non c'era piu'.
+Palestra_EventScript_ForseSquadraPiena::
+	goto_if_eq VAR_0x8007, 0, Palestra_EventScript_PremioFine
+	waitfanfare
+	closemessage
+	msgbox Palestra_Text_SquadraPiena, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_LoLasci
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Palestra_EventScript_LoLasci
+	special SostituisciConPremio
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_LoLasci
+	msgbox Palestra_Text_Scambiato, MSGBOX_DEFAULT
 	goto Palestra_EventScript_PremioFine
 
-@ LO STRUMENTO SI DA' SUBITO, se vuoi.
-@ Uno strumento che finisce in borsa e' uno strumento che ti dimentichi:
-@ dopo cinque lotte non ricordi piu' di averlo vinto. Il momento per
-@ decidere a chi darlo e' questo.
+Palestra_EventScript_LoLasci::
+	msgbox Palestra_Text_LoLasci, MSGBOX_DEFAULT
+	goto Palestra_EventScript_PremioFine
+
+@ LO STRUMENTO SI DA' SUBITO, se vuoi. Uno strumento che finisce in
+@ borsa e' uno strumento che ti dimentichi: dopo cinque lotte non
+@ ricordi piu' di averlo vinto.
 Palestra_EventScript_PresoStrumento::
 	msgbox Palestra_Text_PresoStrumento, MSGBOX_DEFAULT
 	waitfanfare
 	closemessage
-@ ChoosePartyMon riscrive VAR_0x8004 col posto scelto: l'oggetto va messo
-@ al sicuro prima, o si perde per strada.
+@ ChoosePartyMon riscrive VAR_0x8004 col posto scelto: l'oggetto va
+@ messo al sicuro prima, o si perde per strada.
 	copyvar VAR_0x8006, VAR_0x8004
 	msgbox Palestra_Text_DarloSubito, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PremioFine
@@ -229,6 +252,11 @@ Palestra_EventScript_ChiudeDaSola::
 	setvar VAR_FASE, 0
 	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
 	closemessage
+@ TI ALZI DALLA POSTAZIONE. La giornata dopo la fa partire il
+@ trigger sulla casella della postazione, e i trigger scattano solo
+@ quando ci si SALE: restandoci fermi sopra non succede niente.
+	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
+	waitmovement 0
 	return
 
 @ --- chiudere la giornata a mano, dal funzionario ---
@@ -246,13 +274,9 @@ Palestra_EventScript_ChiudiGiornata::
 	setvar VAR_FASE, 0
 	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
 	closemessage
-@ TI ALZI DALLA POSTAZIONE.
-@ La giornata dopo la fa partire il trigger sulla casella della postazione,
-@ e i trigger scattano solo quando ci ENTRI. Chiudendo la giornata pero' sei
-@ gia' fermo li' sopra: il trigger non poteva scattare, e il giorno dopo non
-@ cominciava mai finche' non ti spostavi per caso e tornavi indietro.
-@ Quindi ti si fa alzare: rimetterti al posto e' il gesto che apre la
-@ giornata, ed e' anche il momento per girare, salvare, riordinare.
+@ TI ALZI DALLA POSTAZIONE. La giornata dopo la fa partire il
+@ trigger sulla casella della postazione, e i trigger scattano solo
+@ quando ci si SALE: restandoci fermi sopra non succede niente.
 	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
 	waitmovement 0
 Palestra_EventScript_BastaTutto::
@@ -373,14 +397,25 @@ Palestra_Text_PassivoPreso:
 	.string "{STR_VAR_1}.\p"
 	.string "Da adesso e' tuo, e non te lo\ntoglie piu' nessuno.$"
 
-Palestra_Text_PresoStrumento:
-	.string "Hai preso {STR_VAR_1}.$"
+Palestra_Text_SquadraPiena:
+	.string "Ma la tua squadra e' al completo.\p"
+	.string "Vuoi far posto a {STR_VAR_1}?$"
+
+Palestra_Text_Scambiato:
+	.string "{STR_VAR_2} saluta,\ne {STR_VAR_1} prende il suo posto.$"
+
+Palestra_Text_LoLasci:
+	.string "{STR_VAR_1} se ne va per la sua strada.\p"
+	.string "Capita. La squadra e' quella.$"
 
 Palestra_Text_DarloSubito:
 	.string "Lo dai subito a qualcuno?$"
 
 Palestra_Text_Consegnato:
 	.string "{STR_VAR_1} adesso tiene\n{STR_VAR_2}.$"
+
+Palestra_Text_PresoStrumento:
+	.string "Hai preso {STR_VAR_1}.$"
 
 Palestra_Text_Invito:
 	.string "Fermo. E' arrivata una cosa.\p"
@@ -435,3 +470,4 @@ Palestra_Text_InFila:
 Palestra_Mov_AlzatiDalPosto:
 	walk_down
 	step_end
+

@@ -186,10 +186,15 @@ void TornaInPalestra(void)
 
     if (tipo < 1 || tipo > 6)
         tipo = 1;
+    // DALLA PORTA, non sulla postazione. La giornata la apre un trigger che
+    // sta sulla postazione, e i trigger scattano quando ci si SALE: chi ci
+    // atterra sopra non lo fa scattare. Rientrando dalla porta, rimettersi al
+    // posto e' di nuovo un passo, e la giornata riparte.
+    VarSet(VAR_FASE, 0);
     SetWarpDestination(sPalestreDelTipo[tipo - 1].gruppo,
                        sPalestreDelTipo[tipo - 1].numero, WARP_ID_NONE,
-                       sPalestreDelTipo[tipo - 1].x,
-                       sPalestreDelTipo[tipo - 1].y);
+                       sPalestreDelTipo[tipo - 1].ingressoX,
+                       sPalestreDelTipo[tipo - 1].ingressoY);
     DoWarp();
     ResetInitialPlayerAvatarState();
 }

@@ -1,3 +1,5 @@
+@ GENERATO DA assets/tools/monta_bar.py. NON SI MODIFICA A MANO:
+@ il prossimo che lancia lo strumento cancella tutto senza dirlo.
 Bar_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Bar_OnTransition
 	.byte 0

@@ -1,3 +1,5 @@
+@ GENERATO DA assets/tools/monta_sfidanti.py. NON SI MODIFICA A MANO:
+@ il prossimo che lancia lo strumento cancella tutto senza dirlo.
 @ LA CODA DEL MATTINO — chi bussa oggi.
 
 @ Tre estrazioni, e uno sprite per ognuna. La terza puo' essere

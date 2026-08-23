@@ -11,5 +11,6 @@ void ApriSchermataPassivo(void);
 u16 TempoDelPassivo(void);
 
 void DaiStrumentoAlMon(void);
+void SostituisciConPremio(void);
 
 #endif // GUARD_PREMIO_H

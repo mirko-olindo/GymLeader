@@ -380,6 +380,11 @@ static void DisegnaPokemon(void)
     ChiudiDisegno(FALSE);
 }
 
+// Il premio che non e' entrato in squadra, in attesa che tu decida chi
+// lasciare andare. Sta fuori dalla memoria che la schermata si libera
+// uscendo: deve sopravvivere alla schermata stessa.
+static struct Pokemon sInAttesa;
+
 // ------------------------------------------------------------------- l'uso --
 static void Consegna(void)
 {
@@ -419,10 +424,22 @@ static void Consegna(void)
                         GetMonData(&nuovo, MON_DATA_HP), pieni);
     }
 
+    // SQUADRA PIENA: NON SI DECIDE DA SOLI.
+    //
+    // Qui il settimo Pokemon veniva scritto sopra a gPlayerParty[VAR_0x8006],
+    // e VAR_0x8006 non lo riempiva nessuno: in pratica il premio cancellava il
+    // primo della squadra, senza chiedere e senza dirlo. Adesso resta in
+    // attesa, e a scegliere chi lasciare andare e' il giocatore.
     if (CalculatePlayerPartyCount() < PARTY_SIZE)
+    {
         gPlayerParty[CalculatePlayerPartyCount()] = nuovo;
+        gSpecialVar_0x8007 = FALSE;
+    }
     else
-        gPlayerParty[gSpecialVar_0x8006 < PARTY_SIZE ? gSpecialVar_0x8006 : 0] = nuovo;
+    {
+        sInAttesa = nuovo;
+        gSpecialVar_0x8007 = TRUE;
+    }
     CalculatePlayerPartyCount();
 
     gSpecialVar_0x8004 = specie;
@@ -727,5 +744,24 @@ void DaiStrumentoAlMon(void)
     GetMonData(&gPlayerParty[posto], MON_DATA_NICKNAME, gStringVar1);
     StringGet_Nickname(gStringVar1);
     StringCopy(gStringVar2, GetItemName(nuovo));
+    gSpecialVar_Result = TRUE;
+}
+
+// Chi lasci andare. Il posto lo sceglie ChoosePartyMon e lo lascia in
+// VAR_0x8004; qui si scambia, e il nome di chi esce finisce in gStringVar2
+// perche' un addio senza nome non e' un addio.
+void SostituisciConPremio(void)
+{
+    u32 posto = VarGet(VAR_0x8004);
+
+    if (posto >= CalculatePlayerPartyCount())
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+    GetMonData(&gPlayerParty[posto], MON_DATA_NICKNAME, gStringVar2);
+    StringGet_Nickname(gStringVar2);
+    gPlayerParty[posto] = sInAttesa;
+    CalculatePlayerPartyCount();
     gSpecialVar_Result = TRUE;
 }

@@ -899,6 +899,10 @@
 #define TRAINER_CAPO_7                         886
 #define TRAINER_CAPO_8                         887
 
+#define SFIDANTE_PRIMO                    855
+#define SFIDANTE_ULTIMO                   879
+
+
 
 
 
