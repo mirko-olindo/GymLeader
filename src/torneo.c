@@ -193,3 +193,25 @@ void TornaInPalestra(void)
     DoWarp();
     ResetInitialPlayerAvatarState();
 }
+
+// SOLO PER PROVARE IL TORNEO. Venti giornate per arrivare alla soglia sono
+// venti giornate: qui la squadra parte gia' pronta e due tipi sono aperti,
+// cosi' Justina e Mirmo entrano nell'urna del tabellone e si vede subito se
+// ci arrivano davvero. Con PROVA_TORNEO spento non fa nulla.
+void ProvaPreparaTorneo(void)
+{
+#if PROVA_TORNEO
+    static const u16 sSquadra[] = { SPECIES_METAGROSS, SPECIES_SALAMENCE,
+                                    SPECIES_MILOTIC, SPECIES_BLAZIKEN };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sSquadra); i++)
+        if (IsSpeciesEnabled(sSquadra[i]))
+            ScriptGiveMon(sSquadra[i], LIVELLO_TORNEO + 15, ITEM_NONE);
+
+    // I due che hai gia' battuto: e' la loro presenza nell'urna la cosa da
+    // guardare, perche' e' quella che il tabellone buttava via.
+    SbloccaTipoPerNumero(ELITE_BUIO);
+    SbloccaTipoPerNumero(ELITE_ERBA);
+#endif
+}

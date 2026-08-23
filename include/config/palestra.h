@@ -26,6 +26,12 @@
 // Va spento per giocare: altrimenti il primo giorno si apre con Justina.
 #define PROVA_ELITE_SUBITO FALSE
 
+// Per provare il torneo senza giocare venti giornate: la partita comincia
+// gia' con una squadra alla soglia, e coi tipi di Justina e Mirmo aperti,
+// cosi' finiscono nel tabellone. Le scelte le fai comunque tu.
+// Va spento per giocare sul serio.
+#define PROVA_TORNEO TRUE
+
 // Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
 // giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.
 #define SQUADRA_SFIDA      3

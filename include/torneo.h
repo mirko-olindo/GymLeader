@@ -38,5 +38,6 @@ void PremioPromozione(void);
 void FineDellaCorsa(void);
 void SalvaLaPartita(void);
 void TornaInPalestra(void);
+void ProvaPreparaTorneo(void);
 
 #endif // GUARD_TORNEO_H

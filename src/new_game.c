@@ -1,6 +1,7 @@
 #include "global.h"
 #include "clock.h"
 #include "new_game.h"
+#include "torneo.h"
 #include "script_pokemon_util.h"
 #include "random.h"
 #include "pokemon.h"
@@ -157,6 +158,7 @@ static void WarpToTruck(void)
     // Tutta la squadra cresce a ogni incontro: qui non si gira per l'erba
     // alta a livellare, si sta in palestra a ricevere.
     FlagSet(FLAG_EXP_CONDIVISA);
+    ProvaPreparaTorneo();   // banco di prova: con PROVA_TORNEO spento non fa nulla
     // la mappa la sceglie la schermata di creazione, in base al tipo
 #else
     if (IS_FRLG)
