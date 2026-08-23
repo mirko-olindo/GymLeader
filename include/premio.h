@@ -6,5 +6,8 @@
 
 void CB2_SchermataPremio(void);
 void ApriSchermataPremio(void);
+void CB2_SchermataPassivo(void);
+void ApriSchermataPassivo(void);
+u16 TempoDelPassivo(void);
 
 #endif // GUARD_PREMIO_H

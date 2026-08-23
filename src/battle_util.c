@@ -5,6 +5,7 @@
 #include "battle_environment.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "passivi.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
@@ -7636,6 +7637,8 @@ s32 ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, s32 dmg)
     DAMAGE_APPLY_MODIFIER(GetBurnOrFrostBiteModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetZMaxMoveAgainstProtectionModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetOtherModifiers(ctx));
+    // i passivi del capopalestra: furia e corazza, in un colpo solo
+    DAMAGE_APPLY_MODIFIER(uq4_12_BonusCapopalestra(ctx->battlerAtk, ctx->battlerDef));
 
     return dmg;
 }
@@ -7869,6 +7872,11 @@ s32 CalcCritChanceStage(struct DamageContext *ctx)
         }
         critChance = CRITICAL_HIT_BLOCKED;
     }
+
+    // FORTUNA, il passivo: uno scalino di critico in piu' per i tuoi
+    if (critChance >= 0 && HaPassivo(PASSIVO_FORTUNA)
+     && GetBattlerSide(ctx->battlerAtk) == B_SIDE_PLAYER)
+        critChance++;
 
     return critChance;
 }

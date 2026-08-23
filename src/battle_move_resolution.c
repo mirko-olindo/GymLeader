@@ -4,6 +4,7 @@
 #include "battle_hold_effects.h"
 #include "battle_ai_record.h"
 #include "battle_util.h"
+#include "passivi.h"
 #include "battle_move_resolution.h"
 #include "battle_script_commands.h"
 #include "battle_stat_change.h"
@@ -2833,6 +2834,14 @@ static enum MoveEndResult MoveEndItemEffectsAttacker1(struct BattleCalcValues *c
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
     enum HoldEffect holdEffect = cv->holdEffects[cv->battlerAtk];
 
+    // il vampirismo prima degli oggetti: stesso momento della Guscioconca.
+    // Se scatta, la mossa di lotta la esegue lui e qui si esce lasciando
+    // avanzare lo stato, come fanno gli oggetti.
+    if (ProvaVampirismo(cv->battlerAtk))
+    {
+        gBattleScripting.moveendState++;
+        return MOVEEND_RESULT_RUN_SCRIPT;
+    }
     if (ItemBattleEffects(cv->battlerAtk, cv->battlerDef, holdEffect, IsOnAttackerAfterHitActivation)
      || ItemBattleEffects(cv->battlerAtk, cv->battlerDef, holdEffect, IsOnStatusChangeActivation)
      || ItemBattleEffects(cv->battlerAtk, cv->battlerDef, holdEffect, IsOnHpThresholdActivation))

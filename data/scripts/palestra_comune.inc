@@ -84,6 +84,16 @@ Palestra_EventScript_PresoStrumento::
 Palestra_EventScript_PremioFine::
 	waitfanfare
 	closemessage
+@ e ogni cinque vittorie la Lega ti riconosce qualcosa
+	specialvar VAR_RESULT, TempoDelPassivo
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_NientePassivo
+	special ApriSchermataPassivo
+	waitstate
+	playfanfare MUS_OBTAIN_TMHM
+	msgbox Palestra_Text_PassivoPreso, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+Palestra_EventScript_NientePassivo::
 	return
 
 @ --- come finisce una sfida ---
@@ -305,6 +315,10 @@ Palestra_Text_PresoCromatico:
 	.string "E' arrivato {STR_VAR_1}.\p"
 	.string "Ha i colori sbagliati... o giusti.\n"
 	.string "Questo qui e' nato perfetto.$"
+
+Palestra_Text_PassivoPreso:
+	.string "{STR_VAR_1}.\p"
+	.string "Da adesso e' tuo, e non te lo\ntoglie piu' nessuno.$"
 
 Palestra_Text_PresoStrumento:
 	.string "Hai preso {STR_VAR_1}.$"

@@ -5377,6 +5377,17 @@ BattleScript_ItemHurtWithAnim::
 	call BattleScript_ItemHurtRet
 	return
 
+@ VAMPIRISMO, il passivo: ti riprendi un quinto del danno fatto.
+@ Stessa forma della Guscioconca, ma il messaggio e' neutro: non c'e'
+@ nessun oggetto da nominare.
+BattleScript_PassivoVampirismo::
+	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_ATTACKER, PASSIVE_HP_UPDATE
+	datahpupdate BS_ATTACKER, PASSIVE_HP_UPDATE
+	return
+
 BattleScript_ItemHealHP_Ret::
 	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT
 	printstring STRINGID_PKMNSITEMRESTOREDHPALITTLE

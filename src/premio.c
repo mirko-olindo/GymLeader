@@ -30,6 +30,7 @@
 #include "palette.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
+#include "passivi.h"
 #include "premio.h"
 #include "random.h"
 #include "scanline_effect.h"
@@ -53,7 +54,7 @@
 #define NESSUNO      0xFFFF
 #define VALIDO(id)   ((id) < MAX_SPRITES)
 
-enum { FASE_STRADA, FASE_POKEMON, FASE_FINE };
+enum { FASE_STRADA, FASE_POKEMON, FASE_PASSIVO };
 // Due impaginazioni diverse, due gruppi di finestre.
 //
 // La scelta fra le due strade e' una MODALE: un riquadro al centro e basta.
@@ -98,6 +99,8 @@ struct Premio
     u8 icone[SCELTE];
     u8 ball;
     u8 oggetto;
+    u8 offerti[3];              // quali passivi si possono prendere
+    u8 quantiOfferti;
 };
 
 static EWRAM_DATA struct Premio sDati = {0};
@@ -514,11 +517,11 @@ static void CB2_Premio(void)
     UpdatePaletteFade();
 }
 
-void CB2_SchermataPremio(void)
+// Lo stesso apparecchio serve a tutte e due le schermate: fondo, finestre,
+// tavolozze. Cambia solo quello che ci si disegna sopra.
+static void PreparaSchermo(void)
 {
     u32 i;
-
-    if (MODO_COLLAUDO) DebugPrintf("PREMIO: schermata aperta");
 
     SetVBlankCallback(NULL);
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
@@ -537,6 +540,23 @@ void CB2_SchermataPremio(void)
     LoadSpriteSheet(&sFogliaRiquadro);
     LoadSpritePalette(&sPaletteRiquadro);
 
+    // la cornice della modale ha bisogno delle sue tessere e della sua
+    // tavolozza: senza, il bordo esce come spazzatura
+    LoadMessageBoxAndBorderGfx();
+    LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    gPlttBufferUnfaded[0] = RGB(6, 8, 13);
+    gPlttBufferFaded[0] = RGB(6, 8, 13);
+    ShowBg(0);
+    (void)i;
+}
+
+void CB2_SchermataPremio(void)
+{
+    u32 i;
+
+    if (MODO_COLLAUDO) DebugPrintf("PREMIO: schermata aperta");
+    PreparaSchermo();
+
     memset(sP, 0, sizeof(*sP));
     sP->grande = NESSUNO;
     sP->riquadro = SPRITE_NONE;
@@ -546,13 +566,6 @@ void CB2_SchermataPremio(void)
         sP->icone[i] = SPRITE_NONE;
     Sorteggia();
 
-    // la cornice della modale ha bisogno delle sue tessere e della sua
-    // tavolozza: senza, il bordo esce come spazzatura
-    LoadMessageBoxAndBorderGfx();
-    LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
-    gPlttBufferUnfaded[0] = RGB(6, 8, 13);
-    gPlttBufferFaded[0] = RGB(6, 8, 13);
-    ShowBg(0);
     DisegnaStrada();
 
     CreateTask(Task_Premio, 0);
@@ -568,4 +581,117 @@ void CB2_SchermataPremio(void)
 void ApriSchermataPremio(void)
 {
     SetMainCallback2(CB2_SchermataPremio);
+}
+
+// --------------------------------------------------------- i passivi -------
+// Ogni cinque vittorie. Si offre solo quello che non hai gia': un elenco di
+// bonus gia' presi non e' una scelta.
+static void RaccogliPassivi(void)
+{
+    u32 liberi[QUANTI_PASSIVI], quanti = 0, i;
+
+    for (i = 0; i < QUANTI_PASSIVI; i++)
+        if (!HaPassivo(1 << i))
+            liberi[quanti++] = i;
+
+    sP->quantiOfferti = 0;
+    while (sP->quantiOfferti < 3 && quanti > 0)
+    {
+        u32 preso = Random() % quanti;
+
+        sP->offerti[sP->quantiOfferti++] = liberi[preso];
+        liberi[preso] = liberi[--quanti];
+    }
+}
+
+static void DisegnaPassivo(void)
+{
+    u32 i;
+
+    Pulisci();
+    SoloModale(TRUE);
+    RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_TIT,
+                 COMPOUND_STRING("La Lega ti riconosce qualcosa."));
+    for (i = 0; i < sP->quantiOfferti; i++)
+    {
+        u32 y = RIGA_UNO + i * 16;
+
+        Riga(FIN_MODALE, X_FRECCIA, y,
+             i == sP->cursore ? COMPOUND_STRING("{RIGHT_ARROW}") : COMPOUND_STRING(" "));
+        Riga(FIN_MODALE, 20, y, NomePassivo(sP->offerti[i]));
+    }
+    if (sP->quantiOfferti != 0)
+        RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_AIUTO - 16,
+                     DescrizionePassivo(sP->offerti[sP->cursore]));
+    RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_AIUTO,
+                 COMPOUND_STRING("{DPAD_UPDOWN} scegli    {A_BUTTON} prendi"));
+    ChiudiDisegno(TRUE);
+}
+
+static void Task_Passivo(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+
+    if ((JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_LEFT)) && sP->quantiOfferti != 0)
+    {
+        sP->cursore = (sP->cursore + sP->quantiOfferti - 1) % sP->quantiOfferti;
+        PlaySE(SE_SELECT); DisegnaPassivo();
+    }
+    else if ((JOY_NEW(DPAD_DOWN) || JOY_NEW(DPAD_RIGHT)) && sP->quantiOfferti != 0)
+    {
+        sP->cursore = (sP->cursore + 1) % sP->quantiOfferti;
+        PlaySE(SE_SELECT); DisegnaPassivo();
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        if (sP->quantiOfferti != 0)
+        {
+            PrendiPassivo(1 << sP->offerti[sP->cursore]);
+            if (MODO_COLLAUDO) DebugPrintf("PASSIVO: preso il %d, ora VAR=%d", sP->offerti[sP->cursore], VarGet(VAR_PASSIVI));
+            StringCopy(gStringVar1, NomePassivo(sP->offerti[sP->cursore]));
+        }
+        DestroyTask(taskId);
+        Esci();
+    }
+}
+
+void CB2_SchermataPassivo(void)
+{
+    if (MODO_COLLAUDO) DebugPrintf("PASSIVO: schermata aperta");
+    PreparaSchermo();
+    memset(sP, 0, sizeof(*sP));
+    sP->grande = NESSUNO;
+    sP->riquadro = SPRITE_NONE;
+    sP->ball = SPRITE_NONE;
+    sP->oggetto = SPRITE_NONE;
+    RaccogliPassivi();
+    DisegnaPassivo();
+
+    CreateTask(Task_Passivo, 0);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    EnableInterrupts(DISPSTAT_VBLANK);
+    SetVBlankCallback(VBlank_Premio);
+    SetMainCallback2(CB2_Premio);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP
+                                | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+}
+
+void ApriSchermataPassivo(void)
+{
+    SetMainCallback2(CB2_SchermataPassivo);
+}
+
+// e' il momento? Lo chiede lo script prima di aprire la schermata.
+u16 TempoDelPassivo(void)
+{
+    u32 i;
+
+    if (!TempoDiPassivo())
+        return FALSE;
+    for (i = 0; i < QUANTI_PASSIVI; i++)
+        if (!HaPassivo(1 << i))
+            return TRUE;
+    return FALSE;   // li hai gia' tutti
 }
