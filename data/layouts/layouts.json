@@ -9398,15 +9398,13 @@
     {
       "id": "LAYOUT_BAR",
       "name": "Bar_Layout",
-      "width": 15,
-      "height": 11,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_RestaurantHotel",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/Bar/border.bin",
       "blockdata_filepath": "data/layouts/Bar/map.bin",
-      "layout_version": "frlg",
-      "border_width": 2,
-      "border_height": 2
+      "layout_version": "emerald"
     }
   ]
 }
