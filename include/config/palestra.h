@@ -24,7 +24,7 @@
 // Per guardare gli Elite senza farsi quattro sfide prima: il contatore parte
 // gia' a un passo dalla soglia, cosi' il primo della fila e' un Elite.
 // Va spento per giocare: altrimenti il primo giorno si apre con Justina.
-#define PROVA_ELITE_SUBITO TRUE
+#define PROVA_ELITE_SUBITO FALSE
 
 // Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
 // giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.

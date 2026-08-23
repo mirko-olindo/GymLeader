@@ -157,10 +157,6 @@ static void WarpToTruck(void)
     // Tutta la squadra cresce a ogni incontro: qui non si gira per l'erba
     // alta a livellare, si sta in palestra a ricevere.
     FlagSet(FLAG_EXP_CONDIVISA);
-#if PROVA_ELITE_SUBITO
-    // il contatore scatta a 4: partendo da 3, il primo che entra e' un Elite
-    VarSet(VAR_ELITE, 3);
-#endif
     // la mappa la sceglie la schermata di creazione, in base al tipo
 #else
     if (IS_FRLG)

@@ -31,6 +31,10 @@ static const u8 sNomiTipo[TIPI_DA_APRIRE][12] = {
     _("TERRA"), _("ROCCIA"), _("COLEOTTERO"), _("VELENO"), _("GHIACCIO"), _("NORMALE"),
 };
 
+// I due che arrivano sempre per primi, e in quest'ordine. Il resto e' a
+// sorte: dopo Justina e Mirmo il gioco puo' permettersi di sorprenderti.
+static const u8 sOrdineFisso[] = { ELITE_BUIO, ELITE_ERBA };
+
 // indiceTipo e' la posizione in sTipiScelti: i primi sei sono sempre aperti.
 bool32 TipoSbloccato(u32 indiceTipo)
 {
@@ -56,13 +60,20 @@ u16 SorteggiaElite(void)
     if (quanti == 0)
         return FALSE;
 
-    // LA PRIMA E' SEMPRE JUSTINA. Finche' non hai aperto nemmeno un tipo,
-    // l'Elite che arriva e' quella del Buio: una faccia che si ricorda, e un
-    // muro che insegna subito che gli Elite non si abbattono a spallate.
-    // Dalla seconda in poi si sorteggia.
-    if (quanti == TIPI_DA_APRIRE && !FlagGet(sFlagTipo[ELITE_BUIO]))
-        scelto = ELITE_BUIO;
-    else
+    // I PRIMI DUE IN ORDINE: JUSTINA, poi MIRMO. Justina e' il muro che
+    // insegna subito che gli Elite non si abbattono a spallate; Mirmo arriva
+    // dopo, quando quella lezione l'hai gia' presa. Dalla terza si sorteggia
+    // fra i tipi ancora chiusi.
+    scelto = TIPI_DA_APRIRE;
+    for (i = 0; i < ARRAY_COUNT(sOrdineFisso); i++)
+    {
+        if (!FlagGet(sFlagTipo[sOrdineFisso[i]]))
+        {
+            scelto = sOrdineFisso[i];
+            break;
+        }
+    }
+    if (scelto == TIPI_DA_APRIRE)
         scelto = chiusi[Random() % quanti];
     if (MODO_COLLAUDO) DebugPrintf("ELITE: oggi il tipo %d (allenatore %d)", scelto, PRIMO_ELITE + scelto);
     VarSet(VAR_ELITE_TIPO, scelto);
