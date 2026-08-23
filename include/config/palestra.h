@@ -32,6 +32,19 @@
 // Va spento per giocare sul serio.
 #define PROVA_TORNEO TRUE
 
+// LA DISUBBIDIENZA NON HA SENSO QUI.
+//
+// Nel gioco originale i Pokemon oltre un certo livello ti ignorano finche'
+// non prendi la medaglia che ti autorizza a comandarli. Ma qui le medaglie
+// le DAI TU: sei il capopalestra, non le prendi mai, e il tetto resta a
+// dieci per sempre. Ogni premio, ogni leggendario, ogni Pokemon cresciuto
+// oltre il livello dieci si metteva a dormire in mezzo alla lotta.
+//
+// E dalla ottava generazione la regola vale anche per i Pokemon TUOI, in
+// base al livello a cui li hai presi: quindi non c'era nemmeno modo di
+// aggirarla allevandoli da piccoli.
+#define DISUBBIDIENZA FALSE
+
 // Quanti Pokemon si schierano. Nelle sfide di tutti i giorni pochi, cosi' la
 // giornata ne regge parecchie; negli eventi tutti e sei, perche' devono durare.
 #define SQUADRA_SFIDA      3

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "config/palestra.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -5573,6 +5574,11 @@ enum Obedience GetAttackerObedienceForAction(void)
     s32 calc;
     u8 obedienceLevel = 0;
     u8 levelReferenced;
+
+    // Qui le medaglie le dai tu: senza medaglie il tetto resta a dieci e
+    // tutta la squadra ti ignora. Vedi DISUBBIDIENZA in config/palestra.h.
+    if (!DISUBBIDIENZA)
+        return OBEYS;
 
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
         return OBEYS;
