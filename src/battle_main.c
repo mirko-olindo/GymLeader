@@ -2108,6 +2108,13 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         // i livelli pero' li riportiamo sulla tua giornata, un po' sopra
         ScalaSquadraSfidante(party, retVal, BONUS_TORNEO);
     }
+    else if (trainerNum >= CAPO_PRIMO && trainerNum <= CAPO_ULTIMO)
+    {
+        // L'ATTO II: gli stessi capipalestra, ma a casa tua. Senza questo
+        // arrivavano coi livelli scritti nei dati — quelli del gioco
+        // originale — e a meta' corsa erano una passeggiata.
+        ScalaSquadraSfidante(party, retVal, BONUS_DIFESA);
+    }
     return retVal;
 }
 

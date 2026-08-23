@@ -12,6 +12,7 @@
 // avanza, la compagnia gira da sola: gente diversa ogni sera, gratis.
 
 #include "global.h"
+#include "atti.h"
 #include "bar.h"
 #include "config/palestra.h"
 #include "constants/flags.h"
@@ -24,10 +25,6 @@
 #include "torneo.h"
 #include "nomi_bar.h"
 
-static const u16 sFlagCapo[CAPIPALESTRA] = {
-    FLAG_CAPO_0, FLAG_CAPO_1, FLAG_CAPO_2, FLAG_CAPO_3,
-    FLAG_CAPO_4, FLAG_CAPO_5, FLAG_CAPO_6, FLAG_CAPO_7,
-};
 
 // Chi hai battuto, in ordine fisso: prima i dodici Elite, poi gli otto
 // capipalestra. L'ordine e' quello delle tabelle in monta_bar.py.
@@ -39,7 +36,7 @@ static u32 CompagniaDiStasera(u8 *fuori)
         if (TipoSbloccato(TIPI_APERTI_SUBITO + i))
             fuori[quanti++] = i;
     for (i = 0; i < CAPIPALESTRA; i++)
-        if (FlagGet(sFlagCapo[i]))
+        if (CapoGiaBattuto(i))
             fuori[quanti++] = TIPI_DA_APRIRE + i;
     return quanti;
 }
@@ -126,7 +123,7 @@ void SegnaChiHaiBattuto(void)
     u32 chi = VarGet(VAR_TORNEO_1);
 
     if (chi < CAPIPALESTRA)
-        FlagSet(sFlagCapo[chi]);
+        SegnaCapoPerNumero(chi);
     else if (chi < IN_TABELLONE)
         SbloccaTipoPerNumero(chi - CAPIPALESTRA);
 }
@@ -141,6 +138,6 @@ void ProvaRiempiIlBar(void)
     for (i = 0; i < 4; i++)
         SbloccaTipoPerNumero(i);
     for (i = 0; i < 4; i++)
-        FlagSet(sFlagCapo[i]);
+        SegnaCapoPerNumero(i);
 #endif
 }

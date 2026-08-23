@@ -886,114 +886,101 @@
 #define TRAINER_SFIDANTE_23                    877
 #define TRAINER_SFIDANTE_24                    878
 #define TRAINER_SFIDANTE_25                    879
+#define TRAINER_SFIDANTE_26                    880
+#define TRAINER_SFIDANTE_27                    881
+#define TRAINER_SFIDANTE_28                    882
+#define TRAINER_SFIDANTE_29                    883
+#define TRAINER_SFIDANTE_30                    884
+#define TRAINER_SFIDANTE_31                    885
+#define TRAINER_SFIDANTE_32                    886
+#define TRAINER_SFIDANTE_33                    887
 #define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
+#define SFIDANTE_ULTIMO                   887
 
 // Il torneo dei capipalestra
-#define TRAINER_CAPO_1                         880
-#define TRAINER_CAPO_2                         881
-#define TRAINER_CAPO_3                         882
-#define TRAINER_CAPO_4                         883
-#define TRAINER_CAPO_5                         884
-#define TRAINER_CAPO_6                         885
-#define TRAINER_CAPO_7                         886
-#define TRAINER_CAPO_8                         887
-
-
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
-
+#define TRAINER_CAPO_1                         888
+#define TRAINER_CAPO_2                         889
+#define TRAINER_CAPO_3                         890
+#define TRAINER_CAPO_4                         891
+#define TRAINER_CAPO_5                         892
+#define TRAINER_CAPO_6                         893
+#define TRAINER_CAPO_7                         894
+#define TRAINER_CAPO_8                         895
+#define CAPO_PRIMO                             888
+#define CAPO_ULTIMO                            895
 
 
 
 
 
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
-
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
-
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
 
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
-
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
-
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
 
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
-
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
 
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
 
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   879
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
 
-#define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   867
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     888
+#define TRAINERS_COUNT_EMERALD     896
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

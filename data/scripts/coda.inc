@@ -2,38 +2,17 @@
 @ il prossimo che lancia lo strumento cancella tutto senza dirlo.
 @ LA CODA DEL MATTINO — chi bussa oggi.
 
-@ Tre estrazioni, e uno sprite per ognuna. La terza puo' essere
-@ l'asso: piu' sei famoso, piu' spesso capita.
+@ CHI BUSSA OGGI lo decide il codice, non lo script.
+@
+@ Nell'atto I sono cinque sfidanti e ogni quattro giornate un Elite.
+@ Nell'atto II il quinto e' il capopalestra venuto a prenderti il
+@ posto. Nell'atto III bussano solo Elite e capipalestra. Sono tre
+@ regole diverse con dentro dei conti, e negli script i conti non si
+@ fanno: si fanno in SorteggiaGiornata (src/atti.c).
 Coda_EventScript_Prepara::
 	call Coda_EventScript_PuliscoFlag
-	random 12
-	copyvar VAR_SFIDA_0, VAR_RESULT
-	random 12
-	copyvar VAR_SFIDA_1, VAR_RESULT
-	random 12
-	copyvar VAR_SFIDA_2, VAR_RESULT
-	random 12
-	copyvar VAR_SFIDA_3, VAR_RESULT
-	random 12
-	copyvar VAR_SFIDA_4, VAR_RESULT
-	call Coda_EventScript_ForseElite
-Coda_EventScript_NienteAsso::
+	specialvar VAR_RESULT, SorteggiaGiornata
 	call Coda_EventScript_MettoFacce
-	return
-
-@ Ogni quattro vittorie il quinto della fila e' un ELITE: piu' forte,
-@ di un tipo suo, e batterlo apre quel tipo per la corsa dopo.
-@ Niente divisioni negli script: si conta alla rovescia.
-Coda_EventScript_ForseElite::
-	addvar VAR_ELITE, 1
-	goto_if_lt VAR_ELITE, 4, Coda_EventScript_NienteElite
-	setvar VAR_ELITE, 0
-@ SorteggiaElite sceglie fra i tipi ancora chiusi e scrive lui
-@ VAR_SFIDA dell'ultimo posto. Se li hai aperti tutti, l'asso.
-	specialvar VAR_RESULT, SorteggiaElite
-	goto_if_ne VAR_RESULT, 0, Coda_EventScript_NienteElite
-	setvar VAR_SFIDA_4, 12
-Coda_EventScript_NienteElite::
 	return
 
 @ TUTTI, Elite compresi. Ne ripuliva tredici su venticinque: le flag
@@ -65,6 +44,14 @@ Coda_EventScript_PuliscoFlag::
 	cleartrainerflag TRAINER_SFIDANTE_23
 	cleartrainerflag TRAINER_SFIDANTE_24
 	cleartrainerflag TRAINER_SFIDANTE_25
+	cleartrainerflag TRAINER_CAPO_1
+	cleartrainerflag TRAINER_CAPO_2
+	cleartrainerflag TRAINER_CAPO_3
+	cleartrainerflag TRAINER_CAPO_4
+	cleartrainerflag TRAINER_CAPO_5
+	cleartrainerflag TRAINER_CAPO_6
+	cleartrainerflag TRAINER_CAPO_7
+	cleartrainerflag TRAINER_CAPO_8
 	return
 
 Coda_EventScript_MettoFacce::
@@ -94,6 +81,14 @@ Coda_EventScript_MettoFacce::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia0_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia0_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia0_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Faccia0_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Faccia0_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Faccia0_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Faccia0_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Faccia0_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Faccia0_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Faccia0_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Faccia0_32
 	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_Faccia0_0::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ORFANA
@@ -170,6 +165,30 @@ Coda_EventScript_Faccia0_23::
 Coda_EventScript_Faccia0_24::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_25::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ROXANNE
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_26::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_BRAWLY
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_27::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_WATTSON
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_28::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_FLANNERY
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_29::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_NORMAN
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_30::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_WINONA
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_31::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_LIZA
+	goto Coda_EventScript_FatteFacce0
+Coda_EventScript_Faccia0_32::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_JUAN
+	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_FatteFacce0::
 	copyvar VAR_0x8000, VAR_SFIDA_1
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Faccia1_0
@@ -197,6 +216,14 @@ Coda_EventScript_FatteFacce0::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia1_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia1_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia1_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Faccia1_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Faccia1_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Faccia1_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Faccia1_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Faccia1_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Faccia1_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Faccia1_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Faccia1_32
 	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_Faccia1_0::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_ORFANA
@@ -273,6 +300,30 @@ Coda_EventScript_Faccia1_23::
 Coda_EventScript_Faccia1_24::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_25::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_ROXANNE
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_26::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_BRAWLY
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_27::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_WATTSON
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_28::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_FLANNERY
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_29::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_NORMAN
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_30::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_WINONA
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_31::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_LIZA
+	goto Coda_EventScript_FatteFacce1
+Coda_EventScript_Faccia1_32::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_JUAN
+	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_FatteFacce1::
 	copyvar VAR_0x8000, VAR_SFIDA_2
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Faccia2_0
@@ -300,6 +351,14 @@ Coda_EventScript_FatteFacce1::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia2_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia2_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia2_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Faccia2_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Faccia2_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Faccia2_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Faccia2_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Faccia2_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Faccia2_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Faccia2_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Faccia2_32
 	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_Faccia2_0::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_ORFANA
@@ -376,6 +435,30 @@ Coda_EventScript_Faccia2_23::
 Coda_EventScript_Faccia2_24::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_25::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_ROXANNE
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_26::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_BRAWLY
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_27::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_WATTSON
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_28::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_FLANNERY
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_29::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_NORMAN
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_30::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_WINONA
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_31::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_LIZA
+	goto Coda_EventScript_FatteFacce2
+Coda_EventScript_Faccia2_32::
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_JUAN
+	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_FatteFacce2::
 	copyvar VAR_0x8000, VAR_SFIDA_3
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Faccia3_0
@@ -403,6 +486,14 @@ Coda_EventScript_FatteFacce2::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia3_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia3_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia3_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Faccia3_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Faccia3_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Faccia3_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Faccia3_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Faccia3_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Faccia3_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Faccia3_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Faccia3_32
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_Faccia3_0::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_ORFANA
@@ -479,6 +570,30 @@ Coda_EventScript_Faccia3_23::
 Coda_EventScript_Faccia3_24::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_25::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_ROXANNE
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_26::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_BRAWLY
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_27::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_WATTSON
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_28::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_FLANNERY
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_29::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_NORMAN
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_30::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_WINONA
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_31::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_LIZA
+	goto Coda_EventScript_FatteFacce3
+Coda_EventScript_Faccia3_32::
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_JUAN
+	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_FatteFacce3::
 	copyvar VAR_0x8000, VAR_SFIDA_4
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Faccia4_0
@@ -506,6 +621,14 @@ Coda_EventScript_FatteFacce3::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Faccia4_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Faccia4_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Faccia4_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Faccia4_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Faccia4_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Faccia4_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Faccia4_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Faccia4_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Faccia4_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Faccia4_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Faccia4_32
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_0::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_ORFANA
@@ -582,6 +705,30 @@ Coda_EventScript_Faccia4_23::
 Coda_EventScript_Faccia4_24::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_25::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_ROXANNE
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_26::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_BRAWLY
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_27::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_WATTSON
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_28::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_FLANNERY
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_29::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_NORMAN
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_30::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_WINONA
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_31::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_LIZA
+	goto Coda_EventScript_FatteFacce4
+Coda_EventScript_Faccia4_32::
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_JUAN
+	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_FatteFacce4::
 	return
 
@@ -632,6 +779,14 @@ Coda_EventScript_Sfida0::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello0_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello0_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello0_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Duello0_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Duello0_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Duello0_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Duello0_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Duello0_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Duello0_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Duello0_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Duello0_32
 	return
 
 Coda_EventScript_Duello0_0::
@@ -784,6 +939,54 @@ Coda_EventScript_Duello0_24::
 	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
 	goto Coda_EventScript_Esito0
 
+Coda_EventScript_Duello0_25::
+	msgbox Coda_Text_Sfida25, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_1, Coda_Text_Sconfitta25
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_26::
+	msgbox Coda_Text_Sfida26, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_2, Coda_Text_Sconfitta26
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_27::
+	msgbox Coda_Text_Sfida27, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_3, Coda_Text_Sconfitta27
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_28::
+	msgbox Coda_Text_Sfida28, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_4, Coda_Text_Sconfitta28
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_29::
+	msgbox Coda_Text_Sfida29, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_5, Coda_Text_Sconfitta29
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_30::
+	msgbox Coda_Text_Sfida30, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_6, Coda_Text_Sconfitta30
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_31::
+	msgbox Coda_Text_Sfida31, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_7, Coda_Text_Sconfitta31
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_Duello0_32::
+	msgbox Coda_Text_Sfida32, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_8, Coda_Text_Sconfitta32
+	goto Coda_EventScript_Esito0
+
 Coda_EventScript_Sfida1::
 	copyvar VAR_0x8000, VAR_SFIDA_1
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello1_0
@@ -811,6 +1014,14 @@ Coda_EventScript_Sfida1::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello1_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello1_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello1_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Duello1_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Duello1_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Duello1_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Duello1_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Duello1_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Duello1_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Duello1_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Duello1_32
 	return
 
 Coda_EventScript_Duello1_0::
@@ -963,6 +1174,54 @@ Coda_EventScript_Duello1_24::
 	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
 	goto Coda_EventScript_Esito1
 
+Coda_EventScript_Duello1_25::
+	msgbox Coda_Text_Sfida25, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_1, Coda_Text_Sconfitta25
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_26::
+	msgbox Coda_Text_Sfida26, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_2, Coda_Text_Sconfitta26
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_27::
+	msgbox Coda_Text_Sfida27, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_3, Coda_Text_Sconfitta27
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_28::
+	msgbox Coda_Text_Sfida28, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_4, Coda_Text_Sconfitta28
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_29::
+	msgbox Coda_Text_Sfida29, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_5, Coda_Text_Sconfitta29
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_30::
+	msgbox Coda_Text_Sfida30, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_6, Coda_Text_Sconfitta30
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_31::
+	msgbox Coda_Text_Sfida31, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_7, Coda_Text_Sconfitta31
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_Duello1_32::
+	msgbox Coda_Text_Sfida32, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_8, Coda_Text_Sconfitta32
+	goto Coda_EventScript_Esito1
+
 Coda_EventScript_Sfida2::
 	copyvar VAR_0x8000, VAR_SFIDA_2
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello2_0
@@ -990,6 +1249,14 @@ Coda_EventScript_Sfida2::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello2_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello2_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello2_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Duello2_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Duello2_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Duello2_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Duello2_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Duello2_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Duello2_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Duello2_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Duello2_32
 	return
 
 Coda_EventScript_Duello2_0::
@@ -1142,6 +1409,54 @@ Coda_EventScript_Duello2_24::
 	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
 	goto Coda_EventScript_Esito2
 
+Coda_EventScript_Duello2_25::
+	msgbox Coda_Text_Sfida25, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_1, Coda_Text_Sconfitta25
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_26::
+	msgbox Coda_Text_Sfida26, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_2, Coda_Text_Sconfitta26
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_27::
+	msgbox Coda_Text_Sfida27, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_3, Coda_Text_Sconfitta27
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_28::
+	msgbox Coda_Text_Sfida28, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_4, Coda_Text_Sconfitta28
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_29::
+	msgbox Coda_Text_Sfida29, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_5, Coda_Text_Sconfitta29
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_30::
+	msgbox Coda_Text_Sfida30, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_6, Coda_Text_Sconfitta30
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_31::
+	msgbox Coda_Text_Sfida31, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_7, Coda_Text_Sconfitta31
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_Duello2_32::
+	msgbox Coda_Text_Sfida32, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_8, Coda_Text_Sconfitta32
+	goto Coda_EventScript_Esito2
+
 Coda_EventScript_Sfida3::
 	copyvar VAR_0x8000, VAR_SFIDA_3
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello3_0
@@ -1169,6 +1484,14 @@ Coda_EventScript_Sfida3::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello3_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello3_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello3_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Duello3_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Duello3_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Duello3_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Duello3_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Duello3_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Duello3_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Duello3_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Duello3_32
 	return
 
 Coda_EventScript_Duello3_0::
@@ -1321,6 +1644,54 @@ Coda_EventScript_Duello3_24::
 	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
 	goto Coda_EventScript_Esito3
 
+Coda_EventScript_Duello3_25::
+	msgbox Coda_Text_Sfida25, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_1, Coda_Text_Sconfitta25
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_26::
+	msgbox Coda_Text_Sfida26, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_2, Coda_Text_Sconfitta26
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_27::
+	msgbox Coda_Text_Sfida27, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_3, Coda_Text_Sconfitta27
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_28::
+	msgbox Coda_Text_Sfida28, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_4, Coda_Text_Sconfitta28
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_29::
+	msgbox Coda_Text_Sfida29, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_5, Coda_Text_Sconfitta29
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_30::
+	msgbox Coda_Text_Sfida30, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_6, Coda_Text_Sconfitta30
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_31::
+	msgbox Coda_Text_Sfida31, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_7, Coda_Text_Sconfitta31
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_Duello3_32::
+	msgbox Coda_Text_Sfida32, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_8, Coda_Text_Sconfitta32
+	goto Coda_EventScript_Esito3
+
 Coda_EventScript_Sfida4::
 	copyvar VAR_0x8000, VAR_SFIDA_4
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello4_0
@@ -1348,6 +1719,14 @@ Coda_EventScript_Sfida4::
 	goto_if_eq VAR_0x8000, 22, Coda_EventScript_Duello4_22
 	goto_if_eq VAR_0x8000, 23, Coda_EventScript_Duello4_23
 	goto_if_eq VAR_0x8000, 24, Coda_EventScript_Duello4_24
+	goto_if_eq VAR_0x8000, 25, Coda_EventScript_Duello4_25
+	goto_if_eq VAR_0x8000, 26, Coda_EventScript_Duello4_26
+	goto_if_eq VAR_0x8000, 27, Coda_EventScript_Duello4_27
+	goto_if_eq VAR_0x8000, 28, Coda_EventScript_Duello4_28
+	goto_if_eq VAR_0x8000, 29, Coda_EventScript_Duello4_29
+	goto_if_eq VAR_0x8000, 30, Coda_EventScript_Duello4_30
+	goto_if_eq VAR_0x8000, 31, Coda_EventScript_Duello4_31
+	goto_if_eq VAR_0x8000, 32, Coda_EventScript_Duello4_32
 	return
 
 Coda_EventScript_Duello4_0::
@@ -1500,9 +1879,63 @@ Coda_EventScript_Duello4_24::
 	trainerbattle_no_intro TRAINER_SFIDANTE_25, Coda_Text_Sconfitta24
 	goto Coda_EventScript_Esito4
 
+Coda_EventScript_Duello4_25::
+	msgbox Coda_Text_Sfida25, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_1, Coda_Text_Sconfitta25
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_26::
+	msgbox Coda_Text_Sfida26, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_2, Coda_Text_Sconfitta26
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_27::
+	msgbox Coda_Text_Sfida27, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_3, Coda_Text_Sconfitta27
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_28::
+	msgbox Coda_Text_Sfida28, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_4, Coda_Text_Sconfitta28
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_29::
+	msgbox Coda_Text_Sfida29, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_5, Coda_Text_Sconfitta29
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_30::
+	msgbox Coda_Text_Sfida30, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_6, Coda_Text_Sconfitta30
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_31::
+	msgbox Coda_Text_Sfida31, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_7, Coda_Text_Sconfitta31
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_Duello4_32::
+	msgbox Coda_Text_Sfida32, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_CAPO_8, Coda_Text_Sconfitta32
+	goto Coda_EventScript_Esito4
+
 Coda_EventScript_Esito0::
+@ CHI ERA. Le special che decidono cosa succede adesso lo leggono
+@ da qui: un posto solo, invece di ripetere il numero ovunque.
+	copyvar VAR_0x8000, VAR_SFIDA_0
 	special GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto0
+@ era un capopalestra? allora e' uno di meno fra quelli che
+@ possono toglierti la palestra
+	goto_if_ge VAR_SFIDA_0, 25, Coda_EventScript_CapoBattuto0
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_0, 13, Palestra_EventScript_HaiVinto
 	special SbloccaTipoElite
@@ -1511,8 +1944,14 @@ Coda_EventScript_Esito0::
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito1::
+@ CHI ERA. Le special che decidono cosa succede adesso lo leggono
+@ da qui: un posto solo, invece di ripetere il numero ovunque.
+	copyvar VAR_0x8000, VAR_SFIDA_1
 	special GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto1
+@ era un capopalestra? allora e' uno di meno fra quelli che
+@ possono toglierti la palestra
+	goto_if_ge VAR_SFIDA_1, 25, Coda_EventScript_CapoBattuto1
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_1, 13, Palestra_EventScript_HaiVinto
 	special SbloccaTipoElite
@@ -1521,8 +1960,14 @@ Coda_EventScript_Esito1::
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito2::
+@ CHI ERA. Le special che decidono cosa succede adesso lo leggono
+@ da qui: un posto solo, invece di ripetere il numero ovunque.
+	copyvar VAR_0x8000, VAR_SFIDA_2
 	special GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto2
+@ era un capopalestra? allora e' uno di meno fra quelli che
+@ possono toglierti la palestra
+	goto_if_ge VAR_SFIDA_2, 25, Coda_EventScript_CapoBattuto2
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_2, 13, Palestra_EventScript_HaiVinto
 	special SbloccaTipoElite
@@ -1531,8 +1976,14 @@ Coda_EventScript_Esito2::
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito3::
+@ CHI ERA. Le special che decidono cosa succede adesso lo leggono
+@ da qui: un posto solo, invece di ripetere il numero ovunque.
+	copyvar VAR_0x8000, VAR_SFIDA_3
 	special GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto3
+@ era un capopalestra? allora e' uno di meno fra quelli che
+@ possono toglierti la palestra
+	goto_if_ge VAR_SFIDA_3, 25, Coda_EventScript_CapoBattuto3
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_3, 13, Palestra_EventScript_HaiVinto
 	special SbloccaTipoElite
@@ -1541,14 +1992,146 @@ Coda_EventScript_Esito3::
 	goto Palestra_EventScript_HaiVinto
 
 Coda_EventScript_Esito4::
+@ CHI ERA. Le special che decidono cosa succede adesso lo leggono
+@ da qui: un posto solo, invece di ripetere il numero ovunque.
+	copyvar VAR_0x8000, VAR_SFIDA_4
 	special GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_HaiPerso
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto4
+@ era un capopalestra? allora e' uno di meno fra quelli che
+@ possono toglierti la palestra
+	goto_if_ge VAR_SFIDA_4, 25, Coda_EventScript_CapoBattuto4
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_4, 13, Palestra_EventScript_HaiVinto
 	special SbloccaTipoElite
 	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
 	closemessage
 	goto Palestra_EventScript_HaiVinto
+
+Coda_EventScript_Caduto0::
+	specialvar VAR_RESULT, SconfittaFatale
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiPerso
+	msgbox Coda_Text_PalestraPersa, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Coda_Text_BilancioFinale, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special FineDellaCorsa
+	end
+
+Coda_EventScript_Caduto1::
+	specialvar VAR_RESULT, SconfittaFatale
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiPerso
+	msgbox Coda_Text_PalestraPersa, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Coda_Text_BilancioFinale, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special FineDellaCorsa
+	end
+
+Coda_EventScript_Caduto2::
+	specialvar VAR_RESULT, SconfittaFatale
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiPerso
+	msgbox Coda_Text_PalestraPersa, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Coda_Text_BilancioFinale, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special FineDellaCorsa
+	end
+
+Coda_EventScript_Caduto3::
+	specialvar VAR_RESULT, SconfittaFatale
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiPerso
+	msgbox Coda_Text_PalestraPersa, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Coda_Text_BilancioFinale, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special FineDellaCorsa
+	end
+
+Coda_EventScript_Caduto4::
+	specialvar VAR_RESULT, SconfittaFatale
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiPerso
+	msgbox Coda_Text_PalestraPersa, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Coda_Text_BilancioFinale, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special FineDellaCorsa
+	end
+
+Coda_EventScript_CapoBattuto0::
+	specialvar VAR_RESULT, SegnaCapoBattuto
+	msgbox Coda_Text_CapoBattuto, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
+	goto Coda_EventScript_ComincioLaLega
+
+Coda_EventScript_CapoBattuto1::
+	specialvar VAR_RESULT, SegnaCapoBattuto
+	msgbox Coda_Text_CapoBattuto, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
+	goto Coda_EventScript_ComincioLaLega
+
+Coda_EventScript_CapoBattuto2::
+	specialvar VAR_RESULT, SegnaCapoBattuto
+	msgbox Coda_Text_CapoBattuto, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
+	goto Coda_EventScript_ComincioLaLega
+
+Coda_EventScript_CapoBattuto3::
+	specialvar VAR_RESULT, SegnaCapoBattuto
+	msgbox Coda_Text_CapoBattuto, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
+	goto Coda_EventScript_ComincioLaLega
+
+Coda_EventScript_CapoBattuto4::
+	specialvar VAR_RESULT, SegnaCapoBattuto
+	msgbox Coda_Text_CapoBattuto, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
+	goto Coda_EventScript_ComincioLaLega
+
+@ L'ULTIMO DEGLI OTTO. Da domani non si difende piu' niente.
+Coda_EventScript_ComincioLaLega::
+	fadedefaultbgm
+	playbgm MUS_VICTORY_LEAGUE, 0
+	msgbox Coda_Text_LegaUno, MSGBOX_DEFAULT
+	msgbox Coda_Text_LegaDue, MSGBOX_DEFAULT
+	closemessage
+	goto Palestra_EventScript_HaiVinto
+
+Coda_Text_PalestraPersa:
+	.string "Ti ha battuto in casa tua.\p"
+	.string "La palestra passa di mano oggi stesso.\nNon c'e' ricorso: si sapeva.$"
+
+Coda_Text_BilancioFinale:
+	.string "{STR_VAR_1} giorni da capopalestra,\n{STR_VAR_2} incontri vinti.\p"
+	.string "I tipi che hai aperto restano tuoi.\nIl resto ricomincia.$"
+
+Coda_Text_CapoBattuto:
+	.string "Se ne va con la sua squadra.\p"
+	.string "Uno di meno fra quelli che possono\ntoglierti il posto.$"
+
+Coda_Text_LegaUno:
+	.string "Erano otto. Sono finiti.\p"
+	.string "Nessuno in Hoenn puo' piu' venire\na prenderti la palestra.$"
+
+Coda_Text_LegaDue:
+	.string "Da domani cambia chi bussa.\p"
+	.string "Niente piu' ragazzini con due Pokemon:\n"
+	.string "solo gente che ha un nome.\p"
+	.string "E da qui in avanti ogni sconfitta\ne' l'ultima.$"
 
 Coda_Text_TipoAperto:
 	.string "Hai battuto un Elite.\p"
@@ -1703,5 +2286,53 @@ Coda_Text_Sfida24:
 	.string "Niente di speciale. E' il punto.$"
 
 Coda_Text_Sconfitta24:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida25:
+	.string "Insegno a dei ragazzini. Adesso vengo a imparare io.$"
+
+Coda_Text_Sconfitta25:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida26:
+	.string "L'onda arriva sempre. Oggi arriva a te.$"
+
+Coda_Text_Sconfitta26:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida27:
+	.string "Alla mia eta' si ride e si vince. In quest'ordine.$"
+
+Coda_Text_Sconfitta27:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida28:
+	.string "Mio nonno diceva di non scaldarsi troppo. Pazienza.$"
+
+Coda_Text_Sconfitta28:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida29:
+	.string "Una palestra ce l'ho anch'io. Ne voglio due.$"
+
+Coda_Text_Sconfitta29:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida30:
+	.string "Dall'alto ho visto quanto sei arrivato in alto.$"
+
+Coda_Text_Sconfitta30:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida31:
+	.string "Mio fratello resta a casa. Basto io.$"
+
+Coda_Text_Sconfitta31:
+	.string "Buona. Torno.$"
+
+Coda_Text_Sfida32:
+	.string "Con eleganza, ti tolgo la palestra.$"
+
+Coda_Text_Sconfitta32:
 	.string "Buona. Torno.$"
 

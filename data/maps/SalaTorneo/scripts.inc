@@ -497,9 +497,11 @@ SalaTorneo_Mov_FunzionarioPremia:
 	step_end
 
 Torneo_Text_Promosso:
-	.string "La tua palestra sale di grado.\p"
-	.string "Da domani arriva gente piu' forte,\n"
-	.string "e chi vince porta via di piu'.$"
+	.string "Da domani non ricevi piu' sfidanti\ne basta.\p"
+	.string "Gli altri otto capipalestra hanno\nvisto cosa hai fatto qui.\p"
+	.string "Verranno da te, uno per giornata,\na prendersi il posto.\p"
+	.string "Se uno di loro ti batte in casa tua,\n"
+	.string "la palestra passa di mano. Lo sanno\ntutti come funziona.$"
 
 Torneo_Text_Perso:
 	.string "Sei fuori dal torneo.\p"

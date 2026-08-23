@@ -649,6 +649,10 @@ gSpecials::
 	def_special AvventoreDelPosto
 	def_special PortaDelBar
 	def_special SegnaChiHaiBattuto
+	def_special SorteggiaGiornata
+	def_special SconfittaFatale
+	def_special SegnaCapoBattuto
+	def_special AttoCorrente
 
 	def_special ApriSchermataPassivo, waitstate=1
 	def_special TempoDelPassivo

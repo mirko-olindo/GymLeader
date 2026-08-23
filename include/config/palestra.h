@@ -73,6 +73,10 @@
 #define LIVELLO_TORNEO      40
 #define BONUS_TORNEO         6   // quanto sono sopra di te i capipalestra
 #define BONUS_PROMOZIONE     8   // quanto salgono gli sfidanti dopo il torneo
+// Quanto stanno sopra di te i capipalestra che vengono a prenderti il posto.
+// Non e' il torneo: li' vai tu da loro, e ci vai preparato. Qui arrivano a
+// casa tua in mezzo a una giornata di lavoro, quindi un filo meno.
+#define BONUS_DIFESA         4
 
 #define FAMA_PER_ASSO       250    // quanta fama serve perche' arrivi un asso
 

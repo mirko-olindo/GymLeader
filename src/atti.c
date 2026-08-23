@@ -1,0 +1,178 @@
+// I TRE ATTI — chi bussa alla porta, e quanto costa perdere.
+//
+// La giornata e' sempre la stessa: cinque nomi in fila, uno dietro l'altro.
+// A cambiare e' chi sono, e cosa succede se cadi.
+//
+// L'atto non e' una variabile: si legge dalle flag che gia' esistono, cosi'
+// non c'e' un terzo posto dove puo' andare fuori sincrono.
+
+#include "global.h"
+#include "atti.h"
+#include "bar.h"
+#include "config/palestra.h"
+#include "constants/flags.h"
+#include "elite.h"
+#include "event_data.h"
+#include "random.h"
+#include "string_util.h"
+#include "torneo.h"
+#include "nomi_elite.h"
+
+// I posti della fila, in fila: VAR_SFIDA_0 e' il primo.
+static const u16 sPostiInFila[] = {
+    VAR_SFIDA_0, VAR_SFIDA_1, VAR_SFIDA_2, VAR_SFIDA_3, VAR_SFIDA_4,
+};
+#define POSTI_IN_FILA ARRAY_COUNT(sPostiInFila)
+// ogni quante giornate bussa un Elite
+#define GIORNATE_PER_ELITE 4
+
+static const u16 sFlagCapoBattuto[QUANTI_CAPI] = {
+    FLAG_CAPO_0, FLAG_CAPO_1, FLAG_CAPO_2, FLAG_CAPO_3,
+    FLAG_CAPO_4, FLAG_CAPO_5, FLAG_CAPO_6, FLAG_CAPO_7,
+};
+
+u16 AttoCorrente(void)
+{
+    if (FlagGet(FLAG_ATTO_III))
+        return ATTO_LEGA;
+    if (FlagGet(FLAG_PROMOSSO))
+        return ATTO_TITOLO;
+    return ATTO_PALESTRA;
+}
+
+// Il prossimo che viene a prenderti il posto: si va in ordine, dal piu'
+// debole. Non a sorte — l'atto II e' una scala, e una scala si sale.
+// Restituisce QUANTI_CAPI se li hai battuti tutti.
+u16 CapoDelGiorno(void)
+{
+    u32 i;
+
+    for (i = 0; i < QUANTI_CAPI; i++)
+        if (!FlagGet(sFlagCapoBattuto[i]))
+            return i;
+    return QUANTI_CAPI;
+}
+
+// --- chi bussa oggi ---------------------------------------------------------
+// La giornata della Lega: cinque nomi, e TUTTI DIVERSI.
+//
+// Pescando uno per volta capitava lo stesso due volte nella stessa giornata,
+// e la seconda lotta non sarebbe nemmeno partita: trainerbattle guarda la
+// flag dell'allenatore, e dopo la prima e' gia' alzata. Si sarebbe visto
+// come un posto della fila che si salta da solo.
+static void CinqueDiRiguardo(void)
+{
+    u32 urna[QUANTI_ELITE + QUANTI_CAPI], quanti = 0, i;
+
+    for (i = 0; i < QUANTI_ELITE; i++)
+        if (TipoSbloccato(TIPI_APERTI_SUBITO + i))
+            urna[quanti++] = PRIMO_ELITE_IN_FILA + i;
+    for (i = 0; i < QUANTI_CAPI; i++)
+        urna[quanti++] = PRIMO_CAPO_IN_FILA + i;
+
+    for (i = 0; i < POSTI_IN_FILA; i++)
+    {
+        u32 preso;
+
+        if (quanti == 0)        // non ne restano: il posto resta a uno qualunque
+            break;
+        preso = Random() % quanti;
+        VarSet(sPostiInFila[i], urna[preso]);
+        urna[preso] = urna[--quanti];
+    }
+}
+
+// Riempie i cinque posti. La chiama lo script al posto delle sue estrazioni,
+// perche' la composizione della giornata adesso dipende dall'atto e negli
+// script non ci si ragiona.
+//
+// Restituisce l'atto, cosi' lo script sa gia' con chi ha a che fare.
+u16 SorteggiaGiornata(void)
+{
+    u32 atto = AttoCorrente(), i, capo;
+
+    // il fondo della giornata: gente qualunque, in ogni atto
+    for (i = 0; i < POSTI_IN_FILA; i++)
+        VarSet(sPostiInFila[i], Random() % QUANTI_SFIDANTI);
+
+    if (atto == ATTO_LEGA)
+    {
+        // Alla Lega non bussa piu' nessun ragazzino: solo gente che ha un
+        // nome. Ogni giornata e' cinque volte quello che prima era il quinto.
+        CinqueDiRiguardo();
+        return atto;
+    }
+
+    // L'ELITE OGNI QUATTRO GIORNATE, e vale nel primo atto come nel secondo:
+    // i tipi si aprono anche mentre difendi il titolo, e quello e' il motivo
+    // per cui una corsa si rigioca.
+    VarSet(VAR_ELITE, VarGet(VAR_ELITE) + 1);
+    if (VarGet(VAR_ELITE) >= GIORNATE_PER_ELITE)
+    {
+        VarSet(VAR_ELITE, 0);
+        if (SorteggiaElite())
+            return atto;              // SorteggiaElite ha gia' scritto il quinto
+        VarSet(VAR_SFIDA_4, QUANTI_SFIDANTI);   // aperti tutti: tocca all'asso
+        return atto;
+    }
+
+    if (atto == ATTO_TITOLO)
+    {
+        // In fondo alla giornata, quello venuto a prenderti il posto.
+        capo = CapoDelGiorno();
+        if (capo < QUANTI_CAPI)
+            VarSet(VAR_SFIDA_4, PRIMO_CAPO_IN_FILA + capo);
+    }
+    if (MODO_COLLAUDO)
+        DebugPrintf("GIORNATA: atto %d, fila %d %d %d %d %d", atto,
+                    VarGet(VAR_SFIDA_0), VarGet(VAR_SFIDA_1), VarGet(VAR_SFIDA_2),
+                    VarGet(VAR_SFIDA_3), VarGet(VAR_SFIDA_4));
+    return atto;
+}
+
+// --- quanto costa perdere ---------------------------------------------------
+// Contro uno sfidante qualunque si perde rispetto e si va avanti. Contro chi
+// e' venuto a prenderti il posto, no: quello se lo prende.
+u16 SconfittaFatale(void)
+{
+    u32 chi = VarGet(VAR_0x8000);
+
+    if (AttoCorrente() == ATTO_PALESTRA)
+        return FALSE;
+    return chi >= PRIMO_CAPO_IN_FILA;
+}
+
+// Battuto: quel capopalestra non torna. Quando finiscono, comincia l'atto III.
+// RESTITUISCE, perche' lo script la legge con specialvar. Vale TRUE una
+// volta sola in tutta la corsa: quando cade l'ottavo.
+u16 SegnaCapoBattuto(void)
+{
+    u32 chi = VarGet(VAR_0x8000);
+    bool32 ultimo;
+
+    if (chi < PRIMO_CAPO_IN_FILA || chi >= PRIMO_CAPO_IN_FILA + QUANTI_CAPI)
+    {
+        gSpecialVar_Result = FALSE;
+        return FALSE;
+    }
+    FlagSet(sFlagCapoBattuto[chi - PRIMO_CAPO_IN_FILA]);
+
+    ultimo = (CapoDelGiorno() == QUANTI_CAPI && !FlagGet(FLAG_ATTO_III));
+    if (ultimo)
+        FlagSet(FLAG_ATTO_III);
+    gSpecialVar_Result = ultimo;
+    return ultimo;
+}
+
+// Per la fine della corsa: leggere e riscrivere chi era gia' caduto, senza
+// che nessun altro debba sapere in quali flag stanno.
+bool32 CapoGiaBattuto(u32 i)
+{
+    return i < QUANTI_CAPI && FlagGet(sFlagCapoBattuto[i]);
+}
+
+void SegnaCapoPerNumero(u32 i)
+{
+    if (i < QUANTI_CAPI)
+        FlagSet(sFlagCapoBattuto[i]);
+}

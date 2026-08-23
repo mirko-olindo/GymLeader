@@ -88,7 +88,7 @@
 #define FLAG_CAPO_5 0x42 // hai battuto il capopalestra 5
 #define FLAG_CAPO_6 0x43 // hai battuto il capopalestra 6
 #define FLAG_CAPO_7 0x44 // hai battuto il capopalestra 7
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
+#define FLAG_ATTO_III 0x45 // sei salito alla Lega: terzo atto
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag

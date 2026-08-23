@@ -22,6 +22,7 @@
 #include "field_screen_effect.h"
 #include "palestre.h"
 #include "nomi_elite.h"
+#include "atti.h"
 #include "torneo.h"
 
 static const u8 sNomiCapi[CAPIPALESTRA][12] = {
@@ -154,10 +155,17 @@ void PremioPromozione(void)
 void FineDellaCorsa(void)
 {
     bool8 tipi[TIPI_DA_APRIRE];
+    bool8 capi[QUANTI_CAPI];
     u32 i;
 
     for (i = 0; i < TIPI_DA_APRIRE; i++)
         tipi[i] = TipoSbloccato(TIPI_APERTI_SUBITO + i);
+    // I capipalestra battuti restano battuti. Non danno vantaggi — la corsa
+    // nuova ricomincia dall'atto I e li rivedrai tutti — ma restano al bar.
+    // Il bar e' la memoria di chi hai steso, e una memoria che si azzera
+    // ogni volta non e' una memoria.
+    for (i = 0; i < QUANTI_CAPI; i++)
+        capi[i] = CapoGiaBattuto(i);
 
     if (MODO_COLLAUDO) DebugPrintf("TORNEO: corsa finita, si ricomincia");
     NewGameInitData();            // azzera tutto, salvataggio compreso
@@ -165,6 +173,9 @@ void FineDellaCorsa(void)
     for (i = 0; i < TIPI_DA_APRIRE; i++)
         if (tipi[i])
             SbloccaTipoPerNumero(i);
+    for (i = 0; i < QUANTI_CAPI; i++)
+        if (capi[i])
+            SegnaCapoPerNumero(i);
 
     AzzeraCreazione();
     SetMainCallback2(CB2_CreazioneCapopalestra);

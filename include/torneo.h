@@ -2,6 +2,7 @@
 #define GUARD_TORNEO_H
 
 #include "elite.h"
+#include "nomi_elite.h"
 
 // IL TORNEO DEI CAPIPALESTRA
 //
