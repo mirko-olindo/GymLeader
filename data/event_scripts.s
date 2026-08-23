@@ -1739,7 +1739,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/inizio.inc"
-	.include "data/maps/SalaTorneo/scripts.inc"
 	.include "data/scripts/palestra_comune.inc"
 	.include "data/maps/PalestraFuoco/scripts.inc"
 	.include "data/maps/PalestraAcqua/scripts.inc"
@@ -1748,3 +1747,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PalestraAcciaio/scripts.inc"
 	.include "data/maps/PalestraFolletto/scripts.inc"
 	.include "data/scripts/coda.inc"
+	.include "data/maps/SalaTorneo/scripts.inc"

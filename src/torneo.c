@@ -21,6 +21,7 @@
 #include "text.h"
 #include "field_screen_effect.h"
 #include "palestre.h"
+#include "nomi_elite.h"
 #include "torneo.h"
 
 static const u8 sNomiCapi[CAPIPALESTRA][12] = {
@@ -62,17 +63,27 @@ u16 TempoDelTorneo(void)
 // Tre avversari diversi, sorteggiati fra gli otto: due tornei non sono mai
 // uguali, e uno resta sempre fuori. Stanno tutti e tre in una variabile sola,
 // quattro bit per uno: di variabili libere nel gioco non ne restano molte.
+// Nel tabellone entrano gli otto capipalestra E GLI ELITE CHE HAI GIA'
+// BATTUTO. Sono facce che ti sei guadagnato: e' giusto rivederle, e rende il
+// torneo diverso a ogni corsa invece che sempre gli stessi otto.
+//
+// Cinque bit per avversario (venti possibili), tre avversari: quindici bit,
+// e stanno in una variabile sola. Di variabili libere non ne restano.
 void SorteggiaTorneo(void)
 {
-    u32 urna[CAPIPALESTRA], quanti = CAPIPALESTRA, i, imballo = 0;
+    u32 urna[CAPIPALESTRA + TIPI_DA_APRIRE], quanti = 0, i, imballo = 0;
 
     for (i = 0; i < CAPIPALESTRA; i++)
-        urna[i] = i;
-    for (i = 0; i < TURNI_TORNEO; i++)
+        urna[quanti++] = i;
+    for (i = 0; i < TIPI_DA_APRIRE; i++)
+        if (TipoSbloccato(TIPI_APERTI_SUBITO + i))
+            urna[quanti++] = CAPIPALESTRA + i;
+
+    for (i = 0; i < TURNI_TORNEO && quanti > 0; i++)
     {
         u32 preso = Random() % quanti;
 
-        imballo |= urna[preso] << (i * 4);
+        imballo |= urna[preso] << (i * 5);
         urna[preso] = urna[--quanti];
     }
     VarSet(VAR_TORNEO_0, imballo);

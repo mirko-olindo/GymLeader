@@ -2080,8 +2080,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (trainerNum >= SFIDANTE_PRIMO && trainerNum <= SFIDANTE_ULTIMO)
     {
         // l'asso e gli Elite stanno sopra la fila normale: sono i numeri dal
-        // tredicesimo in su della nostra tabella
+        // tredicesimo in su della nostra tabella. Dentro il torneo pero'
+        // valgono le regole del torneo, anche per loro.
         u32 bonus = (trainerNum >= SFIDANTE_PRIMO + 12) ? BONUS_ASSO : 0;
+
+        if (FlagGet(FLAG_TORNEO))
+            bonus = BONUS_TORNEO;
 
         ScalaSquadraSfidante(party, retVal, bonus);
     }

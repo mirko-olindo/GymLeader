@@ -16877,6 +16877,491 @@ Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+=== TRAINER_SFIDANTE_1 ===
+Name: MARA
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Rookidee
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Yamper
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_2 ===
+Name: TULLIO
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Shinx
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Fletchling
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_3 ===
+Name: NEVIO
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Grubbin
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Blipbug
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Sewaddle
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_4 ===
+Name: ILDE
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Bounsweet
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Skiddo
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_5 ===
+Name: BRUNO
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Roggenrola
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Rockruff
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_6 ===
+Name: SILVIA
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Espurr
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Cutiefly
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_7 ===
+Name: ORAZIO
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Chewtle
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Wimpod
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Arrokuda
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_8 ===
+Name: GEMMA
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Litwick
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Phantump
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_9 ===
+Name: CORRADO
+Class: Guitarist
+Pic: Guitarist
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Toxel
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Blitzle
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_10 ===
+Name: ELVIRA
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Furfrou
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Purrloin
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_11 ===
+Name: ANSELMO
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Stufful
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Munna
+Level: 6
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_12 ===
+Name: MIRKO
+Class: Bird Keeper
+Pic: Bird Keeper
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Starly
+Level: 5
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Corvisquire
+Level: 7
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_13 ===
+Name: VALERIO
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Lucario
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Hydreigon
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Dragapult
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_14 ===
+Name: MIRMO
+Class: Bug Maniac
+Pic: Mirmo
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Venusaur @ Venusaurite
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Shaymin-Sky
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Rillaboom
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_15 ===
+Name: ODILLA
+Class: Psychic
+Pic: Psychic F
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Gardevoir
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Reuniclus
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Hatterene
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_16 ===
+Name: JUSTINA
+Class: Hex Maniac
+Pic: Justina
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Umbreon
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Grimmsnarl
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Weavile
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_17 ===
+Name: DRAGO
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Haxorus
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Goodra
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Dragapult
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_18 ===
+Name: TITO
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Conkeldurr
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Lucario
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Falinks
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_19 ===
+Name: ALDA
+Class: Bird Keeper
+Pic: Bird Keeper
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Corviknight
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Talonflame
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Togekiss
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_20 ===
+Name: GERO
+Class: Ruin Maniac
+Pic: Ruin Maniac
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Excadrill
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Mudsdale
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Garchomp
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_21 ===
+Name: PIETRO
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Gigalith
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Tyranitar
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Coalossal
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_22 ===
+Name: NINO
+Class: Bug Maniac
+Pic: Bug Maniac
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Volcarona
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Scizor
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Golisopod
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_23 ===
+Name: VELA
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Toxapex
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Salazzle
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Dragalge
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_24 ===
+Name: GELA
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Weavile
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Froslass
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Baxcalibur
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SFIDANTE_25 ===
+Name: NORMA
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+Obstagoon
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Bewear
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Snorlax
+Level: 9
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
 === TRAINER_CAPO_1 ===
 Name: ROXANNE
 Class: Leader
@@ -17340,488 +17825,3 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Team
 - Ice Beam
 - Rest
-
-=== TRAINER_SFIDANTE_1 ===
-Name: MARA
-Class: Lass
-Pic: Lass
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Rookidee
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Yamper
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_2 ===
-Name: TULLIO
-Class: Youngster
-Pic: Youngster
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Shinx
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Fletchling
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_3 ===
-Name: NEVIO
-Class: Bug Catcher
-Pic: Bug Catcher
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Grubbin
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Blipbug
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Sewaddle
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_4 ===
-Name: ILDE
-Class: Picnicker
-Pic: Picnicker
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Bounsweet
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Skiddo
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_5 ===
-Name: BRUNO
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Roggenrola
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Rockruff
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_6 ===
-Name: SILVIA
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Espurr
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Cutiefly
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_7 ===
-Name: ORAZIO
-Class: Fisherman
-Pic: Fisherman
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Chewtle
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Wimpod
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Arrokuda
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_8 ===
-Name: GEMMA
-Class: Hex Maniac
-Pic: Hex Maniac
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Litwick
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Phantump
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_9 ===
-Name: CORRADO
-Class: Guitarist
-Pic: Guitarist
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Toxel
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Blitzle
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_10 ===
-Name: ELVIRA
-Class: Lady
-Pic: Lady
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Furfrou
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Purrloin
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_11 ===
-Name: ANSELMO
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Stufful
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Munna
-Level: 6
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_12 ===
-Name: MIRKO
-Class: Bird Keeper
-Pic: Bird Keeper
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Starly
-Level: 5
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Corvisquire
-Level: 7
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_13 ===
-Name: VALERIO
-Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Lucario
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Hydreigon
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Dragapult
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_14 ===
-Name: ROSA
-Class: Aroma Lady
-Pic: Aroma Lady
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Lilligant
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Rillaboom
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Ferrothorn
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_15 ===
-Name: ODILLA
-Class: Psychic
-Pic: Psychic F
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Gardevoir
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Reuniclus
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Hatterene
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_16 ===
-Name: JUSTINA
-Class: Hex Maniac
-Pic: Justina
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Umbreon
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Grimmsnarl
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Weavile
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_17 ===
-Name: DRAGO
-Class: Dragon Tamer
-Pic: Dragon Tamer
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Haxorus
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Goodra
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Dragapult
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_18 ===
-Name: TITO
-Class: Black Belt
-Pic: Black Belt
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Conkeldurr
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Lucario
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Falinks
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_19 ===
-Name: ALDA
-Class: Bird Keeper
-Pic: Bird Keeper
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Corviknight
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Talonflame
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Togekiss
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_20 ===
-Name: GERO
-Class: Ruin Maniac
-Pic: Ruin Maniac
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Excadrill
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Mudsdale
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Garchomp
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_21 ===
-Name: PIETRO
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Gigalith
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Tyranitar
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Coalossal
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_22 ===
-Name: NINO
-Class: Bug Maniac
-Pic: Bug Maniac
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Basic Trainer
-
-Volcarona
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Scizor
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Golisopod
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_23 ===
-Name: VELA
-Class: Hex Maniac
-Pic: Hex Maniac
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Toxapex
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Salazzle
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Dragalge
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_24 ===
-Name: GELA
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Weavile
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Froslass
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Baxcalibur
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_SFIDANTE_25 ===
-Name: NORMA
-Class: Lady
-Pic: Lady
-Gender: Female
-Music: Female
-Double Battle: Yes
-AI: Basic Trainer
-
-Obstagoon
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Bewear
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Snorlax
-Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe

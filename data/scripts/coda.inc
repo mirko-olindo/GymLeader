@@ -338,7 +338,7 @@ Coda_EventScript_Faccia4_12::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_GIOVANE
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_13::
-	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_CONTADINA
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_CACCIATORE
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_14::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_MAESTRA
@@ -1069,7 +1069,7 @@ Coda_Text_Sconfitta12:
 	.string "Buona. Torno.$"
 
 Coda_Text_Sfida13:
-	.string "Cresce piano, ma non si ferma.$"
+	.string "Zie', occhio che sono parecchio forte.$"
 
 Coda_Text_Sconfitta13:
 	.string "Buona. Torno.$"

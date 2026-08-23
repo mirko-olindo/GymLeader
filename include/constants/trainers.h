@@ -180,6 +180,7 @@ enum __attribute__((packed)) TrainerPicID
     // I nostri: il ritratto sta in graphics/trainers/front_pics/justina.png
     // (64x64, PNG indicizzato a 16 colori, il colore 0 e' lo sfondo).
     TRAINER_PIC_JUSTINA,
+    TRAINER_PIC_MIRMO,
     TRAINER_PIC_COUNT,
 };
 

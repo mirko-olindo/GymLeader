@@ -111,6 +111,18 @@ SalaTorneo_EventScript_MettoFaccia::
 	goto_if_eq VAR_TORNEO_1, 5, SalaTorneo_EventScript_Faccia5
 	goto_if_eq VAR_TORNEO_1, 6, SalaTorneo_EventScript_Faccia6
 	goto_if_eq VAR_TORNEO_1, 7, SalaTorneo_EventScript_Faccia7
+	goto_if_eq VAR_TORNEO_1, 8, SalaTorneo_EventScript_Faccia8
+	goto_if_eq VAR_TORNEO_1, 9, SalaTorneo_EventScript_Faccia9
+	goto_if_eq VAR_TORNEO_1, 10, SalaTorneo_EventScript_Faccia10
+	goto_if_eq VAR_TORNEO_1, 11, SalaTorneo_EventScript_Faccia11
+	goto_if_eq VAR_TORNEO_1, 12, SalaTorneo_EventScript_Faccia12
+	goto_if_eq VAR_TORNEO_1, 13, SalaTorneo_EventScript_Faccia13
+	goto_if_eq VAR_TORNEO_1, 14, SalaTorneo_EventScript_Faccia14
+	goto_if_eq VAR_TORNEO_1, 15, SalaTorneo_EventScript_Faccia15
+	goto_if_eq VAR_TORNEO_1, 16, SalaTorneo_EventScript_Faccia16
+	goto_if_eq VAR_TORNEO_1, 17, SalaTorneo_EventScript_Faccia17
+	goto_if_eq VAR_TORNEO_1, 18, SalaTorneo_EventScript_Faccia18
+	goto_if_eq VAR_TORNEO_1, 19, SalaTorneo_EventScript_Faccia19
 	return
 
 SalaTorneo_EventScript_Faccia0::
@@ -137,6 +149,42 @@ SalaTorneo_EventScript_Faccia6::
 SalaTorneo_EventScript_Faccia7::
 	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_JUAN
 	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia8::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_CACCIATORE
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia9::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_MAESTRA
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia10::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_STREGA
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia11::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_SCAVATORE
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia12::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_VECCHIO
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia13::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_UOMODEICORVI
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia14::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_SCAVATORE
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia15::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_SCAVATORE
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia16::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_CACCIATORE
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia17::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_STREGA
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia18::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_PITTRICE
+	goto SalaTorneo_EventScript_FattaFaccia
+SalaTorneo_EventScript_Faccia19::
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_MAESTRA
+	goto SalaTorneo_EventScript_FattaFaccia
 SalaTorneo_EventScript_FattaFaccia::
 	return
 
@@ -149,6 +197,18 @@ SalaTorneo_EventScript_Duello::
 	goto_if_eq VAR_TORNEO_1, 5, SalaTorneo_EventScript_Duello5
 	goto_if_eq VAR_TORNEO_1, 6, SalaTorneo_EventScript_Duello6
 	goto_if_eq VAR_TORNEO_1, 7, SalaTorneo_EventScript_Duello7
+	goto_if_eq VAR_TORNEO_1, 8, SalaTorneo_EventScript_Duello8
+	goto_if_eq VAR_TORNEO_1, 9, SalaTorneo_EventScript_Duello9
+	goto_if_eq VAR_TORNEO_1, 10, SalaTorneo_EventScript_Duello10
+	goto_if_eq VAR_TORNEO_1, 11, SalaTorneo_EventScript_Duello11
+	goto_if_eq VAR_TORNEO_1, 12, SalaTorneo_EventScript_Duello12
+	goto_if_eq VAR_TORNEO_1, 13, SalaTorneo_EventScript_Duello13
+	goto_if_eq VAR_TORNEO_1, 14, SalaTorneo_EventScript_Duello14
+	goto_if_eq VAR_TORNEO_1, 15, SalaTorneo_EventScript_Duello15
+	goto_if_eq VAR_TORNEO_1, 16, SalaTorneo_EventScript_Duello16
+	goto_if_eq VAR_TORNEO_1, 17, SalaTorneo_EventScript_Duello17
+	goto_if_eq VAR_TORNEO_1, 18, SalaTorneo_EventScript_Duello18
+	goto_if_eq VAR_TORNEO_1, 19, SalaTorneo_EventScript_Duello19
 	return
 
 SalaTorneo_EventScript_Duello0::
@@ -181,6 +241,54 @@ SalaTorneo_EventScript_Duello6::
 
 SalaTorneo_EventScript_Duello7::
 	trainerbattle_no_intro TRAINER_CAPO_8, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello8::
+	trainerbattle_no_intro TRAINER_SFIDANTE_14, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello9::
+	trainerbattle_no_intro TRAINER_SFIDANTE_15, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello10::
+	trainerbattle_no_intro TRAINER_SFIDANTE_16, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello11::
+	trainerbattle_no_intro TRAINER_SFIDANTE_17, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello12::
+	trainerbattle_no_intro TRAINER_SFIDANTE_18, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello13::
+	trainerbattle_no_intro TRAINER_SFIDANTE_19, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello14::
+	trainerbattle_no_intro TRAINER_SFIDANTE_20, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello15::
+	trainerbattle_no_intro TRAINER_SFIDANTE_21, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello16::
+	trainerbattle_no_intro TRAINER_SFIDANTE_22, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello17::
+	trainerbattle_no_intro TRAINER_SFIDANTE_23, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello18::
+	trainerbattle_no_intro TRAINER_SFIDANTE_24, Torneo_Text_Sconfitto
+	return
+
+SalaTorneo_EventScript_Duello19::
+	trainerbattle_no_intro TRAINER_SFIDANTE_25, Torneo_Text_Sconfitto
 	return
 
 Torneo_Text_Quarti:
