@@ -69,10 +69,11 @@
 // Cioe': tutti crescono col passare delle settimane (prevedibile, ci si
 // prepara), ma e' la fama a decidere ogni quanto arriva quello fuori scala.
 #define LIVELLO_BASE          5    // il pavimento: sotto questo non si scende
-// Quanto stanno SOTTO la media della tua squadra gli sfidanti di tutti i
-// giorni. Sono cinque e devono starci in una giornata: se fossero al tuo
-// livello esatto, cinque lotte pari di fila sarebbero una maratona.
-#define SCARTO_SFIDANTE       2
+// Quanto stanno SOPRA i tuoi due migliori gli sfidanti di tutti i giorni.
+// Un pelo, non una montagna: devono impensierirti senza fermare la giornata.
+#define SCARTO_SFIDANTE       1
+// Gli Elite invece sono un muro: cinque sopra di te, tutti i giorni.
+#define BONUS_ELITE           5
 // IL TORNEO: l'invito arriva quando il tuo piu' forte tocca questo livello.
 // Qui non si gira per l'erba alta a livellare: si combatte cinque volte al
 // giorno e basta. Quindi ogni lotta deve pesare.

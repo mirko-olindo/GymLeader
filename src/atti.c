@@ -126,9 +126,27 @@ u16 SorteggiaGiornata(void)
 {
     u32 atto = AttoCorrente(), i, capo, posto;
 
-    // il fondo della giornata: gente qualunque, in ogni atto
-    for (i = 0; i < POSTI_IN_FILA; i++)
-        VarSet(sPostiInFila[i], Random() % QUANTI_SFIDANTI);
+    // IL FONDO DELLA GIORNATA: gente qualunque, e TUTTA DIVERSA.
+    //
+    // Pescando uno per volta capitava lo stesso due volte nella stessa
+    // giornata — e la seconda lotta non sarebbe nemmeno partita, perche'
+    // trainerbattle guarda la flag dell'allenatore e dopo la prima e' gia'
+    // alzata. Si vedeva come un posto della fila che si salta da solo, e come
+    // 'ci sono sempre i soliti'.
+    {
+        u8 urna[QUANTI_SFIDANTI];
+        u32 quanti = QUANTI_SFIDANTI;
+
+        for (i = 0; i < QUANTI_SFIDANTI; i++)
+            urna[i] = i;
+        for (i = 0; i < POSTI_IN_FILA && quanti > 0; i++)
+        {
+            u32 preso = Random() % quanti;
+
+            VarSet(sPostiInFila[i], urna[preso]);
+            urna[preso] = urna[--quanti];
+        }
+    }
 
     if (atto == ATTO_LEGA)
     {

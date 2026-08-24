@@ -1,5 +1,6 @@
 #include "global.h"
 #include "torneo.h"
+#include "nomi_elite.h"
 #include "config/palestra.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2050,10 +2051,40 @@ u32 LivelloSfidanteOggi(void)
     // scala per far diventare dura tutta la giornata
     livello = quanti ? somma / quanti : LIVELLO_BASE;
 
-    // gli sfidanti di tutti i giorni stanno un filo sotto: sono cinque, e
-    // devono starci in una giornata sola
-    if (livello > LIVELLO_BASE + SCARTO_SFIDANTE)
-        livello -= SCARTO_SFIDANTE;
+    // I DUE MIGLIORI, non la media di tutti.
+    //
+    // Si combatte sempre in doppio: quelli che scendono in campo sono due, e
+    // sono i piu' forti. Con la media di sei, tre premi appena presi tiravano
+    // giu' il conto e mandavano in campo sfidanti che non impensierivano
+    // nessuno — la squadra sembrava debole sulla carta ed era forte in campo.
+    if (quanti >= 2)
+    {
+        u32 primo = 0, secondo = 0;
+
+        for (i = 0; i < CalculatePlayerPartyCount(); i++)
+        {
+            u32 liv;
+
+            if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
+                continue;
+            if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG, NULL))
+                continue;
+            liv = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL, NULL);
+            if (liv > primo)
+            {
+                secondo = primo;
+                primo = liv;
+            }
+            else if (liv > secondo)
+            {
+                secondo = liv;
+            }
+        }
+        livello = (primo + secondo) / 2;
+    }
+
+    // e stanno UN PELO SOPRA, non sotto: chi bussa deve impensierirti
+    livello += SCARTO_SFIDANTE;
     if (livello < LIVELLO_BASE)
         livello = LIVELLO_BASE;
 
@@ -2123,10 +2154,18 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     }
     if (trainerNum >= SFIDANTE_PRIMO && trainerNum <= SFIDANTE_ULTIMO)
     {
-        // l'asso e gli Elite stanno sopra la fila normale: sono i numeri dal
-        // tredicesimo in su della nostra tabella. Dentro il torneo pero'
-        // valgono le regole del torneo, anche per loro.
-        u32 bonus = (trainerNum >= SFIDANTE_PRIMO + 12) ? BONUS_ASSO : 0;
+        // Chi sta sopra la fila normale, e di quanto.
+        //
+        // Prima l'asso e gli Elite prendevano lo stesso identico bonus, che e'
+        // sbagliato in tutti e due i versi: l'asso deve essere quello fuori
+        // scala che capita di rado, l'Elite un muro prevedibile che arriva
+        // ogni giorno. Adesso l'Elite sta cinque sopra di te, l'asso otto.
+        u32 bonus = 0;
+
+        if (trainerNum == SFIDANTE_PRIMO + QUANTI_SFIDANTI)
+            bonus = BONUS_ASSO;
+        else if (trainerNum > SFIDANTE_PRIMO + QUANTI_SFIDANTI)
+            bonus = BONUS_ELITE;
 
         if (FlagGet(FLAG_TORNEO))
             bonus = BONUS_TORNEO;

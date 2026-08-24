@@ -71,6 +71,8 @@
 #include "constants/regions.h"
 #include "constants/songs.h"
 #include "constants/opponents.h"
+#include "nomi_elite.h"
+#include "elite.h"
 #include "constants/trainers.h"
 #include "constants/union_room.h"
 #include "constants/weather.h"
@@ -5340,8 +5342,8 @@ u16 GetBattleBGM(void)
         // direttamente CHI e', prima che la classe faccia da imbuto.
         switch (TRAINER_BATTLE_PARAM.opponentA)
         {
-        case TRAINER_SFIDANTE_16:  return MUS_VS_JUSTINA;
-        case TRAINER_SFIDANTE_14:  return MUS_VS_MIRMO;
+        case TRAINER_ELITE(ELITE_BUIO):  return MUS_VS_JUSTINA;
+        case TRAINER_ELITE(ELITE_ERBA):  return MUS_VS_MIRMO;
         default:                   break;
         }
 

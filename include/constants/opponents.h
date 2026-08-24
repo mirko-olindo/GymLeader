@@ -894,22 +894,46 @@
 #define TRAINER_SFIDANTE_31                    885
 #define TRAINER_SFIDANTE_32                    886
 #define TRAINER_SFIDANTE_33                    887
+#define TRAINER_SFIDANTE_34                    888
+#define TRAINER_SFIDANTE_35                    889
+#define TRAINER_SFIDANTE_36                    890
+#define TRAINER_SFIDANTE_37                    891
+#define TRAINER_SFIDANTE_38                    892
+#define TRAINER_SFIDANTE_39                    893
+#define TRAINER_SFIDANTE_40                    894
+#define TRAINER_SFIDANTE_41                    895
+#define TRAINER_SFIDANTE_42                    896
+#define TRAINER_SFIDANTE_43                    897
+#define TRAINER_SFIDANTE_44                    898
+#define TRAINER_SFIDANTE_45                    899
+#define TRAINER_SFIDANTE_46                    900
+#define TRAINER_SFIDANTE_47                    901
+#define TRAINER_SFIDANTE_48                    902
+#define TRAINER_SFIDANTE_49                    903
 #define SFIDANTE_PRIMO                    855
-#define SFIDANTE_ULTIMO                   887
+#define SFIDANTE_ULTIMO                   903
 
 
 
 // Il torneo dei capipalestra
-#define TRAINER_CAPO_1                         888
-#define TRAINER_CAPO_2                         889
-#define TRAINER_CAPO_3                         890
-#define TRAINER_CAPO_4                         891
-#define TRAINER_CAPO_5                         892
-#define TRAINER_CAPO_6                         893
-#define TRAINER_CAPO_7                         894
-#define TRAINER_CAPO_8                         895
-#define CAPO_PRIMO                             888
-#define CAPO_ULTIMO                            895
+#define TRAINER_CAPO_1                         904
+#define TRAINER_CAPO_2                         905
+#define TRAINER_CAPO_3                         906
+#define TRAINER_CAPO_4                         907
+#define TRAINER_CAPO_5                         908
+#define TRAINER_CAPO_6                         909
+#define TRAINER_CAPO_7                         910
+#define TRAINER_CAPO_8                         911
+#define CAPO_PRIMO                             904
+#define CAPO_ULTIMO                            911
+
+
+
+
+
+
+
+
 
 
 
@@ -996,7 +1020,7 @@
 //
 // Non da' nessun errore in compilazione: e' solo aritmetica che sfora.
 
-#define TRAINERS_COUNT_EMERALD     896
+#define TRAINERS_COUNT_EMERALD     912
 #define MAX_TRAINERS_COUNT_EMERALD 960   // 896 servono, 64 di margine
 
 #if IS_FRLG
