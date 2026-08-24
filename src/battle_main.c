@@ -2123,6 +2123,15 @@ static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, u32 bonus)
         exp = gExperienceTables[gSpeciesInfo[specie].growthRate][nuovo];
         SetMonData(&party[i], MON_DATA_EXP, &exp);
         SetMonData(&party[i], MON_DATA_LEVEL, &nuovo);
+
+        // E LE MOSSE DEL LIVELLO NUOVO.
+        //
+        // Le squadre scritte nelle schede non elencano mosse: le sceglie il
+        // gioco, e le sceglie al livello SCRITTO — otto. Poi qui il livello
+        // saliva a quaranta e le mosse restavano quelle di un cucciolo. Chi a
+        // livello otto non impara ancora niente scendeva in campo con ZERO
+        // mosse e attaccava a testate (Scontro), che e' quello che si vedeva.
+        GiveMonInitialMoveset(&party[i]);
         CalculateMonStats(&party[i]);
     }
 }

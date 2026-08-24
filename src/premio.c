@@ -342,6 +342,21 @@ static void DisegnaStrada(void)
          sP->cursore == 1 ? COMPOUND_STRING("{RIGHT_ARROW}") : COMPOUND_STRING(" "));
     StringCopy(riga, GetItemName(sP->strumento));
     Riga(FIN_MODALE, X_NOME, RIGA_DUE, riga);
+    // COSA FA. Il nome di uno strumento non dice niente a chi non lo
+    // conosce gia', e scegliere fra un Pokemon e una parola non e' scegliere.
+    // La descrizione e' quella del gioco, tagliata alla prima riga: nella
+    // modale non ce ne sta di piu'.
+    if (sP->cursore == 1)
+    {
+        const u8 *d = GetItemDescription(sP->strumento);
+        u32 n;
+
+        for (n = 0; n < sizeof(riga) - 1 && d[n] != EOS && d[n] != CHAR_NEWLINE
+                    && d[n] != CHAR_PROMPT_SCROLL && d[n] != CHAR_PROMPT_CLEAR; n++)
+            riga[n] = d[n];
+        riga[n] = EOS;
+        RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_AIUTO - 16, riga);
+    }
     RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_AIUTO,
                  COMPOUND_STRING("{DPAD_UPDOWN} scegli    {A_BUTTON} prendi"));
 
@@ -380,6 +395,12 @@ static void DisegnaPokemon(void)
         StringExpandPlaceholders(riga, COMPOUND_STRING("{STR_VAR_1} - CROMATICO!"));
     else
         StringCopy(riga, gStringVar1);
+    // IL LIVELLO A CUI ARRIVA. Senza, si sceglieva alla cieca: un nome non
+    // dice se quello ti serve stasera o fra dieci giornate.
+    StringAppend(riga, COMPOUND_STRING("  Lv"));
+    ConvertIntToDecimalStringN(gStringVar2, LivelloSfidanteOggi(),
+                               STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringAppend(riga, gStringVar2);
     RigaCentrata(FIN_NOME, 28 * 8, 1, riga);
     RigaCentrata(FIN_AIUTO, 28 * 8, 1,
                  COMPOUND_STRING("{DPAD_LEFTRIGHT} guarda  {A_BUTTON} prendi  {B_BUTTON} indietro"));
