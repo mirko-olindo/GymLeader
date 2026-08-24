@@ -68,12 +68,18 @@
 // Gli sfidanti: il tempo alza il pavimento, la fama alza il soffitto.
 // Cioe': tutti crescono col passare delle settimane (prevedibile, ci si
 // prepara), ma e' la fama a decidere ogni quanto arriva quello fuori scala.
-#define LIVELLO_BASE          5    // livello degli sfidanti al primo giorno
-#define LIVELLO_PER_SETTIMANA 3    // di quanto sale il pavimento ogni settimana
+#define LIVELLO_BASE          5    // il pavimento: sotto questo non si scende
+// Quanto stanno SOTTO la media della tua squadra gli sfidanti di tutti i
+// giorni. Sono cinque e devono starci in una giornata: se fossero al tuo
+// livello esatto, cinque lotte pari di fila sarebbero una maratona.
+#define SCARTO_SFIDANTE       2
 // IL TORNEO: l'invito arriva quando il tuo piu' forte tocca questo livello.
 // Qui non si gira per l'erba alta a livellare: si combatte cinque volte al
 // giorno e basta. Quindi ogni lotta deve pesare.
-#define ESPERIENZA_PER       4   // quante volte l'esperienza normale
+// Quante volte l'esperienza normale. Adesso che gli sfidanti stanno al tuo
+// passo, ogni lotta vale sempre: non ci sono piu' le giornate contro gente
+// di dieci livelli sotto che non dava niente.
+#define ESPERIENZA_PER       6
 
 #define LIVELLO_TORNEO      40
 #define BONUS_TORNEO         6   // quanto sono sopra di te i capipalestra

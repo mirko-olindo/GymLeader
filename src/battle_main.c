@@ -2024,7 +2024,38 @@ static enum BattleTrainer GetBattlerTrainerFromParty(struct Pokemon *party)
 // resta quella scritta nei dati.
 u32 LivelloSfidanteOggi(void)
 {
-    u32 livello = LIVELLO_BASE + (VarGet(VAR_GIORNO) / 7) * LIVELLO_PER_SETTIMANA;
+    // SI GUARDA LA TUA SQUADRA, non il calendario.
+    //
+    // Prima il livello cresceva col passare delle settimane: cinque il primo
+    // giorno, tre in piu' ogni sette. Ma qui l'esperienza vale piu' del
+    // normale e ogni vittoria puo' regalarti un Pokemon: in pochi giorni la
+    // squadra scappava avanti e la fila restava indietro, e ricevere gente
+    // che non ti impensierisce non e' un mestiere, e' una fila alla posta.
+    //
+    // Adesso chi bussa sta al passo con te. Non ti rende piu' forte il
+    // livello — quello lo pareggiano — ma i passivi, gli strumenti e i
+    // Pokemon che scegli.
+    u32 i, quanti = 0, somma = 0, livello;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
+            continue;
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG, NULL))
+            continue;
+        somma += GetMonData(&gPlayerParty[i], MON_DATA_LEVEL, NULL);
+        quanti++;
+    }
+    // la MEDIA, non il piu' forte: con il massimo bastava un premio fuori
+    // scala per far diventare dura tutta la giornata
+    livello = quanti ? somma / quanti : LIVELLO_BASE;
+
+    // gli sfidanti di tutti i giorni stanno un filo sotto: sono cinque, e
+    // devono starci in una giornata sola
+    if (livello > LIVELLO_BASE + SCARTO_SFIDANTE)
+        livello -= SCARTO_SFIDANTE;
+    if (livello < LIVELLO_BASE)
+        livello = LIVELLO_BASE;
 
     // dopo il torneo la palestra e' di grado piu' alto: arriva gente piu' forte
     if (FlagGet(FLAG_PROMOSSO))
