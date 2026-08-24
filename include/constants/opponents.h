@@ -898,6 +898,7 @@
 #define SFIDANTE_ULTIMO                   887
 
 
+
 // Il torneo dei capipalestra
 #define TRAINER_CAPO_1                         888
 #define TRAINER_CAPO_2                         889
@@ -980,9 +981,23 @@
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
+//
+// LO SPAZIO ERA FINITO, E NESSUNO LO DICEVA.
+//
+// Ogni allenatore ha una flag che ricorda se l'hai battuto, e quelle flag
+// stanno in un tratto di memoria che finiva a 864. Noi ne abbiamo aggiunti
+// quarantuno — dodici sfidanti, l'asso, dodici Elite, otto capipalestra — e
+// siamo arrivati a 896: trentadue oltre.
+//
+// Le trentadue flag di troppo cadevano sulle flag DI SISTEMA, che cominciano
+// subito dopo: le tre voci del menu START, tutte e otto le medaglie, le
+// citta' visitate, il titolo di campione. E ogni mattina la fila azzera le
+// flag di tutti gli allenatori, quindi le azzerava anche quelle.
+//
+// Non da' nessun errore in compilazione: e' solo aritmetica che sfora.
 
 #define TRAINERS_COUNT_EMERALD     896
-#define MAX_TRAINERS_COUNT_EMERALD 864
+#define MAX_TRAINERS_COUNT_EMERALD 960   // 896 servono, 64 di margine
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

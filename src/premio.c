@@ -68,14 +68,20 @@ enum { FASE_STRADA, FASE_POKEMON, FASE_PASSIVO };
 #define MOD_X       4            // la modale, in caselle
 #define MOD_Y       5
 #define MOD_L      22
-#define MOD_A      11
+// PIU' ALTA DI PRIMA.
+//
+// Con undici caselle le tre scelte finivano a y=52 e la descrizione partiva a
+// y=54: si scrivevano addosso, e a schermo si leggeva un impasto. La modale
+// sta a cinque caselle dal bordo, e lo schermo ne e' alto venti: quattordici
+// ci stanno comode.
+#define MOD_A      14
 // dentro la modale, in pixel relativi alla finestra. Fra una riga e l'altra
 // ci vogliono almeno trenta pixel: le icone sono alte ventiquattro e con
 // meno spazio si toccavano.
 #define RIGA_TIT    2
-#define RIGA_UNO   20
+#define RIGA_UNO   22
 #define RIGA_DUE   48
-#define RIGA_AIUTO 70
+#define RIGA_AIUTO 96
 #define X_FRECCIA   4
 #define X_NOME     56
 // l'icona e' uno sprite: coordinate assolute, e il suo centro sta in mezzo
@@ -637,8 +643,10 @@ static void DisegnaPassivo(void)
              i == sP->cursore ? COMPOUND_STRING("{RIGHT_ARROW}") : COMPOUND_STRING(" "));
         Riga(FIN_MODALE, 20, y, NomePassivo(sP->offerti[i]));
     }
+    // La descrizione sotto l'ULTIMA voce, non a un'altezza fissa: con tre
+    // scelte quell'altezza cadeva sopra la terza.
     if (sP->quantiOfferti != 0)
-        RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_AIUTO - 16,
+        RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_UNO + sP->quantiOfferti * 16 + 2,
                      DescrizionePassivo(sP->offerti[sP->cursore]));
     RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_AIUTO,
                  COMPOUND_STRING("{DPAD_UPDOWN} scegli    {A_BUTTON} prendi"));

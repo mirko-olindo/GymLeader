@@ -11,6 +11,7 @@
 #include "bar.h"
 #include "config/palestra.h"
 #include "constants/flags.h"
+#include "constants/opponents.h"
 #include "elite.h"
 #include "event_data.h"
 #include "random.h"
@@ -28,6 +29,17 @@
 // darebbe flag sbagliate, e settimane per capire perche'.
 //
 // Meglio che non compili.
+// LO SPAZIO DELLE FLAG DEGLI ALLENATORI.
+//
+// Ogni allenatore ha una flag che ricorda se l'hai battuto. Aggiungendone
+// piu' di quanti ce ne stanno, le flag di troppo finiscono sulle flag DI
+// SISTEMA — il menu START, le medaglie, le citta' visitate — e nessuno se ne
+// accorge, perche' e' solo aritmetica che sfora: la compilazione riesce
+// benissimo. E' successo, e il difetto e' rimasto in giro per giorni.
+//
+// Adesso non compila.
+STATIC_ASSERT(TRAINERS_COUNT <= MAX_TRAINERS_COUNT, gli_allenatori_sfondano_le_flag);
+
 STATIC_ASSERT(QUANTI_ELITE == TIPI_DA_APRIRE, gli_elite_contati_due_volte);
 STATIC_ASSERT(QUANTI_CAPI == CAPIPALESTRA, i_capi_contati_due_volte);
 STATIC_ASSERT(QUANTI_IN_FILA == PRIMO_CAPO_IN_FILA + QUANTI_CAPI, la_fila_non_torna);

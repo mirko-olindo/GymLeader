@@ -2157,197 +2157,197 @@ Coda_Text_Sfida0:
 	.string "Ho sentito che qui c'e' una palestra nuova.$"
 
 Coda_Text_Sconfitta0:
-	.string "Buona. Torno.$"
+	.string "Va bene, hai vinto tu. Ci riprovo.$"
 
 Coda_Text_Sfida1:
 	.string "Sei tu il nuovo? Non sembri granche'.$"
 
 Coda_Text_Sconfitta1:
-	.string "Buona. Torno.$"
+	.string "Non sembravi granche'. Mi sbagliavo.$"
 
 Coda_Text_Sfida2:
 	.string "Vengo da lontano apposta.$"
 
 Coda_Text_Sconfitta2:
-	.string "Buona. Torno.$"
+	.string "Sono venuto da lontano per questo. Ne valeva la pena.$"
 
 Coda_Text_Sfida3:
 	.string "Passavo di qui. Facciamo due tiri.$"
 
 Coda_Text_Sconfitta3:
-	.string "Buona. Torno.$"
+	.string "Uff. Rimetto a posto il cestino e vado.$"
 
 Coda_Text_Sfida4:
 	.string "Ho scalato di peggio.$"
 
 Coda_Text_Sconfitta4:
-	.string "Buona. Torno.$"
+	.string "Le pietre non si spostano. Io si'.$"
 
 Coda_Text_Sfida5:
 	.string "Non voglio rovinarmi il trucco. Faccia veloce.$"
 
 Coda_Text_Sconfitta5:
-	.string "Buona. Torno.$"
+	.string "Ecco, adesso ho il trucco rovinato.$"
 
 Coda_Text_Sfida6:
 	.string "Il mare oggi non dava niente.$"
 
 Coda_Text_Sconfitta6:
-	.string "Buona. Torno.$"
+	.string "L'acqua trova sempre una strada. Oggi no.$"
 
 Coda_Text_Sfida7:
 	.string "Le ho chiesto se vincevo. Non ha risposto.$"
 
 Coda_Text_Sconfitta7:
-	.string "Buona. Torno.$"
+	.string "Si spegne cosi', la fiammella.$"
 
 Coda_Text_Sfida8:
 	.string "Suono meglio di come combatto. Forse.$"
 
 Coda_Text_Sconfitta8:
-	.string "Buona. Torno.$"
+	.string "Mi si e' scaricato tutto insieme.$"
 
 Coda_Text_Sfida9:
 	.string "Mio nipote dice che sei forte. Vediamo.$"
 
 Coda_Text_Sconfitta9:
-	.string "Buona. Torno.$"
+	.string "Il pelo e' a posto. L'orgoglio meno.$"
 
 Coda_Text_Sfida10:
 	.string "Ai miei tempi le palestre erano piu' dure.$"
 
 Coda_Text_Sconfitta10:
-	.string "Buona. Torno.$"
+	.string "Coccole dopo. Prima si perde.$"
 
 Coda_Text_Sfida11:
 	.string "I miei volano. I tuoi?$"
 
 Coda_Text_Sconfitta11:
-	.string "Buona. Torno.$"
+	.string "Torno su e ci ripenso.$"
 
 Coda_Text_Sfida12:
 	.string "Vengo a vedere se la voce e' vera.$"
 
 Coda_Text_Sconfitta12:
-	.string "Buona. Torno.$"
+	.string "Non capita spesso. Ricordamelo.$"
 
 Coda_Text_Sfida13:
 	.string "Zie', occhio che sono parecchio forte.$"
 
 Coda_Text_Sconfitta13:
-	.string "Buona. Torno.$"
+	.string "Zie'. Non me l'aspettavo proprio.$"
 
 Coda_Text_Sfida14:
 	.string "So gia' come va a finire.$"
 
 Coda_Text_Sconfitta14:
-	.string "Buona. Torno.$"
+	.string "L'avevo previsto. Fa male lo stesso.$"
 
 Coda_Text_Sfida15:
 	.string "Senti che pezzaccio.$"
 
 Coda_Text_Sconfitta15:
-	.string "Buona. Torno.$"
+	.string "Il pezzaccio stavolta l'hai fatto tu.$"
 
 Coda_Text_Sfida16:
 	.string "Sono venuto da molto lontano.$"
 
 Coda_Text_Sconfitta16:
-	.string "Buona. Torno.$"
+	.string "Sono venuto da molto lontano per perdere. Ne valeva la pena.$"
 
 Coda_Text_Sfida17:
 	.string "Niente trucchi. Solo braccia.$"
 
 Coda_Text_Sconfitta17:
-	.string "Buona. Torno.$"
+	.string "Braccia buone anche le tue. Mi arrendo.$"
 
 Coda_Text_Sfida18:
 	.string "Guarda in alto, capopalestra.$"
 
 Coda_Text_Sconfitta18:
-	.string "Buona. Torno.$"
+	.string "Guardavo in alto. Sono caduto.$"
 
 Coda_Text_Sfida19:
 	.string "Sotto i piedi c'e' piu' di quanto credi.$"
 
 Coda_Text_Sconfitta19:
-	.string "Buona. Torno.$"
+	.string "Sotto i piedi c'era anche questa.$"
 
 Coda_Text_Sfida20:
 	.string "Sono qui da prima di te.$"
 
 Coda_Text_Sconfitta20:
-	.string "Buona. Torno.$"
+	.string "Ero qui da prima di te. Resto comunque.$"
 
 Coda_Text_Sfida21:
 	.string "Piccoli. Ma sono tanti.$"
 
 Coda_Text_Sconfitta21:
-	.string "Buona. Torno.$"
+	.string "Mi hai bruciato le ali. Ricrescono.$"
 
 Coda_Text_Sfida22:
 	.string "Ti passa. Prima o poi.$"
 
 Coda_Text_Sconfitta22:
-	.string "Buona. Torno.$"
+	.string "Il veleno agisce piano. Tu no.$"
 
 Coda_Text_Sfida23:
 	.string "Fa freddo, qui dentro? Aspetta.$"
 
 Coda_Text_Sconfitta23:
-	.string "Buona. Torno.$"
+	.string "Si e' sciolto tutto. Che disdetta.$"
 
 Coda_Text_Sfida24:
 	.string "Niente di speciale. E' il punto.$"
 
 Coda_Text_Sconfitta24:
-	.string "Buona. Torno.$"
+	.string "Tipo Normale. Ci hai fatto caso, alla fine.$"
 
 Coda_Text_Sfida25:
 	.string "Insegno a dei ragazzini. Adesso vengo a imparare io.$"
 
 Coda_Text_Sconfitta25:
-	.string "Buona. Torno.$"
+	.string "Insegno ai ragazzini. Oggi ho imparato io.$"
 
 Coda_Text_Sfida26:
 	.string "L'onda arriva sempre. Oggi arriva a te.$"
 
 Coda_Text_Sconfitta26:
-	.string "Buona. Torno.$"
+	.string "L'onda si e' ritirata. Torna sempre.$"
 
 Coda_Text_Sfida27:
 	.string "Alla mia eta' si ride e si vince. In quest'ordine.$"
 
 Coda_Text_Sconfitta27:
-	.string "Buona. Torno.$"
+	.string "Ho riso anche stavolta. Che ci vuoi fare.$"
 
 Coda_Text_Sfida28:
 	.string "Mio nonno diceva di non scaldarsi troppo. Pazienza.$"
 
 Coda_Text_Sconfitta28:
-	.string "Buona. Torno.$"
+	.string "Mi sono scaldata troppo. Come sempre.$"
 
 Coda_Text_Sfida29:
 	.string "Una palestra ce l'ho anch'io. Ne voglio due.$"
 
 Coda_Text_Sconfitta29:
-	.string "Buona. Torno.$"
+	.string "Una palestra mi basta. Tienti la tua.$"
 
 Coda_Text_Sfida30:
 	.string "Dall'alto ho visto quanto sei arrivato in alto.$"
 
 Coda_Text_Sconfitta30:
-	.string "Buona. Torno.$"
+	.string "Dall'alto avevo visto giusto. Sei forte.$"
 
 Coda_Text_Sfida31:
 	.string "Mio fratello resta a casa. Basto io.$"
 
 Coda_Text_Sconfitta31:
-	.string "Buona. Torno.$"
+	.string "Mio fratello aveva ragione a restare a casa.$"
 
 Coda_Text_Sfida32:
 	.string "Con eleganza, ti tolgo la palestra.$"
 
 Coda_Text_Sconfitta32:
-	.string "Buona. Torno.$"
+	.string "Con eleganza, mi ritiro.$"
 
