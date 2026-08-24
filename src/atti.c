@@ -14,6 +14,7 @@
 #include "elite.h"
 #include "event_data.h"
 #include "random.h"
+#include "sprite.h"
 #include "string_util.h"
 #include "torneo.h"
 #include "nomi_elite.h"
@@ -234,4 +235,19 @@ u16 GiornataDiLega(void)
     ConvertIntToDecimalStringN(gStringVar2, GIORNATE_ALLA_LEGA, STR_CONV_MODE_LEFT_ALIGN, 2);
     gSpecialVar_Result = fatte;
     return fatte;
+}
+
+// SPIA: quanti posti sprite sono occupati. Ne esistono 64 in tutto, e quando
+// finiscono il gioco si ferma con "out of sprite slots". Serve a vedere se
+// crescono di lotta in lotta invece di tornare al loro posto.
+u16 QuantiSprite(void)
+{
+    u32 i, usati = 0;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse)
+            usati++;
+    DebugPrintf("SPRITE: %d occupati su %d", usati, MAX_SPRITES);
+    gSpecialVar_Result = usati;
+    return usati;
 }

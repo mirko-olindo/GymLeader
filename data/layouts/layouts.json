@@ -9336,6 +9336,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_BAR",
+      "name": "Bar_Layout",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Bar/border.bin",
+      "blockdata_filepath": "data/layouts/Bar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_PALESTRA_FUOCO",
       "name": "PalestraFuoco_Layout",
       "width": 23,
@@ -9399,17 +9410,6 @@
       "secondary_tileset": "gTileset_BattleDome",
       "border_filepath": "data/layouts/PalestraFolletto/border.bin",
       "blockdata_filepath": "data/layouts/PalestraFolletto/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_BAR",
-      "name": "Bar_Layout",
-      "width": 12,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/Bar/border.bin",
-      "blockdata_filepath": "data/layouts/Bar/map.bin",
       "layout_version": "emerald"
     }
   ]

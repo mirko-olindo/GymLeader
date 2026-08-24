@@ -174,6 +174,14 @@ Palestra_EventScript_Infermiera::
 	msgbox Palestra_Text_Cura, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
+@ SALVATAGGIO AUTOMATICO, dopo ogni incontro.
+@ L'infermiera gira una volta per lotta, vinta o persa: e' il punto
+@ giusto. Su una console portatile si spegne senza pensarci, e una
+@ giornata da cinque lotte persa per una batteria e' una giornata di
+@ troppo.
+	special SalvaLaPartita
+	msgbox Palestra_Text_Segnato, MSGBOX_DEFAULT
+	closemessage
 	return
 
 @ e ci si puo' anche parlare, fra una giornata e l'altra
@@ -437,6 +445,9 @@ Palestra_Text_VintaTre:
 	.string "La palestra resta tua.\p"
 	.string "Domani ne apre un altra, da un altra\nparte, con un altro tipo.\p"
 	.string "Quello che hai aperto tu, pero',\nresta aperto.$"
+
+Palestra_Text_Segnato:
+	.string "La Lega ha segnato l'incontro.$"
 
 Palestra_Text_SquadraPiena:
 	.string "Ma la tua squadra e' al completo.\p"

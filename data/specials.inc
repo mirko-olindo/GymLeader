@@ -653,6 +653,7 @@ gSpecials::
 	def_special SconfittaFatale
 	def_special SegnaCapoBattuto
 	def_special GiornataDiLega
+	def_special QuantiSprite
 	def_special VittoriaDellaCorsa
 	def_special AttoCorrente
 
