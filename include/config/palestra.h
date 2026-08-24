@@ -83,6 +83,14 @@
 // casa tua in mezzo a una giornata di lavoro, quindi un filo meno.
 #define BONUS_DIFESA         4
 
+// LA FINE DELLA CORSA, quella buona.
+//
+// Alla Lega ogni giornata sono cinque nomi grossi e ogni sconfitta e'
+// l'ultima. Sopravvivere a sette giornate cosi' vuol dire aver vinto.
+// Non serve un avversario finale: il finale e' il mestiere fatto bene
+// abbastanza a lungo, che e' quello che il gioco ha raccontato dall'inizio.
+#define GIORNATE_ALLA_LEGA   7
+
 #define FAMA_PER_ASSO       250    // quanta fama serve perche' arrivi un asso
 
 #define BONUS_ASSO            8    // quanto e' sopra la media, quello fuori scala

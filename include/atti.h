@@ -20,6 +20,7 @@ u16 SorteggiaGiornata(void);
 u16 SconfittaFatale(void);
 u16 SegnaCapoBattuto(void);
 u16 CapoDelGiorno(void);
+u16 GiornataDiLega(void);
 bool32 CapoGiaBattuto(u32 i);
 void SegnaCapoPerNumero(u32 i);
 

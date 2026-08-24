@@ -26,6 +26,16 @@ static const u16 sPostiInFila[] = {
 // ogni quante giornate bussa un Elite
 #define GIORNATE_PER_ELITE 4
 
+// Le giornate della Lega, contate una per flag.
+//
+// Un contatore vorrebbe una variabile, e di variabili libere non ne resta
+// nemmeno una in tutto il gioco. Otto flag invece si trovano: se ne alza una
+// per giornata sopravvissuta, e contarle e' il contatore.
+static const u16 sFlagGiornataLega[] = {
+    FLAG_LEGA_0, FLAG_LEGA_1, FLAG_LEGA_2, FLAG_LEGA_3,
+    FLAG_LEGA_4, FLAG_LEGA_5, FLAG_LEGA_6, FLAG_LEGA_7,
+};
+
 static const u16 sFlagCapoBattuto[QUANTI_CAPI] = {
     FLAG_CAPO_0, FLAG_CAPO_1, FLAG_CAPO_2, FLAG_CAPO_3,
     FLAG_CAPO_4, FLAG_CAPO_5, FLAG_CAPO_6, FLAG_CAPO_7,
@@ -175,4 +185,28 @@ void SegnaCapoPerNumero(u32 i)
 {
     if (i < QUANTI_CAPI)
         FlagSet(sFlagCapoBattuto[i]);
+}
+
+// Una giornata alla Lega e' finita, e sei ancora in piedi.
+//
+// Si chiama SOLO quando la fila e' arrivata in fondo da sola: chiudere la
+// giornata a meta' dal funzionario non conta, perche' non hai affrontato
+// nessuno. Restituisce a quante sei arrivato.
+u16 GiornataDiLega(void)
+{
+    u32 fatte = 0, i;
+
+    if (AttoCorrente() != ATTO_LEGA)
+        return 0;
+    for (i = 0; i < ARRAY_COUNT(sFlagGiornataLega); i++)
+        if (FlagGet(sFlagGiornataLega[i]))
+            fatte++;
+    if (fatte < ARRAY_COUNT(sFlagGiornataLega))
+        FlagSet(sFlagGiornataLega[fatte]), fatte++;
+
+    if (MODO_COLLAUDO) DebugPrintf("LEGA: giornata %d di %d", fatte, GIORNATE_ALLA_LEGA);
+    ConvertIntToDecimalStringN(gStringVar1, fatte, STR_CONV_MODE_LEFT_ALIGN, 2);
+    ConvertIntToDecimalStringN(gStringVar2, GIORNATE_ALLA_LEGA, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = fatte;
+    return fatte;
 }

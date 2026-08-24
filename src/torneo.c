@@ -181,6 +181,37 @@ void FineDellaCorsa(void)
     SetMainCallback2(CB2_CreazioneCapopalestra);
 }
 
+// LA CORSA VINTA.
+//
+// Uguale alla fine cattiva nella meccanica — si ricomincia da capo — ma non
+// nel senso. Qui si porta via tutto quello che si e' aperto, e la memoria di
+// esserci riusciti almeno una volta.
+void VittoriaDellaCorsa(void)
+{
+    bool8 tipi[TIPI_DA_APRIRE];
+    bool8 capi[QUANTI_CAPI];
+    u32 i;
+
+    for (i = 0; i < TIPI_DA_APRIRE; i++)
+        tipi[i] = TipoSbloccato(TIPI_APERTI_SUBITO + i);
+    for (i = 0; i < QUANTI_CAPI; i++)
+        capi[i] = CapoGiaBattuto(i);
+
+    if (MODO_COLLAUDO) DebugPrintf("LEGA: corsa VINTA");
+    NewGameInitData();
+
+    for (i = 0; i < TIPI_DA_APRIRE; i++)
+        if (tipi[i])
+            SbloccaTipoPerNumero(i);
+    for (i = 0; i < QUANTI_CAPI; i++)
+        if (capi[i])
+            SegnaCapoPerNumero(i);
+    FlagSet(FLAG_CORSA_VINTA);
+
+    AzzeraCreazione();
+    SetMainCallback2(CB2_CreazioneCapopalestra);
+}
+
 // Salvare qui non e' un vezzo: i tipi aperti dagli Elite vivono nel
 // salvataggio, e senza scriverli su disco una corsa finita male se li
 // porterebbe via.

@@ -652,6 +652,8 @@ gSpecials::
 	def_special SorteggiaGiornata
 	def_special SconfittaFatale
 	def_special SegnaCapoBattuto
+	def_special GiornataDiLega
+	def_special VittoriaDellaCorsa
 	def_special AttoCorrente
 
 	def_special ApriSchermataPassivo, waitstate=1

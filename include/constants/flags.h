@@ -89,15 +89,15 @@
 #define FLAG_CAPO_6 0x43 // hai battuto il capopalestra 6
 #define FLAG_CAPO_7 0x44 // hai battuto il capopalestra 7
 #define FLAG_ATTO_III 0x45 // sei salito alla Lega: terzo atto
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
+#define FLAG_LEGA_0 0x46 // sopravvissuto alla giornata 1 della Lega
+#define FLAG_LEGA_1 0x47 // sopravvissuto alla giornata 2 della Lega
+#define FLAG_LEGA_2 0x48 // sopravvissuto alla giornata 3 della Lega
+#define FLAG_LEGA_3 0x49 // sopravvissuto alla giornata 4 della Lega
+#define FLAG_LEGA_4 0x4A // sopravvissuto alla giornata 5 della Lega
+#define FLAG_LEGA_5 0x4B // sopravvissuto alla giornata 6 della Lega
+#define FLAG_LEGA_6 0x4C // sopravvissuto alla giornata 7 della Lega
+#define FLAG_LEGA_7 0x4D // sopravvissuto alla giornata 8 della Lega
+#define FLAG_CORSA_VINTA 0x4E // hai gia portato a casa almeno una corsa
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
 // Scripts

@@ -243,6 +243,15 @@ Palestra_EventScript_PausaAvanti::
 Palestra_EventScript_ChiudeDaSola::
 	msgbox Palestra_Text_FilaFinita, MSGBOX_DEFAULT
 	closemessage
+@ ALLA LEGA le giornate si contano: sette e la corsa e' vinta.
+@ Si conta SOLO qui, non nella chiusura a mano: chiudere a meta'
+@ vuol dire non aver affrontato nessuno.
+	specialvar VAR_RESULT, GiornataDiLega
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_GiornataNormale
+	goto_if_ge VAR_RESULT, 7, Palestra_EventScript_CorsaVinta
+	msgbox Palestra_Text_GiornataDiLega, MSGBOX_DEFAULT
+	closemessage
+Palestra_EventScript_GiornataNormale::
 	addvar VAR_GIORNO, 1
 	addvar VAR_FAMA, 1
 	call Palestra_EventScript_PreparaCoda
@@ -258,6 +267,20 @@ Palestra_EventScript_ChiudeDaSola::
 	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
 	waitmovement 0
 	return
+
+@ --- SETTE GIORNATE ALLA LEGA: la corsa e' finita, e bene ---
+Palestra_EventScript_CorsaVinta::
+	fadedefaultbgm
+	playbgm MUS_HALL_OF_FAME, 0
+	msgbox Palestra_Text_VintaUno, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Palestra_Text_VintaDue, MSGBOX_DEFAULT
+	msgbox Palestra_Text_VintaTre, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special VittoriaDellaCorsa
+	end
 
 @ --- chiudere la giornata a mano, dal funzionario ---
 Palestra_EventScript_ChiudiGiornata::
@@ -396,6 +419,24 @@ Palestra_Text_PresoCromatico:
 Palestra_Text_PassivoPreso:
 	.string "{STR_VAR_1}.\p"
 	.string "Da adesso e' tuo, e non te lo\ntoglie piu' nessuno.$"
+
+Palestra_Text_GiornataDiLega:
+	.string "Giornata {STR_VAR_1} di {STR_VAR_2}\nalla Lega.\p"
+	.string "Sei ancora in piedi.$"
+
+Palestra_Text_VintaUno:
+	.string "Sette giornate.\p"
+	.string "Sette volte cinque avversari che\navevano tutti un nome.\p"
+	.string "E nessuno che ti abbia buttato giu'.$"
+
+Palestra_Text_VintaDue:
+	.string "{STR_VAR_1} giorni dietro quel banco.\n{STR_VAR_2} incontri vinti.\p"
+	.string "Sei arrivato qui che non ti\nconosceva nessuno.$"
+
+Palestra_Text_VintaTre:
+	.string "La palestra resta tua.\p"
+	.string "Domani ne apre un altra, da un altra\nparte, con un altro tipo.\p"
+	.string "Quello che hai aperto tu, pero',\nresta aperto.$"
 
 Palestra_Text_SquadraPiena:
 	.string "Ma la tua squadra e' al completo.\p"

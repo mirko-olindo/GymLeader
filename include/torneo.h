@@ -37,6 +37,7 @@ void SorteggiaTorneo(void);
 void AvversarioDelTurno(void);
 void PremioPromozione(void);
 void FineDellaCorsa(void);
+void VittoriaDellaCorsa(void);
 void SalvaLaPartita(void);
 void TornaInPalestra(void);
 void ProvaPreparaTorneo(void);
