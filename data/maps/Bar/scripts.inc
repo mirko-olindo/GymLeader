@@ -8,6 +8,10 @@ Bar_MapScripts::
 @ di un oggetto si legge una volta sola, quando nasce, e cambiarlo
 @ dopo non sposta niente.
 Bar_OnTransition:
+@ LA RETE DI PROTEZIONE. Senza, perdere una rivincita fa svenire e il
+@ gioco ti porta all'ultimo centro Pokemon visitato — che in questa
+@ partita non esiste. Finivi fuori dal mondo del gioco.
+	setflag FLAG_NON_SVIENI
 	special ApreIlBar
 @ la porta ricorda da che citta' sei entrato
 	special PortaDelBar
@@ -129,10 +133,15 @@ Bar_EventScript_Chiacchiera0::
 	closemessage
 	msgbox Bar_Text_Sfida0, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_14, Bar_Text_Battuto0
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_14
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_14, Bar_Text_Battuto0
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_14
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera1::
 	msgbox Bar_Text_Dice1, MSGBOX_DEFAULT
@@ -141,10 +150,15 @@ Bar_EventScript_Chiacchiera1::
 	closemessage
 	msgbox Bar_Text_Sfida1, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_15, Bar_Text_Battuto1
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_15
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_15, Bar_Text_Battuto1
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_15
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera2::
 	msgbox Bar_Text_Dice2, MSGBOX_DEFAULT
@@ -153,10 +167,15 @@ Bar_EventScript_Chiacchiera2::
 	closemessage
 	msgbox Bar_Text_Sfida2, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_16, Bar_Text_Battuto2
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_16
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_16, Bar_Text_Battuto2
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_16
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera3::
 	msgbox Bar_Text_Dice3, MSGBOX_DEFAULT
@@ -165,10 +184,15 @@ Bar_EventScript_Chiacchiera3::
 	closemessage
 	msgbox Bar_Text_Sfida3, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_17, Bar_Text_Battuto3
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_17
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_17, Bar_Text_Battuto3
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_17
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera4::
 	msgbox Bar_Text_Dice4, MSGBOX_DEFAULT
@@ -177,10 +201,15 @@ Bar_EventScript_Chiacchiera4::
 	closemessage
 	msgbox Bar_Text_Sfida4, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_18, Bar_Text_Battuto4
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_18
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_18, Bar_Text_Battuto4
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_18
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera5::
 	msgbox Bar_Text_Dice5, MSGBOX_DEFAULT
@@ -189,10 +218,15 @@ Bar_EventScript_Chiacchiera5::
 	closemessage
 	msgbox Bar_Text_Sfida5, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_19, Bar_Text_Battuto5
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_19
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_19, Bar_Text_Battuto5
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_19
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera6::
 	msgbox Bar_Text_Dice6, MSGBOX_DEFAULT
@@ -201,10 +235,15 @@ Bar_EventScript_Chiacchiera6::
 	closemessage
 	msgbox Bar_Text_Sfida6, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_20, Bar_Text_Battuto6
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_20
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_20, Bar_Text_Battuto6
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_20
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera7::
 	msgbox Bar_Text_Dice7, MSGBOX_DEFAULT
@@ -213,10 +252,15 @@ Bar_EventScript_Chiacchiera7::
 	closemessage
 	msgbox Bar_Text_Sfida7, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_21, Bar_Text_Battuto7
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_21
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_21, Bar_Text_Battuto7
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_21
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera8::
 	msgbox Bar_Text_Dice8, MSGBOX_DEFAULT
@@ -225,10 +269,15 @@ Bar_EventScript_Chiacchiera8::
 	closemessage
 	msgbox Bar_Text_Sfida8, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_22, Bar_Text_Battuto8
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_22
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_22, Bar_Text_Battuto8
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_22
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera9::
 	msgbox Bar_Text_Dice9, MSGBOX_DEFAULT
@@ -237,10 +286,15 @@ Bar_EventScript_Chiacchiera9::
 	closemessage
 	msgbox Bar_Text_Sfida9, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_23, Bar_Text_Battuto9
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_23
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_23, Bar_Text_Battuto9
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_23
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera10::
 	msgbox Bar_Text_Dice10, MSGBOX_DEFAULT
@@ -249,10 +303,15 @@ Bar_EventScript_Chiacchiera10::
 	closemessage
 	msgbox Bar_Text_Sfida10, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_24, Bar_Text_Battuto10
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_24
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_24, Bar_Text_Battuto10
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_24
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera11::
 	msgbox Bar_Text_Dice11, MSGBOX_DEFAULT
@@ -261,10 +320,15 @@ Bar_EventScript_Chiacchiera11::
 	closemessage
 	msgbox Bar_Text_Sfida11, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_SFIDANTE_25, Bar_Text_Battuto11
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_SFIDANTE_25
-	release
-	end
+	trainerbattle_no_intro TRAINER_SFIDANTE_25, Bar_Text_Battuto11
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_SFIDANTE_25
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera12::
 	msgbox Bar_Text_Dice12, MSGBOX_DEFAULT
@@ -273,10 +337,15 @@ Bar_EventScript_Chiacchiera12::
 	closemessage
 	msgbox Bar_Text_Sfida12, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_1, Bar_Text_Battuto12
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_1
-	release
-	end
+	trainerbattle_no_intro TRAINER_CAPO_1, Bar_Text_Battuto12
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_1
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera13::
 	msgbox Bar_Text_Dice13, MSGBOX_DEFAULT
@@ -285,10 +354,15 @@ Bar_EventScript_Chiacchiera13::
 	closemessage
 	msgbox Bar_Text_Sfida13, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_2, Bar_Text_Battuto13
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_2
-	release
-	end
+	trainerbattle_no_intro TRAINER_CAPO_2, Bar_Text_Battuto13
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_2
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera14::
 	msgbox Bar_Text_Dice14, MSGBOX_DEFAULT
@@ -297,10 +371,15 @@ Bar_EventScript_Chiacchiera14::
 	closemessage
 	msgbox Bar_Text_Sfida14, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_3, Bar_Text_Battuto14
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_3
-	release
-	end
+	trainerbattle_no_intro TRAINER_CAPO_3, Bar_Text_Battuto14
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_3
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera15::
 	msgbox Bar_Text_Dice15, MSGBOX_DEFAULT
@@ -309,10 +388,15 @@ Bar_EventScript_Chiacchiera15::
 	closemessage
 	msgbox Bar_Text_Sfida15, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_4, Bar_Text_Battuto15
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_4
-	release
-	end
+	trainerbattle_no_intro TRAINER_CAPO_4, Bar_Text_Battuto15
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_4
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera16::
 	msgbox Bar_Text_Dice16, MSGBOX_DEFAULT
@@ -321,10 +405,15 @@ Bar_EventScript_Chiacchiera16::
 	closemessage
 	msgbox Bar_Text_Sfida16, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_5, Bar_Text_Battuto16
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_5
-	release
-	end
+	trainerbattle_no_intro TRAINER_CAPO_5, Bar_Text_Battuto16
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_5
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera17::
 	msgbox Bar_Text_Dice17, MSGBOX_DEFAULT
@@ -333,10 +422,15 @@ Bar_EventScript_Chiacchiera17::
 	closemessage
 	msgbox Bar_Text_Sfida17, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_6, Bar_Text_Battuto17
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_6
-	release
-	end
+	trainerbattle_no_intro TRAINER_CAPO_6, Bar_Text_Battuto17
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_6
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera18::
 	msgbox Bar_Text_Dice18, MSGBOX_DEFAULT
@@ -345,10 +439,15 @@ Bar_EventScript_Chiacchiera18::
 	closemessage
 	msgbox Bar_Text_Sfida18, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_7, Bar_Text_Battuto18
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_7
-	release
-	end
+	trainerbattle_no_intro TRAINER_CAPO_7, Bar_Text_Battuto18
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_7
+	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera19::
 	msgbox Bar_Text_Dice19, MSGBOX_DEFAULT
@@ -357,8 +456,25 @@ Bar_EventScript_Chiacchiera19::
 	closemessage
 	msgbox Bar_Text_Sfida19, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_CAPO_8, Bar_Text_Battuto19
+@ PRIMA della lotta, non dopo. trainerbattle guarda la flag e se
+@ e' alzata non combatte: chi avevi battuto in palestra quella
+@ mattina aveva la flag su, e al bar la rivincita non partiva.
+@ Dicevi di si' e non succedeva niente.
 	cleartrainerflag TRAINER_CAPO_8
+	trainerbattle_no_intro TRAINER_CAPO_8, Bar_Text_Battuto19
+@ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
+	cleartrainerflag TRAINER_CAPO_8
+	goto Bar_EventScript_FineRivincita
+
+@ Vinta o persa, qui non cambia niente: e' una rivincita per
+@ divertimento. Il barista ti rimette in sesto e si va avanti.
+Bar_EventScript_FineRivincita::
+	special GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_LOST, Bar_EventScript_Riposo
+	msgbox Bar_Text_PersaAlBar, MSGBOX_DEFAULT
+Bar_EventScript_Riposo::
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
 	release
 	end
 
@@ -397,6 +513,10 @@ Bar_EventScript_Glitch::
 
 Bar_Text_Rivincita:
 	.string "Ti va di rifarla?$"
+
+Bar_Text_PersaAlBar:
+	.string "Te l'avevo detto.\p"
+	.string "Qui pero' non conta niente: nessuno\nsi prende la palestra al bar.$"
 
 Bar_Text_MagariNo:
 	.string "Un'altra volta, allora.\nTanto io sono qui tutte le sere.$"

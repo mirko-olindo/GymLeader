@@ -1938,7 +1938,10 @@ Coda_EventScript_Esito0::
 	goto_if_ge VAR_SFIDA_0, 25, Coda_EventScript_CapoBattuto0
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_0, 13, Palestra_EventScript_HaiVinto
-	special SbloccaTipoElite
+@ Se quel tipo era gia' tuo non c'e' niente da annunciare:
+@ alla Lega gli Elite tornano, e tornano gia' aperti.
+	specialvar VAR_RESULT, SbloccaTipoElite
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
 	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
 	closemessage
 	goto Palestra_EventScript_HaiVinto
@@ -1954,7 +1957,10 @@ Coda_EventScript_Esito1::
 	goto_if_ge VAR_SFIDA_1, 25, Coda_EventScript_CapoBattuto1
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_1, 13, Palestra_EventScript_HaiVinto
-	special SbloccaTipoElite
+@ Se quel tipo era gia' tuo non c'e' niente da annunciare:
+@ alla Lega gli Elite tornano, e tornano gia' aperti.
+	specialvar VAR_RESULT, SbloccaTipoElite
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
 	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
 	closemessage
 	goto Palestra_EventScript_HaiVinto
@@ -1970,7 +1976,10 @@ Coda_EventScript_Esito2::
 	goto_if_ge VAR_SFIDA_2, 25, Coda_EventScript_CapoBattuto2
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_2, 13, Palestra_EventScript_HaiVinto
-	special SbloccaTipoElite
+@ Se quel tipo era gia' tuo non c'e' niente da annunciare:
+@ alla Lega gli Elite tornano, e tornano gia' aperti.
+	specialvar VAR_RESULT, SbloccaTipoElite
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
 	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
 	closemessage
 	goto Palestra_EventScript_HaiVinto
@@ -1986,7 +1995,10 @@ Coda_EventScript_Esito3::
 	goto_if_ge VAR_SFIDA_3, 25, Coda_EventScript_CapoBattuto3
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_3, 13, Palestra_EventScript_HaiVinto
-	special SbloccaTipoElite
+@ Se quel tipo era gia' tuo non c'e' niente da annunciare:
+@ alla Lega gli Elite tornano, e tornano gia' aperti.
+	specialvar VAR_RESULT, SbloccaTipoElite
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
 	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
 	closemessage
 	goto Palestra_EventScript_HaiVinto
@@ -2002,7 +2014,10 @@ Coda_EventScript_Esito4::
 	goto_if_ge VAR_SFIDA_4, 25, Coda_EventScript_CapoBattuto4
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_4, 13, Palestra_EventScript_HaiVinto
-	special SbloccaTipoElite
+@ Se quel tipo era gia' tuo non c'e' niente da annunciare:
+@ alla Lega gli Elite tornano, e tornano gia' aperti.
+	specialvar VAR_RESULT, SbloccaTipoElite
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_HaiVinto
 	msgbox Coda_Text_TipoAperto, MSGBOX_DEFAULT
 	closemessage
 	goto Palestra_EventScript_HaiVinto

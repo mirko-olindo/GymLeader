@@ -10,6 +10,7 @@
 #include "constants/flags.h"
 #include "config/palestra.h"
 #include "elite.h"
+#include "nomi_elite.h"
 #include "event_data.h"
 #include "random.h"
 #include "string_util.h"
@@ -82,15 +83,36 @@ u16 SorteggiaElite(void)
 }
 
 // L'hai battuto: quel tipo e' tuo per la prossima corsa.
-void SbloccaTipoElite(void)
+// SI GUARDA CHI HAI BATTUTO, non cosa era stato sorteggiato.
+//
+// Prima leggeva VAR_ELITE_TIPO, che riempie SorteggiaElite. Ma alla Lega gli
+// Elite non passano di li': arrivano dall'urna, e quella variabile teneva
+// ancora il valore di giorni prima. Battendone uno il gioco annunciava di
+// aver aperto un tipo che avevi gia', e per giunta ne diceva un altro.
+//
+// Il numero di chi hai appena battuto sta in VAR_0x8000, che lo script
+// dell'esito riempie sempre. Restituisce FALSE se quel tipo era gia' aperto,
+// cosi' l'annuncio non si fa.
+u16 SbloccaTipoElite(void)
 {
-    u32 quale = VarGet(VAR_ELITE_TIPO);
+    u32 chi = VarGet(VAR_0x8000), quale;
 
-    if (quale >= TIPI_DA_APRIRE)
-        return;
+    if (chi < PRIMO_ELITE_IN_FILA || chi >= PRIMO_ELITE_IN_FILA + TIPI_DA_APRIRE)
+    {
+        gSpecialVar_Result = FALSE;
+        return FALSE;
+    }
+    quale = chi - PRIMO_ELITE_IN_FILA;
+    if (FlagGet(sFlagTipo[quale]))
+    {
+        gSpecialVar_Result = FALSE;   // era gia' tuo
+        return FALSE;
+    }
     FlagSet(sFlagTipo[quale]);
     if (MODO_COLLAUDO) DebugPrintf("ELITE: aperto il tipo %d", quale);
     StringCopy(gStringVar1, sNomiTipo[quale]);
+    gSpecialVar_Result = TRUE;
+    return TRUE;
 }
 
 // Serve alla fine della corsa: i tipi aperti sono l'unica cosa che

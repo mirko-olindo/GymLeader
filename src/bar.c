@@ -25,6 +25,17 @@
 #include "torneo.h"
 #include "nomi_bar.h"
 
+// Il bar riempie un array da QUANTI_AL_BAR con tutti gli Elite piu' tutti i
+// capipalestra: se le due liste in monta_bar.py e quelle vere si scollano,
+// si scrive oltre la fine. Meglio che non compili.
+STATIC_ASSERT(QUANTI_AL_BAR == TIPI_DA_APRIRE + CAPIPALESTRA, il_bar_non_ci_sta);
+STATIC_ASSERT(POSTI_AL_BAR <= QUANTI_AL_BAR, piu_posti_che_avventori);
+// Il codice fa 'FLAG_AVVENTORE_0 + posto' e 'VAR_OBJ_GFX_ID_0 + posto': se
+// quegli indirizzi smettessero di essere consecutivi si accenderebbero le
+// flag di qualcun altro, in silenzio.
+STATIC_ASSERT(FLAG_AVVENTORE_4 - FLAG_AVVENTORE_0 == 4, avventori_non_consecutivi);
+STATIC_ASSERT(VAR_OBJ_GFX_ID_9 - VAR_OBJ_GFX_ID_0 == 9, sprite_non_consecutivi);
+
 
 // Chi hai battuto, in ordine fisso: prima i dodici Elite, poi gli otto
 // capipalestra. L'ordine e' quello delle tabelle in monta_bar.py.

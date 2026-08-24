@@ -18,6 +18,20 @@
 #include "torneo.h"
 #include "nomi_elite.h"
 
+// LE STESSE QUANTITA', CONTATE IN DUE POSTI.
+//
+// I numeri generati da monta_sfidanti.py e quelli scritti a mano nelle
+// intestazioni devono coincidere: se qualcuno aggiunge un tredicesimo Elite,
+// QUANTI_ELITE diventa 13 e TIPI_DA_APRIRE resta 12, e da li' in poi si
+// legge e si scrive oltre la fine di sFlagTipo. Non darebbe nessun errore:
+// darebbe flag sbagliate, e settimane per capire perche'.
+//
+// Meglio che non compili.
+STATIC_ASSERT(QUANTI_ELITE == TIPI_DA_APRIRE, gli_elite_contati_due_volte);
+STATIC_ASSERT(QUANTI_CAPI == CAPIPALESTRA, i_capi_contati_due_volte);
+STATIC_ASSERT(QUANTI_IN_FILA == PRIMO_CAPO_IN_FILA + QUANTI_CAPI, la_fila_non_torna);
+STATIC_ASSERT(PRIMO_ELITE_IN_FILA == QUANTI_SFIDANTI + 1, gli_elite_non_cominciano_li);
+
 // I posti della fila, in fila: VAR_SFIDA_0 e' il primo.
 static const u16 sPostiInFila[] = {
     VAR_SFIDA_0, VAR_SFIDA_1, VAR_SFIDA_2, VAR_SFIDA_3, VAR_SFIDA_4,
@@ -147,9 +161,20 @@ u16 SconfittaFatale(void)
 {
     u32 chi = VarGet(VAR_0x8000);
 
-    if (AttoCorrente() == ATTO_PALESTRA)
-        return FALSE;
-    return chi >= PRIMO_CAPO_IN_FILA;
+    switch (AttoCorrente())
+    {
+    case ATTO_PALESTRA:
+        return FALSE;                       // si perde e si va avanti
+    case ATTO_TITOLO:
+        return chi >= PRIMO_CAPO_IN_FILA;   // solo chi viene per il posto
+    default:
+        // ALLA LEGA CHIUNQUE. Entrando nell'atto III il gioco dice "da qui in
+        // avanti ogni sconfitta e' l'ultima", e qui invece contava solo la
+        // sconfitta contro un capopalestra: cadere contro un Elite costava
+        // rispetto e via, come una giornata qualunque. Il gioco prometteva
+        // una cosa e ne faceva un'altra, ed e' il modo peggiore di sbagliare.
+        return TRUE;
+    }
 }
 
 // Battuto: quel capopalestra non torna. Quando finiscono, comincia l'atto III.
