@@ -4,6 +4,7 @@
 #include "scanline_effect.h"
 #include "task.h"
 #include "title_screen.h"
+#include "apertura.h"
 #include "libgcnmultiboot.h"
 #include "malloc.h"
 #include "gpu_regs.h"
@@ -1106,14 +1107,15 @@ static u8 SetUpCopyrightScreen(void)
         if (UpdatePaletteFade())
             break;
 #if MODO_PROVA
-        // Niente filmato d'apertura: dal logo si va dritti al titolo.
+        // Niente filmato d'apertura: dal logo si passa alla nostra
+        // schermata, e da quella al titolo.
         //
         // Si cambia SOLO il callback, e si lascia proseguire il resto del
         // ramo: piu' sotto chiude il multiboot e fa "return 0", ed e' quel
         // valore che fa caricare il salvataggio e inizializzare la memoria.
         // Uscendo di qui con un break si restituisce 1, la memoria non viene
         // mai preparata, e il gioco salta a un indirizzo inventato.
-        SetMainCallback2(CB2_InitTitleScreen);
+        SetMainCallback2(CB2_Apertura);
 #elif EXPANSION_INTRO == TRUE
         SetMainCallback2(CB2_ExpansionIntro);
         CreateTask(Task_HandleExpansionIntro, 0);

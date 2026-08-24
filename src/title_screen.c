@@ -4,6 +4,8 @@
 #include "quickstart.h"
 #include "config/palestra.h"
 #include "title_screen.h"
+#include "apertura.h"
+#include "config/palestra.h"
 #include "sprite.h"
 #include "gba/m4a_internal.h"
 #include "clear_save_data_menu.h"
@@ -595,6 +597,23 @@ void CB2_InitTitleScreen(void)
         gMain.state = 1;
         break;
     case 1:
+#if APERTURA_NOSTRA
+        // LA NOSTRA SCHERMATA, al posto di Rayquaza, delle nuvole e del logo.
+        //
+        // Va sullo strato BG0, che e' quello di Rayquaza: stesso formato,
+        // stessi indirizzi, quindi basta sostituire cosa ci si carica dentro.
+        // Il logo del gioco non serve: sta gia' dentro l'immagine.
+        CaricaApertura(BG_CHAR_ADDR(2), BG_SCREEN_ADDR(26));
+        ScanlineEffect_Stop();
+        ResetTasks();
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        gReservedSpritePaletteCount = 9;
+        LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
+        LoadSpritePalette(&sSpritePalette_PressStart[0]);
+        gMain.state = 2;
+        break;
+#else
         // bg2
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoGfx, (void *)(BG_CHAR_ADDR(0)));
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
@@ -617,8 +636,20 @@ void CB2_InitTitleScreen(void)
         LoadSpritePalette(&sSpritePalette_PressStart[0]);
         gMain.state = 2;
         break;
+#endif
     case 2:
     {
+#if APERTURA_NOSTRA
+        // Niente zoom del logo ne' lampo: si va dritti alla fase che
+        // ascolta i tasti, con la scritta che pulsa.
+        u8 taskId = CreateTask(Task_TitleScreenPhase3, 0);
+
+        CreatePressStartBanner(START_BANNER_X, 108);
+        gTasks[taskId].tCounter = 0;
+        gTasks[taskId].tBg1Y = 0;
+        gMain.state = 3;
+        break;
+#else
         u8 taskId = CreateTask(Task_TitleScreenPhase1, 0);
 
         gTasks[taskId].tCounter = 256;
@@ -627,6 +658,7 @@ void CB2_InitTitleScreen(void)
         gTasks[taskId].tBg2Y = -32;
         gMain.state = 3;
         break;
+#endif
     }
     case 3:
         BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_WHITEALPHA);
@@ -649,6 +681,20 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 12);
         SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
+#if APERTURA_NOSTRA
+        // Solo il nostro strato e gli sprite: niente schiarita, niente
+        // finestre, niente strati che non abbiamo riempito. Restano accesi
+        // come erano, mostrerebbero la memoria video sporca.
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+        EnableInterrupts(INTR_FLAG_VBLANK);
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0
+                                    | DISPCNT_OBJ_1D_MAP
+                                    | DISPCNT_BG0_ON
+                                    | DISPCNT_OBJ_ON);
+        gMain.state = 5;
+        break;
+#endif
         SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
         EnableInterrupts(INTR_FLAG_VBLANK);

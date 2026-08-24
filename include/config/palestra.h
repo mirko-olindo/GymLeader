@@ -91,6 +91,10 @@
 // abbastanza a lungo, che e' quello che il gioco ha raccontato dall'inizio.
 #define GIORNATE_ALLA_LEGA   7
 
+// La schermata d'apertura disegnata da Mirko: si vede all'accensione e resta
+// dietro la scritta del titolo. Spegnendolo tornano Rayquaza e le nuvole.
+#define APERTURA_NOSTRA TRUE
+
 #define FAMA_PER_ASSO       250    // quanta fama serve perche' arrivi un asso
 
 #define BONUS_ASSO            8    // quanto e' sopra la media, quello fuori scala
