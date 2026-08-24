@@ -547,6 +547,10 @@
 
 #define MUS_NONE                    0xFFFF
 
+#define MUS_VS_JUSTINA              610
+
+#define MUS_VS_MIRMO                611
+
 #define FIRST_PHONEME_SONG          PH_TRAP_BLEND
 #define LAST_PHONEME_SONG           PH_NURSE_SOLO
 #define NUM_PHONEME_SONGS           (LAST_PHONEME_SONG - FIRST_PHONEME_SONG + 1)

@@ -28,6 +28,15 @@ $(CRY_BIN_DIR)/%.bin: $(CRY_SUBDIR)/%.wav
 $(CRY_BIN_DIR)/uncomp_%.bin: $(CRY_SUBDIR)/uncomp_%.aif
 	$(AIF) $< $@
 
+# LE NOSTRE MUSICHE, che sono canzoni intere usate come strumento.
+#
+# Vogliono il bit del loop: senza, la canzone suona una volta e poi cala il
+# silenzio a meta' lotta. Gli strumenti veri del gioco ce l'hanno tutti, ma
+# la regola generica qui sotto non lo mette, ed e' per questo che ne serve
+# una a parte. Devono stare PRIMA, o vince quella generica.
+$(SOUND_BIN_DIR)/direct_sound_samples/musica/%.bin: sound/direct_sound_samples/musica/%.wav
+	$(WAV2AGB) -b --loop-start 0 $< $@
+
 # Uncompressed sounds
 $(SOUND_BIN_DIR)/%.bin: sound/%.wav
 	$(WAV2AGB) -b $< $@

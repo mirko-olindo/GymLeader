@@ -70,6 +70,7 @@
 #include "constants/party_menu.h"
 #include "constants/regions.h"
 #include "constants/songs.h"
+#include "constants/opponents.h"
 #include "constants/trainers.h"
 #include "constants/union_room.h"
 #include "constants/weather.h"
@@ -5330,6 +5331,19 @@ u16 GetBattleBGM(void)
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         enum TrainerClassID trainerClass;
+
+        // IL TEMA DI CHI HAI DAVANTI.
+        //
+        // Il gioco sceglie la musica dalla CLASSE dell'allenatore, e i nostri
+        // Elite hanno tutti la stessa classe — quella senza titolo, per non
+        // farsi annunciare come 'HEX MANIAC JUSTINA'. Quindi qui si guarda
+        // direttamente CHI e', prima che la classe faccia da imbuto.
+        switch (TRAINER_BATTLE_PARAM.opponentA)
+        {
+        case TRAINER_SFIDANTE_16:  return MUS_VS_JUSTINA;
+        case TRAINER_SFIDANTE_14:  return MUS_VS_MIRMO;
+        default:                   break;
+        }
 
         if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
             trainerClass = GetFrontierOpponentClass(TRAINER_BATTLE_PARAM.opponentA);

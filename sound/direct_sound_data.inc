@@ -9041,3 +9041,11 @@ DirectSoundWaveData_sd90_classical_whistle::
 	.align 2
 DirectSoundWaveData_sd90_enhanced_delay_shaku::
 	.incbin "sound/direct_sound_samples/sd90_enhanced_delay_shaku.bin"
+
+	.align 2
+DirectSoundWaveData_vs_justina::
+	.incbin "sound/direct_sound_samples/musica/vs_justina.bin"
+
+	.align 2
+DirectSoundWaveData_vs_mirmo::
+	.incbin "sound/direct_sound_samples/musica/vs_mirmo.bin"
