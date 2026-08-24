@@ -2,7 +2,18 @@
 #define GUARD_SPRITE_H
 
 #define OAM_MATRIX_COUNT 32
-#define MAX_SPRITES 64
+// QUANTI SPRITE PUO' AVERE A SCHERMO IL GIOCO IN UN DATO MOMENTO.
+//
+// Nel gioco originale sono 64, e bastano perche' le lotte in doppio sono
+// l'eccezione. Qui sono la REGOLA: quattro Pokemon in campo, quattro barre
+// della salute, due palle lanciate insieme. Il picco misurato in una lotta
+// normale e' 42, cioe' 22 di margine — e a mangiarseli basta l'animazione
+// di un cromatico, che in questa partita capita spesso perche' un premio su
+// dieci lo e'.
+//
+// Il Game Boy regge 128 oggetti in OAM, quindi 96 sta comodamente dentro.
+// Costa circa due kilobyte di memoria.
+#define MAX_SPRITES 96
 #define SPRITE_NONE 0xFF
 #define TAG_NONE 0xFFFF
 

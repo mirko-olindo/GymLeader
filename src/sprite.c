@@ -1,5 +1,6 @@
 #include "global.h"
 #include "sprite.h"
+#include "config/palestra.h"
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
@@ -280,7 +281,12 @@ void ResetSpriteData(void)
     ClearSpriteCopyRequests();
     ResetAffineAnimData();
     FreeSpriteTileRanges();
-    gOamLimit = 64;
+    // QUANTI SE NE DISEGNANO. Crearne 96 non basta se poi se ne disegnano 64:
+    // quelli oltre il limite semplicemente non compaiono. Il Game Boy ne
+    // regge 128, ed e' quello che fa gia' la slot machine del gioco quando le
+    // servono piu' sprite del solito (slot_machine.c). Qui servono sempre:
+    // le lotte sono tutte in doppio.
+    gOamLimit = 128;
     gReservedSpriteTileCount = 0;
     AllocSpriteTiles(0);
     gSpriteCoordOffsetX = 0;
