@@ -203,3 +203,5 @@
 .include "sound/voicegroups/drumsets/rg_credits.inc"
 .include "sound/voicegroups/vs_justina.inc"
 .include "sound/voicegroups/vs_mirmo.inc"
+.include "sound/voicegroups/apertura.inc"
+.include "sound/voicegroups/lotta.inc"

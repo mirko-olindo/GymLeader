@@ -551,6 +551,10 @@
 
 #define MUS_VS_MIRMO                611
 
+#define MUS_APERTURA                612
+
+#define MUS_LOTTA                   613
+
 #define FIRST_PHONEME_SONG          PH_TRAP_BLEND
 #define LAST_PHONEME_SONG           PH_NURSE_SOLO
 #define NUM_PHONEME_SONGS           (LAST_PHONEME_SONG - FIRST_PHONEME_SONG + 1)

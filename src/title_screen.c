@@ -692,13 +692,16 @@ void CB2_InitTitleScreen(void)
                                     | DISPCNT_OBJ_1D_MAP
                                     | DISPCNT_BG0_ON
                                     | DISPCNT_OBJ_ON);
-        // LA MUSICA, che nel nostro ramo mancava.
+        // LA MUSICA c'e' gia': l'ha attaccata la schermata d'apertura, e
+        // farla ripartire qui vorrebbe dire un salto proprio sul passaggio.
+        // Si riattacca solo se per qualche motivo non sta suonando niente.
         //
         // Non era una dimenticanza da poco: piu' sotto la schermata controlla
         // se la musica e' finita per tornare al logo, e senza musica quel
         // controllo era vero al primo fotogramma. Il titolo rimbalzava
         // indietro subito, e premere START non serviva a niente.
-        m4aSongNumStart(MUS_TITLE);
+        if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
+            m4aSongNumStart(MUS_APERTURA);
         gMain.state = 5;
         break;
 #endif

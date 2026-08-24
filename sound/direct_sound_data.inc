@@ -9049,3 +9049,11 @@ DirectSoundWaveData_vs_justina::
 	.align 2
 DirectSoundWaveData_vs_mirmo::
 	.incbin "sound/direct_sound_samples/musica/vs_mirmo.bin"
+
+	.align 2
+DirectSoundWaveData_apertura::
+	.incbin "sound/direct_sound_samples/musica/apertura.bin"
+
+	.align 2
+DirectSoundWaveData_lotta::
+	.incbin "sound/direct_sound_samples/musica/lotta.bin"

@@ -19,6 +19,8 @@
 #include "scanline_effect.h"
 #include "task.h"
 #include "sound.h"
+#include "constants/songs.h"
+#include "m4a.h"
 #include "constants/rgb.h"
 #include "title_screen.h"
 
@@ -80,6 +82,9 @@ void CB2_Apertura(void)
                                    | BGCNT_16COLOR
                                    | BGCNT_TXT256x256);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        // La musica comincia QUI e prosegue nel titolo senza ricominciare:
+        // sono due schermate ma un momento solo.
+        m4aSongNumStart(MUS_APERTURA);
         EnableInterrupts(INTR_FLAG_VBLANK);
         SetVBlankCallback(VBlankCB_Apertura);
         REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON;

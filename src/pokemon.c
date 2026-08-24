@@ -5344,8 +5344,10 @@ u16 GetBattleBGM(void)
         {
         case TRAINER_ELITE(ELITE_BUIO):  return MUS_VS_JUSTINA;
         case TRAINER_ELITE(ELITE_ERBA):  return MUS_VS_MIRMO;
-        default:                   break;
+        default:                         break;
         }
+        // tutti gli altri: il tema delle lotte di tutti i giorni
+        return MUS_LOTTA;
 
         if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
             trainerClass = GetFrontierOpponentClass(TRAINER_BATTLE_PARAM.opponentA);
