@@ -692,6 +692,13 @@ void CB2_InitTitleScreen(void)
                                     | DISPCNT_OBJ_1D_MAP
                                     | DISPCNT_BG0_ON
                                     | DISPCNT_OBJ_ON);
+        // LA MUSICA, che nel nostro ramo mancava.
+        //
+        // Non era una dimenticanza da poco: piu' sotto la schermata controlla
+        // se la musica e' finita per tornare al logo, e senza musica quel
+        // controllo era vero al primo fotogramma. Il titolo rimbalzava
+        // indietro subito, e premere START non serviva a niente.
+        m4aSongNumStart(MUS_TITLE);
         gMain.state = 5;
         break;
 #endif
@@ -710,8 +717,12 @@ void CB2_InitTitleScreen(void)
     case 5:
         if (!UpdatePaletteFade())
         {
+#if !APERTURA_NOSTRA
+            // il lampo sul logo e l'onda sulle nuvole: due cose che qui non
+            // ci sono piu', e che scriverebbero sopra la nostra immagine
             StartPokemonLogoShine(SHINE_MODE_SINGLE_NO_BG_COLOR);
             ScanlineEffect_InitWave(0, DISPLAY_HEIGHT, 4, 4, 0, SCANLINE_EFFECT_REG_BG1HOFS, TRUE);
+#endif
             SetMainCallback2(MainCB2);
         }
         break;
@@ -863,7 +874,12 @@ static void Task_TitleScreenPhase3(u8 taskId)
             gBattle_BG1_Y = gTasks[taskId].tBg1Y / 2;
             gBattle_BG1_X = 0;
         }
+#if !APERTURA_NOSTRA
+        // Riscrive il colore 15 della tavolozza 14 ogni quattro fotogrammi:
+        // sul titolo originale e' il marchio che pulsa, sulla nostra immagine
+        // e' un colore vero che si mette a lampeggiare per conto suo.
         UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
+#endif
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
