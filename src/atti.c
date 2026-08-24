@@ -50,8 +50,6 @@ static const u16 sPostiInFila[] = {
     VAR_SFIDA_0, VAR_SFIDA_1, VAR_SFIDA_2, VAR_SFIDA_3, VAR_SFIDA_4,
 };
 #define POSTI_IN_FILA ARRAY_COUNT(sPostiInFila)
-// ogni quante giornate bussa un Elite
-#define GIORNATE_PER_ELITE 4
 
 // Le giornate della Lega, contate una per flag.
 //
@@ -126,7 +124,7 @@ static void CinqueDiRiguardo(void)
 // Restituisce l'atto, cosi' lo script sa gia' con chi ha a che fare.
 u16 SorteggiaGiornata(void)
 {
-    u32 atto = AttoCorrente(), i, capo;
+    u32 atto = AttoCorrente(), i, capo, posto;
 
     // il fondo della giornata: gente qualunque, in ogni atto
     for (i = 0; i < POSTI_IN_FILA; i++)
@@ -140,18 +138,23 @@ u16 SorteggiaGiornata(void)
         return atto;
     }
 
-    // L'ELITE OGNI QUATTRO GIORNATE, e vale nel primo atto come nel secondo:
-    // i tipi si aprono anche mentre difendi il titolo, e quello e' il motivo
-    // per cui una corsa si rigioca.
-    VarSet(VAR_ELITE, VarGet(VAR_ELITE) + 1);
-    if (VarGet(VAR_ELITE) >= GIORNATE_PER_ELITE)
-    {
-        VarSet(VAR_ELITE, 0);
-        if (SorteggiaElite())
-            return atto;              // SorteggiaElite ha gia' scritto il quinto
-        VarSet(VAR_SFIDA_4, QUANTI_SFIDANTI);   // aperti tutti: tocca all'asso
-        return atto;
-    }
+    // L'ELITE OGNI GIORNATA, sempre il penultimo o l'ultimo della fila.
+    //
+    // Quattro sfidanti qualunque e un Elite: e' il ritmo della giornata, non
+    // un premio della fortuna. Prima ne bussava uno ogni quattro giornate, e
+    // con l'esperienza che corre il torneo arrivava prima che ne avessi visti
+    // due — mentre sono loro il motivo per cui una corsa si rigioca, perche'
+    // ognuno apre un tipo.
+    //
+    // Nell'atto II il quinto posto e' gia' occupato da chi viene a prenderti
+    // il posto, quindi l'Elite si sposta al quarto: tre normali, un Elite, un
+    // capopalestra. Gli Elite continuano ad aprire tipi anche mentre difendi
+    // il titolo.
+    posto = (atto == ATTO_TITOLO) ? POSTI_IN_FILA - 2 : POSTI_IN_FILA - 1;
+    if (SorteggiaElite())
+        VarSet(sPostiInFila[posto], VarGet(VAR_SFIDA_4));
+    else
+        VarSet(sPostiInFila[posto], QUANTI_SFIDANTI);   // aperti tutti: l'asso
 
     if (atto == ATTO_TITOLO)
     {
