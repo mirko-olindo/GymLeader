@@ -15,6 +15,7 @@
 #include "gpu_regs.h"
 #include "main.h"
 #include "palette.h"
+#include "constants/rgb.h"
 #include "scanline_effect.h"
 #include "task.h"
 #include "sound.h"
