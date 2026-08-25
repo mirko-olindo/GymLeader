@@ -16,7 +16,14 @@
 // Il numero di allenatore di un Elite, dal suo posto nella lista.
 // Scritto a mano si rompe il giorno che si aggiunge uno sfidante:
 // gli Elite slittano tutti in avanti e il numero indica qualcun altro.
-#define TRAINER_ELITE(e)    (SFIDANTE_PRIMO + PRIMO_ELITE_IN_FILA - 1 + (e))
+#define TRAINER_ELITE(e)    (SFIDANTE_PRIMO + PRIMO_ELITE_IN_FILA + (e))
+
+// E il compilatore lo verifica contro la costante vera del primo
+// Elite: la formula era sfasata di uno e nessuno se n'e' accorto —
+// il gioco chiedeva la musica di un allenatore che non c'entrava, e
+// suonava quella normale.
+STATIC_ASSERT(TRAINER_ELITE(0) == TRAINER_SFIDANTE_30,
+              il_numero_degli_elite_e_sfasato);
 
 static const u8 sNomiElite[QUANTI_ELITE][12] = {
     _("MIRMO"),   // Erba

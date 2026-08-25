@@ -422,6 +422,13 @@ static void Consegna(void)
     u32 i, max = MAX_PER_STAT_IVS;
 
     CreateMon(&nuovo, specie, LivelloSfidanteOggi(), Random32(), OTID_STRUCT_PLAYER_ID);
+    // E LE MOSSE. CreateMon non le da': le mettono le funzioni che la
+    // avvolgono, e questa e' quella nuda. Senza, il premio arrivava senza
+    // nemmeno una mossa e in campo attaccava a testate.
+    //
+    // E' la seconda cosa che CreateMon non fa e sembra facesse: l'altra sono
+    // le statistiche, che restano a zero. Vedi CalculateMonStats qui sotto.
+    GiveMonInitialMoveset(&nuovo);
     if (MODO_COLLAUDO)
         DebugPrintf("PREMIO: creato specie %d liv %d PSmax %d", specie,
                     LivelloSfidanteOggi(), GetMonData(&nuovo, MON_DATA_MAX_HP));
