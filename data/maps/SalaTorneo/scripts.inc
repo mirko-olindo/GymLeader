@@ -244,7 +244,7 @@ SalaTorneo_EventScript_Faccia9::
 	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_MAESTRA
 	goto SalaTorneo_EventScript_FattaFaccia
 SalaTorneo_EventScript_Faccia10::
-	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_STREGA
+	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_JUSTINA
 	goto SalaTorneo_EventScript_FattaFaccia
 SalaTorneo_EventScript_Faccia11::
 	setvar VAR_OBJ_GFX_ID_5, OBJ_EVENT_GFX_SCAVATORE

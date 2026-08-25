@@ -690,3 +690,4 @@ const u16 gObjectEventPal_DivisaElettro[] = INCGFX_U16("graphics/object_events/p
 const u16 gObjectEventPal_DivisaSpettro[] = INCGFX_U16("graphics/object_events/palettes/divisa_spettro.pal", ".gbapal");
 const u16 gObjectEventPal_DivisaAcciaio[] = INCGFX_U16("graphics/object_events/palettes/divisa_acciaio.pal", ".gbapal");
 const u16 gObjectEventPal_DivisaFolletto[] = INCGFX_U16("graphics/object_events/palettes/divisa_folletto.pal", ".gbapal");
+const u32 gObjectEventPic_Justina[] = INCGFX_U32("graphics/object_events/pics/people/justina.png", ".4bpp", "-mwidth 2 -mheight 4");

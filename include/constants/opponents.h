@@ -913,8 +913,6 @@
 #define SFIDANTE_PRIMO                    855
 #define SFIDANTE_ULTIMO                   903
 
-
-
 // Il torneo dei capipalestra
 #define TRAINER_CAPO_1                         904
 #define TRAINER_CAPO_2                         905
@@ -926,6 +924,10 @@
 #define TRAINER_CAPO_8                         911
 #define CAPO_PRIMO                             904
 #define CAPO_ULTIMO                            911
+
+
+
+
 
 
 

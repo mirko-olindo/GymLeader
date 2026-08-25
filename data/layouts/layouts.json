@@ -9391,17 +9391,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_BAR",
-      "name": "Bar_Layout",
-      "width": 12,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/Bar/border.bin",
-      "blockdata_filepath": "data/layouts/Bar/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_SALA_TORNEO",
       "name": "SalaTorneo_Layout",
       "width": 20,
@@ -9410,6 +9399,17 @@
       "secondary_tileset": "gTileset_BattleDome",
       "border_filepath": "data/layouts/SalaTorneo/border.bin",
       "blockdata_filepath": "data/layouts/SalaTorneo/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BAR",
+      "name": "Bar_Layout",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Bar/border.bin",
+      "blockdata_filepath": "data/layouts/Bar/map.bin",
       "layout_version": "emerald"
     }
   ]

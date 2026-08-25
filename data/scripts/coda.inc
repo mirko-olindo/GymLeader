@@ -216,7 +216,7 @@ Coda_EventScript_Faccia0_30::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_Faccia0_31::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_STREGA
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_JUSTINA
 	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_Faccia0_32::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCAVATORE
@@ -415,7 +415,7 @@ Coda_EventScript_Faccia1_30::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_Faccia1_31::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_STREGA
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_JUSTINA
 	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_Faccia1_32::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SCAVATORE
@@ -614,7 +614,7 @@ Coda_EventScript_Faccia2_30::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_Faccia2_31::
-	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_STREGA
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_JUSTINA
 	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_Faccia2_32::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_SCAVATORE
@@ -813,7 +813,7 @@ Coda_EventScript_Faccia3_30::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_Faccia3_31::
-	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_STREGA
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_JUSTINA
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_Faccia3_32::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_SCAVATORE
@@ -1012,7 +1012,7 @@ Coda_EventScript_Faccia4_30::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_MAESTRA
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_31::
-	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_STREGA
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_JUSTINA
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_32::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_SCAVATORE

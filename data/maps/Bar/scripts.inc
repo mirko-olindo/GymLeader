@@ -135,10 +135,10 @@ Bar_EventScript_Chiacchiera0::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_14
-	trainerbattle_no_intro TRAINER_SFIDANTE_14, Bar_Text_Battuto0
+	cleartrainerflag TRAINER_SFIDANTE_30
+	trainerbattle_no_intro TRAINER_SFIDANTE_30, Bar_Text_Battuto0
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_14
+	cleartrainerflag TRAINER_SFIDANTE_30
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera1::
@@ -152,10 +152,10 @@ Bar_EventScript_Chiacchiera1::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_15
-	trainerbattle_no_intro TRAINER_SFIDANTE_15, Bar_Text_Battuto1
+	cleartrainerflag TRAINER_SFIDANTE_31
+	trainerbattle_no_intro TRAINER_SFIDANTE_31, Bar_Text_Battuto1
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_15
+	cleartrainerflag TRAINER_SFIDANTE_31
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera2::
@@ -169,10 +169,10 @@ Bar_EventScript_Chiacchiera2::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_16
-	trainerbattle_no_intro TRAINER_SFIDANTE_16, Bar_Text_Battuto2
+	cleartrainerflag TRAINER_SFIDANTE_32
+	trainerbattle_no_intro TRAINER_SFIDANTE_32, Bar_Text_Battuto2
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_16
+	cleartrainerflag TRAINER_SFIDANTE_32
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera3::
@@ -186,10 +186,10 @@ Bar_EventScript_Chiacchiera3::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_17
-	trainerbattle_no_intro TRAINER_SFIDANTE_17, Bar_Text_Battuto3
+	cleartrainerflag TRAINER_SFIDANTE_33
+	trainerbattle_no_intro TRAINER_SFIDANTE_33, Bar_Text_Battuto3
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_17
+	cleartrainerflag TRAINER_SFIDANTE_33
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera4::
@@ -203,10 +203,10 @@ Bar_EventScript_Chiacchiera4::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_18
-	trainerbattle_no_intro TRAINER_SFIDANTE_18, Bar_Text_Battuto4
+	cleartrainerflag TRAINER_SFIDANTE_34
+	trainerbattle_no_intro TRAINER_SFIDANTE_34, Bar_Text_Battuto4
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_18
+	cleartrainerflag TRAINER_SFIDANTE_34
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera5::
@@ -220,10 +220,10 @@ Bar_EventScript_Chiacchiera5::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_19
-	trainerbattle_no_intro TRAINER_SFIDANTE_19, Bar_Text_Battuto5
+	cleartrainerflag TRAINER_SFIDANTE_35
+	trainerbattle_no_intro TRAINER_SFIDANTE_35, Bar_Text_Battuto5
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_19
+	cleartrainerflag TRAINER_SFIDANTE_35
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera6::
@@ -237,10 +237,10 @@ Bar_EventScript_Chiacchiera6::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_20
-	trainerbattle_no_intro TRAINER_SFIDANTE_20, Bar_Text_Battuto6
+	cleartrainerflag TRAINER_SFIDANTE_36
+	trainerbattle_no_intro TRAINER_SFIDANTE_36, Bar_Text_Battuto6
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_20
+	cleartrainerflag TRAINER_SFIDANTE_36
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera7::
@@ -254,10 +254,10 @@ Bar_EventScript_Chiacchiera7::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_21
-	trainerbattle_no_intro TRAINER_SFIDANTE_21, Bar_Text_Battuto7
+	cleartrainerflag TRAINER_SFIDANTE_37
+	trainerbattle_no_intro TRAINER_SFIDANTE_37, Bar_Text_Battuto7
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_21
+	cleartrainerflag TRAINER_SFIDANTE_37
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera8::
@@ -271,10 +271,10 @@ Bar_EventScript_Chiacchiera8::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_22
-	trainerbattle_no_intro TRAINER_SFIDANTE_22, Bar_Text_Battuto8
+	cleartrainerflag TRAINER_SFIDANTE_38
+	trainerbattle_no_intro TRAINER_SFIDANTE_38, Bar_Text_Battuto8
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_22
+	cleartrainerflag TRAINER_SFIDANTE_38
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera9::
@@ -288,10 +288,10 @@ Bar_EventScript_Chiacchiera9::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_23
-	trainerbattle_no_intro TRAINER_SFIDANTE_23, Bar_Text_Battuto9
+	cleartrainerflag TRAINER_SFIDANTE_39
+	trainerbattle_no_intro TRAINER_SFIDANTE_39, Bar_Text_Battuto9
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_23
+	cleartrainerflag TRAINER_SFIDANTE_39
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera10::
@@ -305,10 +305,10 @@ Bar_EventScript_Chiacchiera10::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_24
-	trainerbattle_no_intro TRAINER_SFIDANTE_24, Bar_Text_Battuto10
+	cleartrainerflag TRAINER_SFIDANTE_40
+	trainerbattle_no_intro TRAINER_SFIDANTE_40, Bar_Text_Battuto10
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_24
+	cleartrainerflag TRAINER_SFIDANTE_40
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera11::
@@ -322,10 +322,10 @@ Bar_EventScript_Chiacchiera11::
 @ e' alzata non combatte: chi avevi battuto in palestra quella
 @ mattina aveva la flag su, e al bar la rivincita non partiva.
 @ Dicevi di si' e non succedeva niente.
-	cleartrainerflag TRAINER_SFIDANTE_25
-	trainerbattle_no_intro TRAINER_SFIDANTE_25, Bar_Text_Battuto11
+	cleartrainerflag TRAINER_SFIDANTE_41
+	trainerbattle_no_intro TRAINER_SFIDANTE_41, Bar_Text_Battuto11
 @ e la si rilascia anche dopo, cosi' si puo' rifare all'infinito
-	cleartrainerflag TRAINER_SFIDANTE_25
+	cleartrainerflag TRAINER_SFIDANTE_41
 	goto Bar_EventScript_FineRivincita
 
 Bar_EventScript_Chiacchiera12::
