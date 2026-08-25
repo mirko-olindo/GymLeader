@@ -426,6 +426,7 @@ enum
     OBJ_EVENT_GFX_SUONATORE,
     OBJ_EVENT_GFX_STREGA,
     OBJ_EVENT_GFX_JUSTINA,
+    OBJ_EVENT_GFX_MIRMO,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -529,6 +530,7 @@ enum
 #define OBJ_EVENT_ID_DYNAMIC_BASE 0xF0
 
 // Moved from src/event_object_movement.c so that they're accesible from other files.
+#define OBJ_EVENT_PAL_TAG_MIRMO                     0x8005
 #define OBJ_EVENT_PAL_TAG_BRENDAN                 0x1100
 #define OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION      0x1101
 #define OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION       0x1102

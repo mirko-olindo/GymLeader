@@ -28,7 +28,7 @@ static const u8 sNomiAlBar[QUANTI_AL_BAR][12] = {
 };
 
 static const u16 sSpriteAlBar[QUANTI_AL_BAR] = {
-    OBJ_EVENT_GFX_CACCIATORE,
+    OBJ_EVENT_GFX_MIRMO,
     OBJ_EVENT_GFX_MAESTRA,
     OBJ_EVENT_GFX_JUSTINA,
     OBJ_EVENT_GFX_SCAVATORE,
