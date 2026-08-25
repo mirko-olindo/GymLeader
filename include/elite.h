@@ -5,8 +5,14 @@
 // l'Erba. Non "sblocca tutto": sblocca QUELLO.
 #define TIPI_APERTI_SUBITO 6
 #define TIPI_DA_APRIRE    12
-// il primo Elite nella tabella degli allenatori (dopo i 12 sfidanti e l'asso)
-#define PRIMO_ELITE       13
+// DOVE COMINCIANO GLI ELITE nella fila. NON si scrive a mano.
+//
+// Era 13, che era giusto con dodici sfidanti. Aggiungendone sedici gli Elite
+// sono slittati a 29, ma questo numero e' rimasto indietro: il gioco metteva
+// in fondo alla giornata l'indice 15, che e' uno sfidante qualunque. Justina
+// non arrivava mai, e non c'era modo di accorgersene se non giocando.
+//
+// Adesso lo dice monta_sfidanti.py, che e' l'unico che sa quanti sono.
 // I primi due arrivano in ordine, non a sorte: JUSTINA e poi MIRMO. Le
 // prime due facce che incontri sono quelle che ti restano addosso, e due
 // facce sorteggiate non fanno un inizio — fanno un campione statistico.

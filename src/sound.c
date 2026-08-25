@@ -1,6 +1,10 @@
 #include "global.h"
 #include "gba/m4a_internal.h"
 #include "sound.h"
+
+// il volume della musica mentre suona un jingle, e quando torna normale
+#define VOLUME_SOTTO_JINGLE  90
+#define VOLUME_NORMALE      256
 #include "battle.h"
 #include "m4a.h"
 #include "main.h"
@@ -184,7 +188,20 @@ bool8 IsNotWaitingForBGMStop(void)
 void PlayFanfareByFanfareNum(u8 fanfareNum)
 {
     u16 songNum;
-    m4aMPlayStop(&gMPlayInfo_BGM);
+
+    // SI ABBASSA, NON SI FERMA.
+    //
+    // I jingle suonano su un canale tutto loro, quindi fermare la musica e'
+    // una scelta di gusto, non una necessita'. Ma le nostre musiche sono una
+    // nota sola tenuta lunghissima: fermandole, il 'riprendi' di dopo fa
+    // ripartire la sequenza — e la sequenza a quel punto sta solo aspettando.
+    // La nota non viene ri-innescata e resta silenzio fino al giro dopo, che
+    // arriva venti minuti dopo. Bastava salire di livello per restare muti
+    // per il resto della lotta.
+    //
+    // Abbassandola il canale resta vivo, il jingle si sente lo stesso, e la
+    // musica torna su da sola quando finisce.
+    m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, VOLUME_SOTTO_JINGLE);
     songNum = sFanfares[fanfareNum].songNum;
     sFanfareCounter = sFanfares[fanfareNum].duration;
     m4aSongNumStart(songNum);
@@ -200,7 +217,7 @@ bool8 WaitFanfare(bool8 stop)
     else
     {
         if (!stop)
-            m4aMPlayContinue(&gMPlayInfo_BGM);
+            m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, VOLUME_NORMALE);
         else
             m4aSongNumStart(MUS_DUMMY);
 

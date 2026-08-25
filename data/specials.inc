@@ -647,7 +647,7 @@ gSpecials::
 	def_special SostituisciConPremio
 	def_special ApreIlBar
 	def_special AvventoreDelPosto
-	def_special PortaDelBar
+	def_special UsciDalBar, waitstate=1
 	def_special SegnaChiHaiBattuto
 	def_special SorteggiaGiornata
 	def_special SconfittaFatale

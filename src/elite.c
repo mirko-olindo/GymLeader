@@ -76,9 +76,9 @@ u16 SorteggiaElite(void)
     }
     if (scelto == TIPI_DA_APRIRE)
         scelto = chiusi[Random() % quanti];
-    if (MODO_COLLAUDO) DebugPrintf("ELITE: oggi il tipo %d (allenatore %d)", scelto, PRIMO_ELITE + scelto);
+    if (MODO_COLLAUDO) DebugPrintf("ELITE: oggi il tipo %d (allenatore %d)", scelto, PRIMO_ELITE_IN_FILA + scelto);
     VarSet(VAR_ELITE_TIPO, scelto);
-    VarSet(VAR_SFIDA_4, PRIMO_ELITE + scelto);
+    VarSet(VAR_SFIDA_4, PRIMO_ELITE_IN_FILA + scelto);
     return TRUE;
 }
 

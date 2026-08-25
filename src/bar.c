@@ -21,6 +21,7 @@
 #include "event_data.h"
 #include "string_util.h"
 #include "overworld.h"
+#include "field_screen_effect.h"
 #include "constants/maps.h"
 #include "torneo.h"
 #include "nomi_bar.h"
@@ -116,14 +117,25 @@ u16 AvventoreDelPosto(void)
 // agganciano la porta in citta' e ti riportano fuori, e scritte due volte
 // prima o poi divergono.
 
-void PortaDelBar(void)
+// L'USCITA. Warpa a mano, senza toccare il passaggio dinamico.
+//
+// Prima il bar scriveva li' la sua destinazione — ma di passaggio dinamico ce
+// n'e' UNO SOLO in tutto il salvataggio, e la palestra ci mette il proprio
+// per far funzionare la sua porta in citta'. Uscendo dal bar quella porta
+// portava di nuovo fuori dal bar, e in palestra non si rientrava piu'.
+//
+// Adesso il bar si porta la destinazione da solo e non tocca niente di
+// condiviso.
+void UsciDalBar(void)
 {
     u32 citta = VarGet(VAR_CITTA);
 
     if (citta >= ARRAY_COUNT(sPortaInCitta))
         citta = 0;
-    SetDynamicWarpWithCoords(0, sPortaInCitta[citta].gruppo, sPortaInCitta[citta].numero,
-                             WARP_ID_NONE, sPortaInCitta[citta].x, sPortaInCitta[citta].y);
+    SetWarpDestination(sPortaInCitta[citta].gruppo, sPortaInCitta[citta].numero,
+                       WARP_ID_NONE, sPortaInCitta[citta].x, sPortaInCitta[citta].y);
+    DoWarp();
+    ResetInitialPlayerAvatarState();
 }
 
 // Chi hai appena battuto nel torneo. Gli Elite li segna gia' SbloccaTipoElite

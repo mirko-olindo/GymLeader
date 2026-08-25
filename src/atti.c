@@ -40,6 +40,11 @@
 // Adesso non compila.
 STATIC_ASSERT(TRAINERS_COUNT <= MAX_TRAINERS_COUNT, gli_allenatori_sfondano_le_flag);
 
+// Il posto degli Elite nella fila viene SOLO dal generatore: qualunque copia
+// scritta a mano resta indietro il giorno che si aggiunge uno sfidante, e il
+// gioco manda in campo la persona sbagliata senza dire niente.
+STATIC_ASSERT(PRIMO_ELITE_IN_FILA == QUANTI_SFIDANTI + 1, gli_elite_non_cominciano_li_2);
+
 STATIC_ASSERT(QUANTI_ELITE == TIPI_DA_APRIRE, gli_elite_contati_due_volte);
 STATIC_ASSERT(QUANTI_CAPI == CAPIPALESTRA, i_capi_contati_due_volte);
 STATIC_ASSERT(QUANTI_IN_FILA == PRIMO_CAPO_IN_FILA + QUANTI_CAPI, la_fila_non_torna);

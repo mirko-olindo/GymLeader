@@ -13,8 +13,6 @@ Bar_OnTransition:
 @ partita non esiste. Finivi fuori dal mondo del gioco.
 	setflag FLAG_NON_SVIENI
 	special ApreIlBar
-@ la porta ricorda da che citta' sei entrato
-	special PortaDelBar
 	end
 
 Bar_EventScript_Posto0::
@@ -481,6 +479,13 @@ Bar_EventScript_Riposo::
 Bar_EventScript_MagariNo::
 	msgbox Bar_Text_MagariNo, MSGBOX_DEFAULT
 	release
+	end
+
+@ --- si esce ---
+Bar_EventScript_Esci::
+	lockall
+	special UsciDalBar
+	waitstate
 	end
 
 Bar_EventScript_Barista::
