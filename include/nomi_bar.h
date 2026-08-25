@@ -1,0 +1,88 @@
+// GENERATO DA assets/tools/monta_bar.py — non si modifica a mano.
+#ifndef GUARD_NOMI_BAR_H
+#define GUARD_NOMI_BAR_H
+
+#define QUANTI_AL_BAR 20
+
+static const u8 sNomiAlBar[QUANTI_AL_BAR][12] = {
+    _("MIRMO"),
+    _("ODILLA"),
+    _("JUSTINA"),
+    _("DRAGO"),
+    _("TITO"),
+    _("ALDA"),
+    _("GERO"),
+    _("PIETRO"),
+    _("NINO"),
+    _("VELA"),
+    _("GELA"),
+    _("NORMA"),
+    _("PETRA"),
+    _("ROVIGO"),
+    _("MAX"),
+    _("FIAMMETTA"),
+    _("NORMAN"),
+    _("VOLANTE"),
+    _("OLIVIA"),
+    _("SPARTACO"),
+};
+
+static const u16 sSpriteAlBar[QUANTI_AL_BAR] = {
+    OBJ_EVENT_GFX_MIRMO,
+    OBJ_EVENT_GFX_MAESTRA,
+    OBJ_EVENT_GFX_JUSTINA,
+    OBJ_EVENT_GFX_SCAVATORE,
+    OBJ_EVENT_GFX_VECCHIO,
+    OBJ_EVENT_GFX_UOMODEICORVI,
+    OBJ_EVENT_GFX_SCAVATORE,
+    OBJ_EVENT_GFX_SCAVATORE,
+    OBJ_EVENT_GFX_CACCIATORE,
+    OBJ_EVENT_GFX_STREGA,
+    OBJ_EVENT_GFX_PITTRICE,
+    OBJ_EVENT_GFX_MAESTRA,
+    OBJ_EVENT_GFX_ROXANNE,
+    OBJ_EVENT_GFX_BRAWLY,
+    OBJ_EVENT_GFX_WATTSON,
+    OBJ_EVENT_GFX_FLANNERY,
+    OBJ_EVENT_GFX_NORMAN,
+    OBJ_EVENT_GFX_WINONA,
+    OBJ_EVENT_GFX_LIZA,
+    OBJ_EVENT_GFX_JUAN,
+};
+
+// Il Pokemon simbolo: quello con cui te li ricordi.
+static const u16 sSimboloAlBar[QUANTI_AL_BAR] = {
+    OBJ_EVENT_GFX_SPECIES(VENUSAUR),
+    OBJ_EVENT_GFX_SPECIES(GARDEVOIR),
+    OBJ_EVENT_GFX_SPECIES(UMBREON),
+    OBJ_EVENT_GFX_SPECIES(HAXORUS),
+    OBJ_EVENT_GFX_SPECIES(CONKELDURR),
+    OBJ_EVENT_GFX_SPECIES(CORVIKNIGHT),
+    OBJ_EVENT_GFX_SPECIES(EXCADRILL),
+    OBJ_EVENT_GFX_SPECIES(GIGALITH),
+    OBJ_EVENT_GFX_SPECIES(VOLCARONA),
+    OBJ_EVENT_GFX_SPECIES(TOXAPEX),
+    OBJ_EVENT_GFX_SPECIES(WEAVILE),
+    OBJ_EVENT_GFX_SPECIES(OBSTAGOON),
+    OBJ_EVENT_GFX_SPECIES(NOSEPASS),
+    OBJ_EVENT_GFX_SPECIES(HARIYAMA),
+    OBJ_EVENT_GFX_SPECIES(MANECTRIC),
+    OBJ_EVENT_GFX_SPECIES(TORKOAL),
+    OBJ_EVENT_GFX_SPECIES(SLAKING),
+    OBJ_EVENT_GFX_SPECIES(ALTARIA),
+    OBJ_EVENT_GFX_SPECIES(LUNATONE),
+    OBJ_EVENT_GFX_SPECIES(KINGDRA),
+};
+
+// Le porte: una per citta', e la stessa ti riporta fuori. Queste
+// coordinate sono le SOLE: le usa sia chi aggancia la porta in
+// citta' sia chi ti rimanda a casa, cosi' non possono divergere.
+static const struct { u16 gruppo, numero, x, y; } sPortaInCitta[] = {
+    { MAP_GROUP(MAP_SLATEPORT_CITY), MAP_NUM(MAP_SLATEPORT_CITY), 5, 19 },
+    { MAP_GROUP(MAP_LILYCOVE_CITY), MAP_NUM(MAP_LILYCOVE_CITY), 42, 6 },
+    { MAP_GROUP(MAP_VERDANTURF_TOWN), MAP_NUM(MAP_VERDANTURF_TOWN), 10, 14 },
+    { MAP_GROUP(MAP_FALLARBOR_TOWN), MAP_NUM(MAP_FALLARBOR_TOWN), 6, 17 },
+    { MAP_GROUP(MAP_PACIFIDLOG_TOWN), MAP_NUM(MAP_PACIFIDLOG_TOWN), 17, 21 },
+};
+
+#endif // GUARD_NOMI_BAR_H

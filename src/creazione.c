@@ -1,0 +1,762 @@
+// LA CREAZIONE DEL CAPOPALESTRA
+//
+// Le cinque scelte con cui comincia la partita, su una schermata sua invece
+// che dentro la palestra: chi sei, come ti chiami, di che tipo, con quale
+// squadra. Le cose importanti si guardano, non si leggono in
+// una lista — quindi qui si vedono gli sprite veri degli allenatori e dei
+// Pokemon.
+
+#include "global.h"
+#include "battle_main.h"
+#include "bg.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/trainers.h"
+#include "config/palestra.h"
+#include "creazione.h"
+#include "elite.h"
+#include "palestre.h"
+#include "decompress.h"
+#include "malloc.h"
+#include "event_data.h"
+#include "field_effect.h"
+#include "gpu_regs.h"
+#include "international_string_util.h"
+#include "main.h"
+#include "malloc.h"
+#include "menu.h"
+#include "naming_screen.h"
+#include "overworld.h"
+#include "palette.h"
+#include "pokemon.h"
+#include "pokemon_icon.h"
+#include "script_pokemon_util.h"
+#include "scanline_effect.h"
+#include "sound.h"
+#include "sprite.h"
+#include "string_util.h"
+#include "strings.h"
+#include "task.h"
+#include "text.h"
+#include "text_window.h"
+#include "constants/pokemon.h"
+#include "trainer.h"
+#include "trainer_pokemon_sprites.h"
+#include "window.h"
+
+enum {
+    PASSO_SALUTO,
+    PASSO_AVATAR,
+    PASSO_NOME,
+    PASSO_TIPO,
+    PASSO_SQUADRA,
+    PASSO_FINE,
+};
+
+// DUE, non quattro. Red e Leaf mandano il gioco in crash uscendo dalla
+// schermata del nome (provato al banco: con l'aspetto 3 si schianta sempre,
+// con l'aspetto 1 arriva in palestra). Il guasto non e' il ritratto — l'ho
+// gia' messo in sicurezza — quindi sta piu' a fondo nei corpi di Kanto.
+// Meglio due che funzionano che quattro di cui due rompono la partita.
+#define N_CORPI      2
+#define N_TIPI       18
+#define N_TIPI_APERTI 6
+// DUE. Si combatte sempre in doppio, quindi la coppia di partenza e' la
+// scelta vera: non "quale e' piu' forte" ma "quali due stanno insieme".
+// Il resto della squadra si compone vincendo.
+#define SQUADRA_MAX  2
+#define MAX_CANDIDATI 160
+#define COLONNE       5
+#define RIGHE         3
+#define PER_PAGINA   (COLONNE * RIGHE)
+
+// CreatePicSprite non restituisce SPRITE_NONE quando fallisce: restituisce
+// 0xFFFF. Salvarlo in un u8 lo tronca a 0xFF, e leggere gSprites[255] esce
+// dall'array: da li' venivano gli sprite neri e i caratteri sparsi a schermo.
+#define NESSUNO      0xFFFF
+#define VALIDO(id)   ((id) < MAX_SPRITES)
+
+#define FIN_TITOLO   0
+#define FIN_NOME     1
+#define FIN_AIUTO    2
+
+struct Creazione
+{
+    u8 passo;
+    u8 avatar;
+    u8 tipo;
+    u8 presi;
+    u16 squadra[SQUADRA_MAX];
+    u16 candidati[MAX_CANDIDATI];
+    u16 quanti;
+    u16 cursore;
+    u16 prima;              // primo elemento della pagina
+    u16 grande;             // sprite grande in mostra (u16! vedi NESSUNO)
+    u8 icone[PER_PAGINA];
+    u8 bolli[PER_PAGINA];   // il segno sui gia' presi
+    u8 riferimenti[4];      // i Pokemon di riferimento del tipo
+    u8 riquadro;            // il cursore sulla griglia
+    u8 pagina;              // a che punto del discorso siamo
+    u8 evoluto[(NUM_SPECIES + 7) / 8];   // chi e' gia' un'evoluzione
+    bool8 avviata;          // distingue l'avvio dal ritorno dal nome
+};
+
+// La struttura NON sta nell'heap: la schermata del nome puo' rimescolarlo, e
+// al ritorno il puntatore sarebbe spazzatura. In EWRAM sopravvive a tutto.
+static EWRAM_DATA struct Creazione sDati = {0};
+static struct Creazione *const sC = &sDati;
+
+static const u8 sNomiCorpi[N_CORPI][14] = {
+    _("BRENDAN"), _("MAY"),
+};
+static const u8 sPicCorpi[N_CORPI] = {
+    TRAINER_PIC_BRENDAN, TRAINER_PIC_MAY,
+};
+// I sei aperti stanno per primi. Gli altri si vedono ma non si scelgono:
+// e' la promessa della partita successiva, non un elenco morto.
+static const u8 sTipiScelti[N_TIPI] = {
+    TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_GHOST, TYPE_STEEL, TYPE_FAIRY,
+    TYPE_GRASS, TYPE_PSYCHIC, TYPE_DARK, TYPE_DRAGON, TYPE_FIGHTING, TYPE_FLYING,
+    TYPE_GROUND, TYPE_ROCK, TYPE_BUG, TYPE_POISON, TYPE_ICE, TYPE_NORMAL,
+};
+
+static bool32 TipoAperto(u32 i)
+{
+    // Una flag per tipo, non una sola per tutti: l'apre l'Elite di QUEL tipo.
+    return TipoSbloccato(i);
+}
+// Quattro facce note per OGNI tipo, anche per quelli ancora chiusi: vedere
+// cosa ti aspetta e' meta' del motivo per rigiocare.
+static const u16 sRiferimenti[N_TIPI][4] = {
+    {SPECIES_CHARIZARD, SPECIES_ARCANINE, SPECIES_TORCHIC,  SPECIES_CHANDELURE},
+    {SPECIES_BLASTOISE, SPECIES_GYARADOS, SPECIES_MUDKIP,   SPECIES_MILOTIC},
+    {SPECIES_PIKACHU,   SPECIES_JOLTEON,  SPECIES_MANECTRIC,SPECIES_MAGNEZONE},
+    {SPECIES_GENGAR,    SPECIES_BANETTE,  SPECIES_DUSKNOIR, SPECIES_MIMIKYU},
+    {SPECIES_STEELIX,   SPECIES_SKARMORY, SPECIES_METAGROSS,SPECIES_AGGRON},
+    {SPECIES_GARDEVOIR, SPECIES_CLEFABLE, SPECIES_TOGEKISS, SPECIES_SYLVEON},
+    {SPECIES_SCEPTILE,  SPECIES_ROSERADE, SPECIES_VENUSAUR, SPECIES_BRELOOM},
+    {SPECIES_ALAKAZAM,  SPECIES_ESPEON,   SPECIES_MEDICHAM, SPECIES_REUNICLUS},
+    {SPECIES_UMBREON,   SPECIES_ABSOL,    SPECIES_HOUNDOOM, SPECIES_HYDREIGON},
+    {SPECIES_SALAMENCE, SPECIES_DRAGONITE,SPECIES_GARCHOMP, SPECIES_ALTARIA},
+    {SPECIES_MACHAMP,   SPECIES_LUCARIO,  SPECIES_HARIYAMA, SPECIES_HITMONLEE},
+    {SPECIES_PIDGEOT,   SPECIES_SWELLOW,  SPECIES_STARAPTOR,SPECIES_NOIVERN},
+    {SPECIES_FLYGON,    SPECIES_DONPHAN,  SPECIES_EXCADRILL,SPECIES_SWAMPERT},
+    {SPECIES_GOLEM,     SPECIES_TYRANITAR,SPECIES_LUNATONE, SPECIES_RHYPERIOR},
+    {SPECIES_SCIZOR,    SPECIES_HERACROSS,SPECIES_VOLCARONA,SPECIES_BEAUTIFLY},
+    {SPECIES_CROBAT,    SPECIES_MUK,      SPECIES_NIDOKING, SPECIES_TOXICROAK},
+    {SPECIES_GLALIE,    SPECIES_WALREIN,  SPECIES_WEAVILE,  SPECIES_FROSLASS},
+    {SPECIES_SLAKING,   SPECIES_SNORLAX,  SPECIES_BLISSEY,  SPECIES_ZANGOOSE},
+};
+
+// I nomi dei tipi che ha il gioco sono in inglese. Questi sono i nostri.
+static const u8 sNomiTipi[N_TIPI][12] = {
+    _("FUOCO"), _("ACQUA"), _("ELETTRO"), _("SPETTRO"), _("ACCIAIO"), _("FOLLETTO"),
+    _("ERBA"), _("PSICO"), _("BUIO"), _("DRAGO"), _("LOTTA"), _("VOLANTE"),
+    _("TERRA"), _("ROCCIA"), _("COLEOTTERO"), _("VELENO"), _("GHIACCIO"), _("NORMALE"),
+};
+static const struct BgTemplate sBg[] = {
+    { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 0 },
+};
+
+
+#define TAG_SEGNAPOSTO 5001
+#define TAG_PRESO      5003
+static const u32 sPreso_Gfx[] = INCGFX_U32("graphics/capopalestra/preso.png", ".4bpp");
+static const u16 sPreso_Pal[] = INCGFX_U16("graphics/capopalestra/preso.png", ".gbapal");
+static const struct SpriteSheet sFogliaPreso = { sPreso_Gfx, 8 * 8 / 2, TAG_PRESO };
+static const struct SpritePalette sPalettePreso = { sPreso_Pal, TAG_PRESO };
+static const struct OamData sOamPreso = {
+    .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 0,
+};
+static const struct SpriteTemplate sModelloPreso = {
+    .tileTag = TAG_PRESO, .paletteTag = TAG_PRESO, .oam = &sOamPreso,
+    .anims = gDummySpriteAnimTable, .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+
+// LE TARGHETTE DEGLI SPRITE GRANDI — qui stava il bug delle sagome nere.
+//
+// A CreateTrainerPicSprite/CreateMonPicSprite si passa una targhetta, ma
+// l'engine NON carica la tavolozza sotto quella: la carica sotto la sua
+// (GetTrainerPicTag per gli allenatori, il numero di specie per i Pokemon) e
+// poi cerca la NOSTRA nel modello. Non trovandola, IndexOfSpritePaletteTag
+// restituisce 0xFF, che in OAM sono quattro bit: palette 15, mai caricata.
+// Da li' venivano gli allenatori neri e i Pokemon invisibili.
+//
+// Quindi si passano le targhette che usa lui, e tornano a combaciare.
+#define TARGA_ALLENATORE(pic)  GetTrainerPicTag((pic), TRUE)
+#define TARGA_MON(specie)      (specie)
+static const u32 sSegnaposto_Gfx[] = INCGFX_U32("graphics/capopalestra/segnaposto.png", ".4bpp");
+static const u16 sSegnaposto_Pal[] = INCGFX_U16("graphics/capopalestra/segnaposto.png", ".gbapal");
+static const struct SpriteSheet sFogliaSegnaposto = { sSegnaposto_Gfx, 16 * 16 / 2, TAG_SEGNAPOSTO };
+static const struct SpritePalette sPaletteSegnaposto = { sSegnaposto_Pal, TAG_SEGNAPOSTO };
+static const struct OamData sOamSegnaposto = {
+    .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0,
+};
+static void PulsaRiquadro(struct Sprite *sprite);
+static const struct SpriteTemplate sModelloSegnaposto = {
+    .tileTag = TAG_SEGNAPOSTO, .paletteTag = TAG_SEGNAPOSTO, .oam = &sOamSegnaposto,
+    .anims = gDummySpriteAnimTable, .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = PulsaRiquadro,
+};
+
+static const struct WindowTemplate sFinestre[] = {
+    [FIN_TITOLO] = { .bg = 0, .tilemapLeft = 1, .tilemapTop = 1,
+                     .width = 28, .height = 2, .paletteNum = 15, .baseBlock = 1 },
+    [FIN_NOME]   = { .bg = 0, .tilemapLeft = 1, .tilemapTop = 14,
+                     .width = 28, .height = 2, .paletteNum = 15, .baseBlock = 57 },
+    [FIN_AIUTO]  = { .bg = 0, .tilemapLeft = 1, .tilemapTop = 18,
+                     .width = 28, .height = 2, .paletteNum = 15, .baseBlock = 113 },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static const u8 sColori[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
+
+// IL CURSORE: un riquadro dorato che CIRCONDA l'icona puntata.
+//
+// La freccia sopra non funzionava: piccola, sopra un'icona che gia' si muove,
+// e in una griglia fitta l'occhio non la trovava. Un riquadro attorno si vede
+// senza cercarlo, ed e' quello che fa il gioco stesso nelle sue liste.
+#define TAG_RIQUADRO 5000
+static const u32 sRiquadro_Gfx[] = INCGFX_U32("graphics/capopalestra/riquadro.png", ".4bpp");
+static const u16 sRiquadro_Pal[] = INCGFX_U16("graphics/capopalestra/riquadro.png", ".gbapal");
+static const struct SpriteSheet sFogliaRiquadro = { sRiquadro_Gfx, 32 * 32 / 2, TAG_RIQUADRO };
+static const struct SpritePalette sPaletteRiquadro = { sRiquadro_Pal, TAG_RIQUADRO };
+static const struct OamData sOamRiquadro = {
+    .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1,
+};
+static void PulsaRiquadro(struct Sprite *sprite);
+static const struct SpriteTemplate sModelloRiquadro = {
+    .tileTag = TAG_RIQUADRO, .paletteTag = TAG_RIQUADRO, .oam = &sOamRiquadro,
+    .anims = gDummySpriteAnimTable, .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = PulsaRiquadro,
+};
+
+// e pulsa piano, cosi' si nota anche stando fermi
+static void PulsaRiquadro(struct Sprite *sprite)
+{
+    if (++sprite->data[0] > 28)
+    {
+        sprite->data[0] = 0;
+        sprite->invisible ^= 1;
+    }
+}
+
+static void CB2_Creazione(void);
+static void VBlank_Creazione(void);
+static void Task_Creazione(u8 taskId);
+static void MostraPasso(void);
+static void PuliscoSprite(void);
+
+// ---------------------------------------------------------------- utilita' --
+static void Scrivi(u8 fin, const u8 *testo, bool8 centrato)
+{
+    u32 x = centrato ? GetStringCenterAlignXOffset(FONT_NORMAL, testo, 28 * 8) : 0;
+
+    FillWindowPixelBuffer(fin, PIXEL_FILL(0));
+    AddTextPrinterParameterized3(fin, FONT_NORMAL, x, 1, sColori, TEXT_SKIP_DRAW, testo);
+    CopyWindowToVram(fin, COPYWIN_GFX);
+}
+
+static void PuliscoSprite(void)
+{
+    u32 i;
+
+    if (VALIDO(sC->grande))
+        FreeAndDestroyTrainerPicSprite(sC->grande);
+    sC->grande = NESSUNO;
+    if (sC->riquadro != SPRITE_NONE)
+    {
+        DestroySprite(&gSprites[sC->riquadro]);
+        sC->riquadro = SPRITE_NONE;
+    }
+    for (i = 0; i < PER_PAGINA; i++)
+    {
+        if (VALIDO(sC->icone[i]))
+            FreeAndDestroyMonIconSprite(&gSprites[sC->icone[i]]);
+        sC->icone[i] = SPRITE_NONE;
+        if (VALIDO(sC->bolli[i]))
+            DestroySprite(&gSprites[sC->bolli[i]]);
+        sC->bolli[i] = SPRITE_NONE;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        if (VALIDO(sC->riferimenti[i]))
+            FreeAndDestroyMonIconSprite(&gSprites[sC->riferimenti[i]]);
+        sC->riferimenti[i] = SPRITE_NONE;
+    }
+}
+
+// Chi e' gia' l'evoluzione di qualcun altro. Si costruisce una volta sola
+// scorrendo tutte le tabelle di evoluzione: farlo per ogni specie sarebbe un
+// milione di confronti.
+static void SegnaLeEvoluzioni(void)
+{
+    u32 specie, i;
+
+    memset(sC->evoluto, 0, sizeof(sC->evoluto));
+    for (specie = 1; specie < NUM_SPECIES; specie++)
+    {
+        const struct Evolution *evo;
+
+        // GetSpeciesEvolutions passa da SanitizeSpeciesId, che su una specie
+        // compilata fuori dal gioco fa scattare l'assert e la schermata blu.
+        if (!IsSpeciesEnabled(specie))
+            continue;
+        evo = GetSpeciesEvolutions(specie);
+        if (evo == NULL)
+            continue;
+        for (i = 0; evo[i].method != EVOLUTIONS_END; i++)
+        {
+            u32 t = evo[i].targetSpecies;
+
+            if (t > 0 && t < NUM_SPECIES)
+                sC->evoluto[t / 8] |= 1 << (t % 8);
+        }
+    }
+}
+
+static bool32 EUnaFormaBase(u32 specie)
+{
+    return !(sC->evoluto[specie / 8] & (1 << (specie % 8)));
+}
+
+// Solo forme base, niente leggendari, niente forme regionali o mega: sono i
+// Pokemon con cui un capopalestra comincia davvero, e cresceranno con te.
+static bool32 VaBene(u32 specie)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[specie];
+
+    if (!IsSpeciesEnabled(specie))   // specie compilate fuori dal gioco
+        return FALSE;
+    if (info->baseHP == 0)
+        return FALSE;
+    if (info->isRestrictedLegendary || info->isSubLegendary || info->isMythical
+     || info->isUltraBeast || info->isParadox || info->isTotem)
+        return FALSE;
+    if (info->isMegaEvolution || info->isPrimalReversion || info->isUltraBurst
+     || info->isGigantamax || info->isTeraForm)
+        return FALSE;
+    if (info->isAlolanForm || info->isGalarianForm || info->isHisuianForm
+     || info->isPaldeanForm)
+        return FALSE;
+    return EUnaFormaBase(specie);
+}
+
+static void RaccogliCandidati(void)
+{
+    u32 specie, t = sTipiScelti[sC->tipo];
+
+    SegnaLeEvoluzioni();
+    sC->quanti = 0;
+    for (specie = 1; specie < NUM_SPECIES && sC->quanti < MAX_CANDIDATI; specie++)
+    {
+        if (!VaBene(specie))
+            continue;
+        if (GetSpeciesType(specie, 0) != t && GetSpeciesType(specie, 1) != t)
+            continue;
+        sC->candidati[sC->quanti++] = specie;
+    }
+}
+
+// -------------------------------------------------------------- i disegni --
+// IL FUNZIONARIO DELLA LEGA — la prima faccia che vedi.
+// Prima di scegliere qualsiasi cosa bisogna sapere che mestiere si sta per
+// fare: non sei un ragazzo che parte all'avventura, sei quello che sta
+// dall'altra parte della porta.
+#define PAGINE_SALUTO 5
+static const u8 sSaluto[PAGINE_SALUTO][2][40] = {
+    {_("Lega Pokemon di Hoenn."), _("Ufficio autorizzazioni.")},
+    {_("La sua domanda e' stata accolta."), _("Le assegniamo una palestra.")},
+    {_("Non partira' per nessun viaggio."), _("Sara' la gente a venire da lei.")},
+    {_("Ogni mattina qualcuno bussera'."), _("Lei decide chi merita la medaglia.")},
+    {_("Prima pero' dobbiamo registrarla."), _("Cominciamo.")},
+};
+
+static void DisegnaSaluto(void)
+{
+    PuliscoSprite();
+    sC->grande = CreateTrainerPicSprite(TRAINER_PIC_GENTLEMAN, TRUE, 120, 64, 8,
+                                        TARGA_ALLENATORE(TRAINER_PIC_GENTLEMAN));
+    Scrivi(FIN_TITOLO, sSaluto[sC->pagina][0], TRUE);
+    Scrivi(FIN_NOME, sSaluto[sC->pagina][1], TRUE);
+    Scrivi(FIN_AIUTO, COMPOUND_STRING("{A_BUTTON} avanti"), TRUE);
+}
+
+static void DisegnaAvatar(void)
+{
+    PuliscoSprite();
+    // Slot 8: le sei palette delle icone occupano 0..5 e la freccia la 6.
+    // Caricando lo sprite grande sullo slot 0 si mangiava i colori dei Pokemon.
+    sC->grande = CreateTrainerPicSprite(sPicCorpi[sC->avatar], TRUE, 120, 72, 8,
+                                        TARGA_ALLENATORE(sPicCorpi[sC->avatar]));
+    Scrivi(FIN_TITOLO, COMPOUND_STRING("Chi vedranno entrare?"), TRUE);
+    // niente nome sotto: "BRENDAN" o "MAY" non dicono niente, il nome
+    // tuo lo scegli al passo dopo
+    FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(0));
+    CopyWindowToVram(FIN_NOME, COPYWIN_GFX);
+    Scrivi(FIN_AIUTO, COMPOUND_STRING("{DPAD_LEFTRIGHT} scegli    {A_BUTTON} conferma"), TRUE);
+}
+
+static void DisegnaTipo(void)
+{
+    u8 riga[40];
+    u32 i;
+
+    PuliscoSprite();
+    Scrivi(FIN_TITOLO, COMPOUND_STRING("Di che tipo e' la tua palestra?"), TRUE);
+    StringCopy(riga, sNomiTipi[sC->tipo]);
+    // i Pokemon si vedono sempre, aperto o chiuso che sia
+    for (i = 0; i < 4; i++)
+        sC->riferimenti[i] = CreateMonIconNoPersonality(sRiferimenti[sC->tipo][i],
+                                                        SpriteCallbackDummy,
+                                                        40 + i * 48, 80, 0);
+    if (TipoAperto(sC->tipo))
+    {
+        Scrivi(FIN_NOME, riga, TRUE);
+        Scrivi(FIN_AIUTO, COMPOUND_STRING("{DPAD_LEFTRIGHT} scegli    {A_BUTTON} conferma"), TRUE);
+    }
+    else
+    {
+        StringCopy(gStringVar1, riga);
+        StringExpandPlaceholders(gStringVar4,
+            COMPOUND_STRING("{STR_VAR_1} - chiuso"));
+        Scrivi(FIN_NOME, gStringVar4, TRUE);
+        Scrivi(FIN_AIUTO,
+               COMPOUND_STRING("Si apre finendo una partita."), TRUE);
+    }
+}
+
+static bool32 GiaPreso(u32 specie)
+{
+    u32 i;
+
+    for (i = 0; i < sC->presi; i++)
+        if (sC->squadra[i] == specie)
+            return TRUE;
+    return FALSE;
+}
+
+static void DisegnaSquadra(void)
+{
+    u8 riga[40];
+    u32 i;
+
+    PuliscoSprite();
+    for (i = 0; i < PER_PAGINA && sC->prima + i < sC->quanti; i++)
+    {
+        bool32 puntato = (sC->prima + i == sC->cursore);
+
+        u32 cx = 22 + (i % COLONNE) * 34;
+        // quello puntato sta un poco piu' in alto: si vede da lontano quale
+        // hai sotto mano
+        u32 cy = 44 + (i / COLONNE) * 34 - (puntato ? 5 : 0);
+
+        sC->icone[i] = CreateMonIconNoPersonality(sC->candidati[sC->prima + i],
+                                                  SpriteCallbackDummy, cx, cy, 0);
+        if (GiaPreso(sC->candidati[sC->prima + i]))
+            sC->bolli[i] = CreateSprite(&sModelloPreso, cx + 10, cy + 10, 0);
+    }
+    sC->grande = CreateMonPicSprite(sC->candidati[sC->cursore], FALSE, 0, TRUE,
+                                    206, 80, 9, TARGA_MON(sC->candidati[sC->cursore]));
+    // il riquadro attorno all'icona puntata
+    if (!VALIDO(sC->riquadro))
+        sC->riquadro = CreateSprite(&sModelloRiquadro, 0, 0, 0);
+    if (VALIDO(sC->riquadro))
+    {
+        u32 p = sC->cursore - sC->prima;
+
+        gSprites[sC->riquadro].x = 22 + (p % COLONNE) * 34;
+        gSprites[sC->riquadro].y = 44 + (p / COLONNE) * 34 - 5;
+        gSprites[sC->riquadro].invisible = FALSE;
+        gSprites[sC->riquadro].data[0] = 0;
+    }
+    ConvertIntToDecimalStringN(gStringVar1, sC->presi, STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gStringVar2, sC->cursore + 1, STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar3, sC->quanti, STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringCopy(riga, GetSpeciesName(sC->candidati[sC->cursore]));
+    Scrivi(FIN_TITOLO, riga, TRUE);
+    StringExpandPlaceholders(gStringVar4,
+        COMPOUND_STRING("presi {STR_VAR_1}/2   {DPAD_UPDOWN}{DPAD_LEFTRIGHT} scorri   {A_BUTTON} scegli"));
+    Scrivi(FIN_AIUTO, gStringVar4, TRUE);
+    FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(0));
+    CopyWindowToVram(FIN_NOME, COPYWIN_GFX);
+}
+
+static void MostraPasso(void)
+{
+    switch (sC->passo)
+    {
+    case PASSO_SALUTO:  DisegnaSaluto();  break;
+    case PASSO_AVATAR:  DisegnaAvatar();  break;
+    case PASSO_TIPO:    DisegnaTipo();    break;
+    case PASSO_SQUADRA: DisegnaSquadra(); break;
+    }
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+// ------------------------------------------------------------------ l'uso --
+static void Task_Creazione(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+
+    switch (sC->passo)
+    {
+    case PASSO_SALUTO:
+        if (JOY_NEW(A_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            if (++sC->pagina >= PAGINE_SALUTO)
+                sC->passo = PASSO_AVATAR;
+            MostraPasso();
+        }
+        break;
+
+    case PASSO_AVATAR:
+        if (JOY_NEW(DPAD_LEFT))
+        {
+            sC->avatar = (sC->avatar + N_CORPI - 1) % N_CORPI;
+            PlaySE(SE_SELECT); MostraPasso();
+        }
+        else if (JOY_NEW(DPAD_RIGHT))
+        {
+            sC->avatar = (sC->avatar + 1) % N_CORPI;
+            PlaySE(SE_SELECT); MostraPasso();
+        }
+        else if (JOY_NEW(A_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            if (MODO_COLLAUDO) DebugPrintf("TAPPA 1: scelto avatar %d", sC->avatar);
+            VarSet(VAR_ASPETTO, sC->avatar + 1);
+            // il genere prima del nome: e' lui a decidere la faccia che
+            // compare accanto alla tastiera
+            gSaveBlock2Ptr->playerGender = (sC->avatar == 1) ? FEMALE : MALE;
+            // Il cambio schermata NON si fa qui: si accende la dissolvenza e
+            // ci pensa PASSO_NOME al fotogramma dopo. Farlo nello stesso
+            // istante del tasto mandava tutto in crash.
+            sC->passo = PASSO_NOME;
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        }
+        break;
+
+    // Il nome sta in mezzo, e al ritorno si riprende dal TIPO: da dove
+    // ripartire lo dice VAR_ASPETTO, non la memoria di lavoro.
+    case PASSO_NOME:
+        PuliscoSprite();
+        FreeMonIconPalettes();
+        FreeAllWindowBuffers();
+        DestroyTask(taskId);
+        if (MODO_COLLAUDO) DebugPrintf("TAPPA 2: entro nella schermata del nome");
+        DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName,
+                       gSaveBlock2Ptr->playerGender, 0, 0,
+                       CB2_CreazioneCapopalestra);
+        break;
+
+    case PASSO_TIPO:
+        if (JOY_NEW(DPAD_LEFT))
+        {
+            sC->tipo = (sC->tipo + N_TIPI - 1) % N_TIPI;
+            PlaySE(SE_SELECT); MostraPasso();
+        }
+        else if (JOY_NEW(DPAD_RIGHT))
+        {
+            sC->tipo = (sC->tipo + 1) % N_TIPI;
+            PlaySE(SE_SELECT); MostraPasso();
+        }
+        else if (JOY_NEW(A_BUTTON))
+        {
+            if (!TipoAperto(sC->tipo))
+            {
+                PlaySE(SE_FAILURE);
+                break;
+            }
+            PlaySE(SE_SELECT);
+            VarSet(VAR_TIPO, sC->tipo + 1);
+            RaccogliCandidati();
+            sC->cursore = 0;
+            sC->prima = 0;
+            sC->presi = 0;
+            sC->passo = PASSO_SQUADRA;
+            MostraPasso();
+        }
+        break;
+
+    case PASSO_SQUADRA:
+    {
+        s32 passo = 0;
+
+        if (JOY_NEW(DPAD_LEFT))       passo = -1;
+        else if (JOY_NEW(DPAD_RIGHT)) passo = 1;
+        else if (JOY_NEW(DPAD_UP))    passo = -COLONNE;
+        else if (JOY_NEW(DPAD_DOWN))  passo = COLONNE;
+
+        if (passo != 0 && sC->quanti != 0)
+        {
+            s32 dove = (s32)sC->cursore + passo;
+
+            if (dove < 0)
+                dove = 0;
+            if (dove >= (s32)sC->quanti)
+                dove = sC->quanti - 1;
+            sC->cursore = dove;
+            if (sC->cursore < sC->prima)
+                sC->prima = (sC->cursore / COLONNE) * COLONNE;
+            else if (sC->cursore >= sC->prima + PER_PAGINA)
+                sC->prima = (sC->cursore / COLONNE) * COLONNE - (PER_PAGINA - COLONNE);
+            PlaySE(SE_SELECT); MostraPasso();
+        }
+        else if (JOY_NEW(A_BUTTON) && sC->quanti != 0)
+        {
+            if (GiaPreso(sC->candidati[sC->cursore]))
+            {
+                PlaySE(SE_FAILURE);
+                break;
+            }
+            PlaySE(SE_SELECT);
+            sC->squadra[sC->presi++] = sC->candidati[sC->cursore];
+            if (sC->presi >= SQUADRA_MAX)
+            {
+                u32 i;
+
+                for (i = 0; i < SQUADRA_MAX; i++)
+                    ScriptGiveMon(sC->squadra[i], 5, ITEM_NONE);
+                sC->passo = PASSO_FINE;
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            }
+            else
+            {
+                MostraPasso();
+            }
+        }
+        break;
+    }
+
+    // FINE: si entra nel mondo con una chiamata nostra, senza niente di
+    // esterno in mezzo fra le scelte e la palestra.
+    case PASSO_FINE:
+        if (MODO_COLLAUDO) DebugPrintf("TAPPA 4: scelte finite, vado nel mondo");
+        PuliscoSprite();
+        FreeMonIconPalettes();
+        FreeAllWindowBuffers();
+        sC->avviata = FALSE;
+        DestroyTask(taskId);
+        SetMainCallback2(CB2_NewGameAppenaCreato);
+        break;
+    }
+}
+
+// ------------------------------------------------------------- l'ingresso --
+static void VBlank_Creazione(void)
+{
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+}
+
+static void CB2_Creazione(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    DoScheduledBgTilemapCopiesToVram();
+    UpdatePaletteFade();
+}
+
+// Chiamata prima di mandare il giocatore alla schermata del nome: lo stato
+// sta in EWRAM e sopravvive a tutto, quindi va pulito a mano.
+// La creazione e' gia' cominciata? La risposta NON puo' stare in EWRAM: fra
+// una scelta e l'altra passa la schermata del nome, e al ritorno la nostra
+// struttura risultava azzerata. VAR_ASPETTO invece sta nel salvataggio, e
+// vale zero solo prima che tu scelga la faccia.
+bool32 CreazioneInCorso(void)
+{
+    return VarGet(VAR_ASPETTO) != 0;
+}
+
+void AzzeraCreazione(void)
+{
+    if (MODO_COLLAUDO) DebugPrintf("AZZERO lo stato della creazione (da %08X)",
+                                   (u32)__builtin_return_address(0));
+    memset(sDati.evoluto, 0, sizeof(sDati.evoluto));
+    sDati.passo = PASSO_SALUTO;
+    sDati.avviata = FALSE;
+}
+
+void CB2_CreazioneCapopalestra(void)
+{
+    u32 i;
+
+    SetVBlankCallback(NULL);
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sBg, ARRAY_COUNT(sBg));
+    InitWindows(sFinestre);
+    DeactivateAllTextPrinters();
+    ClearScheduledBgCopiesToVram();
+    ScanlineEffect_Stop();
+    ResetTasks();
+    ResetSpriteData();
+    ResetPaletteFade();
+    FreeAllSpritePalettes();
+    ResetAllPicSprites();
+    LoadMonIconPalettes();
+    LoadSpriteSheet(&sFogliaRiquadro);
+    LoadSpritePalette(&sPaletteRiquadro);
+    LoadSpriteSheet(&sFogliaSegnaposto);
+    LoadSpritePalette(&sPaletteSegnaposto);
+    LoadSpriteSheet(&sFogliaPreso);
+    LoadSpritePalette(&sPalettePreso);
+
+    // Se stiamo tornando dalla schermata del nome NON si azzera niente: lo
+    // stato sta in EWRAM apposta, e ricominciare da capo era il difetto di
+    // prima. AzzeraCreazione() mette avviata a FALSE per una partita nuova.
+    // Da dove si riparte lo dice VAR_ASPETTO, non la memoria di lavoro:
+    // tornando dalla schermata del nome la struttura risulta azzerata, e
+    // fidarsene faceva ricominciare tutto da capo in cerchio, fino al crash.
+    memset(sC, 0, sizeof(*sC));
+    if (VarGet(VAR_ASPETTO) != 0)
+    {
+        sC->avatar = VarGet(VAR_ASPETTO) - 1;
+        sC->passo = PASSO_TIPO;      // la faccia e il nome sono gia' scelti
+    }
+    else
+    {
+        sC->passo = PASSO_SALUTO;
+        if (MODO_COLLAUDO)
+            sC->avatar = COLLAUDO_AVATAR;
+    }
+    sC->avviata = TRUE;
+    if (MODO_COLLAUDO) DebugPrintf("TAPPA 3: creazione, passo %d", sC->passo);
+    // gli sprite sono stati azzerati poco fa: si riparte da zero
+    sC->grande = NESSUNO;
+    sC->riquadro = SPRITE_NONE;
+    for (i = 0; i < PER_PAGINA; i++)
+    {
+        sC->icone[i] = SPRITE_NONE;
+        sC->bolli[i] = SPRITE_NONE;
+    }
+    for (i = 0; i < 4; i++)
+        sC->riferimenti[i] = SPRITE_NONE;
+
+    // il fondo: una tinta piena, che fa risaltare gli sprite senza rubare
+    // l'occhio
+    LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    gPlttBufferUnfaded[0] = RGB(6, 8, 13);
+    gPlttBufferFaded[0] = RGB(6, 8, 13);
+
+    for (i = 0; i < 3; i++)
+        PutWindowTilemap(i);
+    ShowBg(0);
+    MostraPasso();
+
+    CreateTask(Task_Creazione, 0);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    EnableInterrupts(DISPSTAT_VBLANK);
+    SetVBlankCallback(VBlank_Creazione);
+    SetMainCallback2(CB2_Creazione);
+    // BG1 NON si accende qui: lo accende MostraVedutaCitta quando ha
+    // qualcosa da mostrare. Acceso e vuoto mostrava VRAM sporca.
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+}

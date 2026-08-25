@@ -1,0 +1,525 @@
+@ GENERATO DA assets/tools/monta_palestre.py. NON SI MODIFICA A MANO:
+@ il prossimo che lancia lo strumento cancella tutto senza dirlo.
+
+@ Quello che c'e' in ogni palestra, di qualunque tipo sia.
+
+@ --- il funzionario della Lega: e' lui a spiegarti il mestiere ---
+Palestra_EventScript_Funzionario::
+	lock
+	faceplayer
+@ prima di tutto: e' arrivato l'invito al torneo?
+	goto_if_eq VAR_TORNEO, 1, Palestra_EventScript_OffriTorneo
+	specialvar VAR_RESULT, TempoDelTorneo
+	goto_if_ne VAR_RESULT, 0, Palestra_EventScript_Invito
+	msgbox Palestra_Text_ChiudereOggi, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Palestra_EventScript_ChiudiGiornata
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_FAMA
+	buffernumberstring 2, VAR_RISPETTO
+	msgbox Palestra_Text_Rapporto, MSGBOX_DEFAULT
+	release
+	end
+
+@ --- IL TORNEO: l'invito, e la partenza ---
+Palestra_EventScript_Invito::
+	setvar VAR_TORNEO, 1
+	msgbox Palestra_Text_Invito, MSGBOX_DEFAULT
+	release
+	end
+
+Palestra_EventScript_OffriTorneo::
+	msgbox Palestra_Text_Andiamo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_ForseDopo
+	closemessage
+	special SorteggiaTorneo
+	special AvversarioDelTurno
+	warp MAP_SALA_TORNEO, 4, 6
+	waitstate
+	end
+
+Palestra_EventScript_ForseDopo::
+	msgbox Palestra_Text_ForseDopo, MSGBOX_DEFAULT
+	release
+	end
+
+@ --- il maestro: si rifanno le mosse ---
+Palestra_EventScript_Maestro::
+	lock
+	faceplayer
+	msgbox Palestra_Text_Maestro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_Basta
+Palestra_EventScript_ScegliMon::
+	msgbox Palestra_Text_QualeMon, MSGBOX_DEFAULT
+	special ChooseMonForMoveRelearner
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Palestra_EventScript_Basta
+	goto_if_eq VAR_0x8005, 0, Palestra_EventScript_NienteMosse
+	msgbox Palestra_Text_QualeMossa, MSGBOX_DEFAULT
+	special TeachMoveRelearnerMove
+	waitstate
+	goto_if_eq VAR_0x8004, 0, Palestra_EventScript_ScegliMon
+	release
+	end
+
+Palestra_EventScript_NienteMosse::
+	msgbox Palestra_Text_NienteMosse, MSGBOX_DEFAULT
+	release
+	end
+
+Palestra_EventScript_Basta::
+	release
+	end
+
+@ --- IL PREMIO: a ogni vittoria si sceglie ---
+@ La scelta si GUARDA, non si legge: ci pensa una schermata sua
+@ (src/premio.c). Qui restano solo le parole prima e dopo.
+Palestra_EventScript_Premio::
+	special ApriSchermataPremio
+	waitstate
+	playfanfare MUS_OBTAIN_ITEM
+	goto_if_eq VAR_RESULT, 1, Palestra_EventScript_PresoStrumento
+	goto_if_eq VAR_0x8005, TRUE, Palestra_EventScript_PremioCromatico
+	msgbox Palestra_Text_PresoMon, MSGBOX_DEFAULT
+	goto Palestra_EventScript_ForseSquadraPiena
+
+Palestra_EventScript_PremioCromatico::
+	msgbox Palestra_Text_PresoCromatico, MSGBOX_DEFAULT
+
+@ SQUADRA PIENA: si sceglie chi lasciare andare.
+@ Il settimo veniva scritto sopra al primo della squadra, senza
+@ chiedere e senza dirlo: te ne accorgevi molto dopo, cercando
+@ qualcuno che non c'era piu'.
+Palestra_EventScript_ForseSquadraPiena::
+	goto_if_eq VAR_0x8007, 0, Palestra_EventScript_PremioFine
+	waitfanfare
+	closemessage
+	msgbox Palestra_Text_SquadraPiena, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_LoLasci
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Palestra_EventScript_LoLasci
+	special SostituisciConPremio
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_LoLasci
+	msgbox Palestra_Text_Scambiato, MSGBOX_DEFAULT
+	goto Palestra_EventScript_PremioFine
+
+Palestra_EventScript_LoLasci::
+	msgbox Palestra_Text_LoLasci, MSGBOX_DEFAULT
+	goto Palestra_EventScript_PremioFine
+
+@ LO STRUMENTO SI DA' SUBITO, se vuoi. Uno strumento che finisce in
+@ borsa e' uno strumento che ti dimentichi: dopo cinque lotte non
+@ ricordi piu' di averlo vinto.
+Palestra_EventScript_PresoStrumento::
+	msgbox Palestra_Text_PresoStrumento, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+@ ChoosePartyMon riscrive VAR_0x8004 col posto scelto: l'oggetto va
+@ messo al sicuro prima, o si perde per strada.
+	copyvar VAR_0x8006, VAR_0x8004
+	msgbox Palestra_Text_DarloSubito, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PremioFine
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Palestra_EventScript_PremioFine
+	special DaiStrumentoAlMon
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_PremioFine
+	msgbox Palestra_Text_Consegnato, MSGBOX_DEFAULT
+Palestra_EventScript_PremioFine::
+	waitfanfare
+	closemessage
+@ e ogni cinque vittorie la Lega ti riconosce qualcosa
+	specialvar VAR_RESULT, TempoDelPassivo
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_NientePassivo
+	special ApriSchermataPassivo
+	waitstate
+	playfanfare MUS_OBTAIN_TMHM
+	msgbox Palestra_Text_PassivoPreso, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+Palestra_EventScript_NientePassivo::
+	return
+
+@ --- come finisce una sfida ---
+@ Si arriva qui da dentro una call (la fila), quindi si TORNA:
+@ con release/end la giornata si fermerebbe al primo incontro.
+Palestra_EventScript_HaiVinto::
+	addvar VAR_RISPETTO, 2
+	addvar VAR_VITTORIE, 1
+	msgbox Palestra_Text_Vinto, MSGBOX_DEFAULT
+	closemessage
+	call Palestra_EventScript_Premio
+	return
+
+@ Perdere costa: la medaglia se la porta via e il rispetto scende.
+@ La fama pero' SALE — e' cosi' che si sparge la voce.
+Palestra_EventScript_HaiPerso::
+	addvar VAR_FAMA, 15
+	goto_if_lt VAR_RISPETTO, 10, Palestra_EventScript_RispettoAZero
+	subvar VAR_RISPETTO, 10
+	goto Palestra_EventScript_DaiMedaglia
+
+Palestra_EventScript_RispettoAZero::
+	setvar VAR_RISPETTO, 0
+
+Palestra_EventScript_DaiMedaglia::
+	playse SE_FAILURE
+	msgbox Palestra_Text_Perso, MSGBOX_DEFAULT
+	closemessage
+	return
+
+@ --- l'infermiera: fra un incontro e l'altro rimette in sesto ---
+@ Si chiama da dentro la fila, quindi torna.
+Palestra_EventScript_Infermiera::
+	msgbox Palestra_Text_Cura, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+@ SALVATAGGIO AUTOMATICO, dopo ogni incontro.
+@ L'infermiera gira una volta per lotta, vinta o persa: e' il punto
+@ giusto. Su una console portatile si spegne senza pensarci, e una
+@ giornata da cinque lotte persa per una batteria e' una giornata di
+@ troppo.
+	special SalvaLaPartita
+	msgbox Palestra_Text_Segnato, MSGBOX_DEFAULT
+	closemessage
+	return
+
+@ e ci si puo' anche parlare, fra una giornata e l'altra
+Palestra_EventScript_InfermieraParla::
+	lock
+	faceplayer
+	msgbox Palestra_Text_CuraChiesta, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_Basta
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	release
+	end
+
+@ --- chi aspetta il proprio turno ---
+Palestra_EventScript_InFila::
+	lock
+	faceplayer
+	msgbox Palestra_Text_InFila, MSGBOX_DEFAULT
+	release
+	end
+
+@ Quanti sfidanti domani: uno sempre, gli altri se sei famoso.
+@ La fila e' sempre di cinque: cinque sfide e la giornata e' finita.
+Palestra_EventScript_PreparaCoda::
+	clearflag FLAG_SFIDANTE_0
+	clearflag FLAG_SFIDANTE_1
+	clearflag FLAG_SFIDANTE_2
+	clearflag FLAG_SFIDANTE_3
+	clearflag FLAG_SFIDANTE_4
+	return
+
+@ --- il registro: a che punto sei ---
+Palestra_EventScript_Registro::
+	lockall
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_FAMA
+	buffernumberstring 2, VAR_RISPETTO
+	msgbox Palestra_Text_Registro, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ --- LA PAUSA fra un incontro e l'altro ---
+@ Come alla Torre Lotta: si tira il fiato, si mette in ordine la
+@ squadra, si salva. Restituisce 1 se vuoi continuare subito.
+Palestra_EventScript_Pausa::
+	msgbox Palestra_Text_Pausa, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Palestra_EventScript_PausaAvanti
+	msgbox Palestra_Text_TiFermi, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PausaSenzaSalvare
+	call Common_EventScript_SaveGame
+Palestra_EventScript_PausaSenzaSalvare::
+	msgbox Palestra_Text_QuandoVuoi, MSGBOX_DEFAULT
+	closemessage
+@ La fila resta dov'e': quando riprendi posto ricomincia da qui.
+	setvar VAR_FASE, 0
+	setvar VAR_RESULT, 0
+	return
+
+Palestra_EventScript_PausaAvanti::
+	closemessage
+	setvar VAR_RESULT, 1
+	return
+
+@ --- la giornata si chiude da sola quando la fila e' finita ---
+@ Cinque sfide e basta: non c'e' niente da decidere, e non ha senso
+@ farti attraversare la sala per dirlo al funzionario.
+Palestra_EventScript_ChiudeDaSola::
+	msgbox Palestra_Text_FilaFinita, MSGBOX_DEFAULT
+	closemessage
+@ ALLA LEGA le giornate si contano: sette e la corsa e' vinta.
+@ Si conta SOLO qui, non nella chiusura a mano: chiudere a meta'
+@ vuol dire non aver affrontato nessuno.
+	specialvar VAR_RESULT, GiornataDiLega
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_GiornataNormale
+	goto_if_ge VAR_RESULT, 7, Palestra_EventScript_CorsaVinta
+	msgbox Palestra_Text_GiornataDiLega, MSGBOX_DEFAULT
+	closemessage
+Palestra_EventScript_GiornataNormale::
+	addvar VAR_GIORNO, 1
+	addvar VAR_FAMA, 1
+	call Palestra_EventScript_PreparaCoda
+	call Coda_EventScript_Prepara
+	call Coda_EventScript_RifaiFacce
+	call Common_EventScript_OutOfCenterPartyHeal
+	setvar VAR_FASE, 0
+	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
+	closemessage
+@ TI ALZI DALLA POSTAZIONE. La giornata dopo la fa partire il
+@ trigger sulla casella della postazione, e i trigger scattano solo
+@ quando ci si SALE: restandoci fermi sopra non succede niente.
+	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
+	waitmovement 0
+	return
+
+@ --- SETTE GIORNATE ALLA LEGA: la corsa e' finita, e bene ---
+Palestra_EventScript_CorsaVinta::
+	fadedefaultbgm
+	playbgm MUS_HALL_OF_FAME, 0
+	msgbox Palestra_Text_VintaUno, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Palestra_Text_VintaDue, MSGBOX_DEFAULT
+	msgbox Palestra_Text_VintaTre, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special VittoriaDellaCorsa
+	end
+
+@ --- chiudere la giornata a mano, dal funzionario ---
+Palestra_EventScript_ChiudiGiornata::
+	lockall
+	msgbox Palestra_Text_Chiudi, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_BastaTutto
+	closemessage
+	addvar VAR_GIORNO, 1
+	addvar VAR_FAMA, 1
+	call Palestra_EventScript_PreparaCoda
+	call Coda_EventScript_Prepara
+	call Coda_EventScript_RifaiFacce
+	call Common_EventScript_OutOfCenterPartyHeal
+	setvar VAR_FASE, 0
+	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
+	closemessage
+@ TI ALZI DALLA POSTAZIONE. La giornata dopo la fa partire il
+@ trigger sulla casella della postazione, e i trigger scattano solo
+@ quando ci si SALE: restandoci fermi sopra non succede niente.
+	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
+	waitmovement 0
+Palestra_EventScript_BastaTutto::
+	releaseall
+	end
+
+@ --- la soglia: si esce verso la citta' scelta ---
+Palestra_EventScript_Esci::
+	lockall
+	goto_if_eq VAR_CITTA, 0, Palestra_EventScript_Verso0
+	goto_if_eq VAR_CITTA, 1, Palestra_EventScript_Verso1
+	goto_if_eq VAR_CITTA, 2, Palestra_EventScript_Verso2
+	goto_if_eq VAR_CITTA, 3, Palestra_EventScript_Verso3
+	goto_if_eq VAR_CITTA, 4, Palestra_EventScript_Verso4
+	releaseall
+	end
+
+Palestra_EventScript_Verso0::
+	warp MAP_SLATEPORT_CITY, 10, 13
+	waitstate
+	end
+
+Palestra_EventScript_Verso1::
+	warp MAP_LILYCOVE_CITY, 39, 15
+	waitstate
+	end
+
+Palestra_EventScript_Verso2::
+	warp MAP_VERDANTURF_TOWN, 3, 8
+	waitstate
+	end
+
+Palestra_EventScript_Verso3::
+	warp MAP_FALLARBOR_TOWN, 8, 8
+	waitstate
+	end
+
+Palestra_EventScript_Verso4::
+	warp MAP_PACIFIDLOG_TOWN, 16, 14
+	waitstate
+	end
+
+Palestra_Text_Tutorial1:
+	.string "Benvenuto. Sono il funzionario\nche la Lega ti ha assegnato.\p"
+	.string "Il mestiere e' semplice da dire\ne difficile da fare: la gente viene\n"
+	.string "a sfidarti, e tu decidi chi merita\nla medaglia.$"
+
+Palestra_Text_Tutorial2:
+	.string "Ogni mattina trovi qualcuno in coda.\p"
+	.string "Quanti, dipende dalla tua FAMA.\n"
+	.string "E la fama, mi dispiace dirtelo,\nsale quando PERDI.$"
+
+Palestra_Text_Tutorial3:
+	.string "Il RISPETTO e' l'altra faccia.\p"
+	.string "Sale quando non dai la medaglia,\n"
+	.string "e serve a farti notare dalla Lega:\nle voci, gli inviti, la promozione.$"
+
+Palestra_Text_Tutorial4:
+	.string "Quindi ricordati questo.\p"
+	.string "Ti servono sfidanti per crescere,\n"
+	.string "e per averne devi perdere ogni tanto.\p"
+	.string "Un capopalestra imbattuto\nnon ha nessuno con cui allenarsi.$"
+
+Palestra_Text_Rapporto:
+	.string "Giorno {STR_VAR_1}.\p"
+	.string "Fama {STR_VAR_2}, rispetto {STR_VAR_3}.\n"
+	.string "Tenga duro.$"
+
+Palestra_Text_Maestro:
+	.string "Insegno le mosse dimenticate,\ne quelle mai imparate.\p"
+	.string "Ti serve?$"
+
+Palestra_Text_QualeMon:
+	.string "A quale?$"
+
+Palestra_Text_QualeMossa:
+	.string "Quale mossa?$"
+
+Palestra_Text_NienteMosse:
+	.string "Questo non ha niente\nda ricordare.$"
+
+Palestra_Text_Vinto:
+	.string "Non passa.\p"
+	.string "La medaglia resta tua, e in giro\nlo verranno a sapere.$"
+
+Palestra_Text_Perso:
+	.string "Ti tocca dargliela.\p"
+	.string "Se ne va con la tua medaglia, e stasera\n"
+	.string "meta' citta' sapra' che si puo' fare.$"
+
+Palestra_Text_Registro:
+	.string "REGISTRO DELLA PALESTRA\p"
+	.string "Giorno {STR_VAR_1}.\n"
+	.string "Fama {STR_VAR_2} · Rispetto {STR_VAR_3}$"
+
+Palestra_Text_Chiudi:
+	.string "La giornata e' finita.\p"
+	.string "Chiudi e vai a dormire?$"
+
+Palestra_Text_Domani:
+	.string "Domani e' un altro giorno,\ne un'altra coda.$"
+
+Palestra_Text_PremioMon:
+	.string "Un Pokemon$"
+
+Palestra_Text_PremioItem:
+	.string "Uno strumento$"
+
+Palestra_Text_PresoMon:
+	.string "E' arrivato {STR_VAR_1}.$"
+
+Palestra_Text_PresoCromatico:
+	.string "E' arrivato {STR_VAR_1}.\p"
+	.string "Ha i colori sbagliati... o giusti.\n"
+	.string "Questo qui e' nato perfetto.$"
+
+Palestra_Text_PassivoPreso:
+	.string "{STR_VAR_1}.\p"
+	.string "Da adesso e' tuo, e non te lo\ntoglie piu' nessuno.$"
+
+Palestra_Text_GiornataDiLega:
+	.string "Giornata {STR_VAR_1} di {STR_VAR_2}\nalla Lega.\p"
+	.string "Sei ancora in piedi.$"
+
+Palestra_Text_VintaUno:
+	.string "Sette giornate.\p"
+	.string "Sette volte cinque avversari che\navevano tutti un nome.\p"
+	.string "E nessuno che ti abbia buttato giu'.$"
+
+Palestra_Text_VintaDue:
+	.string "{STR_VAR_1} giorni dietro quel banco.\n{STR_VAR_2} incontri vinti.\p"
+	.string "Sei arrivato qui che non ti\nconosceva nessuno.$"
+
+Palestra_Text_VintaTre:
+	.string "La palestra resta tua.\p"
+	.string "Domani ne apre un altra, da un altra\nparte, con un altro tipo.\p"
+	.string "Quello che hai aperto tu, pero',\nresta aperto.$"
+
+Palestra_Text_Segnato:
+	.string "La Lega ha segnato l'incontro.$"
+
+Palestra_Text_SquadraPiena:
+	.string "Ma la tua squadra e' al completo.\p"
+	.string "Vuoi far posto a {STR_VAR_1}?$"
+
+Palestra_Text_Scambiato:
+	.string "{STR_VAR_2} saluta,\ne {STR_VAR_1} prende il suo posto.$"
+
+Palestra_Text_LoLasci:
+	.string "{STR_VAR_1} se ne va per la sua strada.\p"
+	.string "Capita. La squadra e' quella.$"
+
+Palestra_Text_DarloSubito:
+	.string "Lo dai subito a qualcuno?$"
+
+Palestra_Text_Consegnato:
+	.string "{STR_VAR_1} adesso tiene\n{STR_VAR_2}.$"
+
+Palestra_Text_PresoStrumento:
+	.string "Hai preso {STR_VAR_1}.$"
+
+Palestra_Text_Invito:
+	.string "Fermo. E' arrivata una cosa.\p"
+	.string "La Lega organizza un torneo fra\n"
+	.string "capipalestra, e ci vuole anche te.\p"
+	.string "Otto partecipanti, tre turni.\n"
+	.string "Chi perde e' fuori. Fuori davvero.$"
+
+Palestra_Text_Andiamo:
+	.string "Il torneo aspetta te.\p"
+	.string "Ti avverto: se perdi un turno,\n"
+	.string "la Lega ti revoca la palestra.\pAndiamo?$"
+
+Palestra_Text_ForseDopo:
+	.string "Fai con calma. Allenati.\n"
+	.string "Quando sei pronto, sono qui.$"
+
+Palestra_Text_ChiudereOggi:
+	.string "Vuole che chiuda per oggi?$"
+
+Palestra_Text_ApriPorta:
+	.string "Al tuo posto.\p"
+	.string "Fuori c'e' gente che aspetta:\napro la porta.$"
+
+Palestra_Text_FilaFinita:
+	.string "Non c'e' piu' nessuno in fila.\p"
+	.string "Per oggi hai finito.$"
+
+Palestra_Text_Pausa:
+	.string "Un altro sta gia' salendo.\p"
+	.string "Vuoi andare avanti, o ti fermi\nun attimo?$"
+
+Palestra_Text_TiFermi:
+	.string "Vuoi salvare?$"
+
+Palestra_Text_QuandoVuoi:
+	.string "Prenditi il tempo che ti serve.\p"
+	.string "Quando torni al tuo posto,\nfaccio salire il prossimo.$"
+
+Palestra_Text_Cura:
+	.string "Un attimo, che li rimetto in sesto.$"
+
+Palestra_Text_CuraChiesta:
+	.string "Sono qui per la tua squadra.\p"
+	.string "Te li curo?$"
+
+Palestra_Text_InFila:
+	.string "Aspetto il mio turno.$"
+
+
+@ un passo indietro: libera la casella della postazione
+Palestra_Mov_AlzatiDalPosto:
+	walk_down
+	step_end
+
