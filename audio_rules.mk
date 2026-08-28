@@ -34,6 +34,12 @@ $(CRY_BIN_DIR)/uncomp_%.bin: $(CRY_SUBDIR)/uncomp_%.aif
 # silenzio a meta' lotta. Gli strumenti veri del gioco ce l'hanno tutti, ma
 # la regola generica qui sotto non lo mette, ed e' per questo che ne serve
 # una a parte. Devono stare PRIMA, o vince quella generica.
+# Il tema di Justina ha un'introduzione: suona una volta sola, poi il
+# loop gira sul corpo del brano. 1752649 = campione 131.000s, il punto
+# esatto dove Ale ha fatto ricominciare il pezzo.
+$(SOUND_BIN_DIR)/direct_sound_samples/musica/vs_justina.bin: sound/direct_sound_samples/musica/vs_justina.wav
+	$(WAV2AGB) -b --loop-start 1752649 $< $@
+
 $(SOUND_BIN_DIR)/direct_sound_samples/musica/%.bin: sound/direct_sound_samples/musica/%.wav
 	$(WAV2AGB) -b --loop-start 0 $< $@
 

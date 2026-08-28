@@ -2096,7 +2096,29 @@ u32 LivelloSfidanteOggi(void)
     return livello;
 }
 
-static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, u32 bonus)
+// Ha mosse scelte a mano nella scheda? Si riconosce dal fatto che il set
+// non coincide con quello che il gioco assegnerebbe da solo a quel livello.
+// In pratica basta guardare se il primo slot e' pieno: chi e' creato dai
+// dati con mosse esplicite le ha gia' tutte, chi non ne aveva le riceve
+// dal generatore piu' sotto.
+static bool32 HaMosseScritte(struct Pokemon *mon)
+{
+    struct Pokemon copia = *mon;
+    u32 i;
+
+    // Rigenero su una COPIA e confronto: se il set scritto e' diverso da
+    // quello automatico, allora e' stato scelto a mano e va rispettato.
+    GiveMonInitialMoveset(&copia);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetMonData(mon, MON_DATA_MOVE1 + i, NULL)
+         != GetMonData(&copia, MON_DATA_MOVE1 + i, NULL))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus)
 {
     u32 i, base = 0;
 
@@ -2111,11 +2133,14 @@ static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, u32 bonus)
     {
         u32 specie = GetMonData(&party[i], MON_DATA_SPECIES, NULL);
         u32 vecchio = GetMonData(&party[i], MON_DATA_LEVEL, NULL);
-        u32 nuovo, exp;
+        s32 nuovo;
+        u32 exp;
 
         if (specie == SPECIES_NONE)
             continue;
-        nuovo = LivelloSfidanteOggi() + bonus + (vecchio - base);
+        // con segno: il bonus puo' essere negativo (gli Elite ora stanno
+        // SOTTO di te, e a decidere la lotta sono i set, non i livelli)
+        nuovo = (s32)LivelloSfidanteOggi() + bonus + (s32)vecchio - (s32)base;
         if (nuovo < 2)
             nuovo = 2;
         if (nuovo > MAX_LEVEL)
@@ -2124,14 +2149,21 @@ static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, u32 bonus)
         SetMonData(&party[i], MON_DATA_EXP, &exp);
         SetMonData(&party[i], MON_DATA_LEVEL, &nuovo);
 
-        // E LE MOSSE DEL LIVELLO NUOVO.
+        // E LE MOSSE DEL LIVELLO NUOVO — MA SOLO A CHI NON NE HA DI SUE.
         //
-        // Le squadre scritte nelle schede non elencano mosse: le sceglie il
-        // gioco, e le sceglie al livello SCRITTO — otto. Poi qui il livello
-        // saliva a quaranta e le mosse restavano quelle di un cucciolo. Chi a
-        // livello otto non impara ancora niente scendeva in campo con ZERO
-        // mosse e attaccava a testate (Scontro), che e' quello che si vedeva.
-        GiveMonInitialMoveset(&party[i]);
+        // Le squadre scritte nelle schede spesso non elencano mosse: le
+        // sceglie il gioco, e le sceglie al livello SCRITTO — otto. Poi qui
+        // il livello saliva a quaranta e le mosse restavano quelle di un
+        // cucciolo. Chi a livello otto non impara ancora niente scendeva in
+        // campo con ZERO mosse e attaccava a testate (Scontro).
+        //
+        // Gli Elite pero' le mosse ce le hanno scritte a mano, ed erano
+        // proprio quelle a sparire: rigenerarle cancellava i set costruiti
+        // (Riflesso, Staffetta, Minimizzato) e li rimandava in campo con
+        // le mosse da livello otto. Quindi ora si rigenera solo per chi
+        // non ha mosse proprie: chi ce le ha, se le tiene.
+        if (!HaMosseScritte(&party[i]))
+            GiveMonInitialMoveset(&party[i]);
         CalculateMonStats(&party[i]);
     }
 }
@@ -2169,7 +2201,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         // sbagliato in tutti e due i versi: l'asso deve essere quello fuori
         // scala che capita di rado, l'Elite un muro prevedibile che arriva
         // ogni giorno. Adesso l'Elite sta cinque sopra di te, l'asso otto.
-        u32 bonus = 0;
+        s32 bonus = 0;
 
         if (trainerNum == SFIDANTE_PRIMO + QUANTI_SFIDANTI)
             bonus = BONUS_ASSO;

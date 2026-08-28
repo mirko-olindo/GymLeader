@@ -73,14 +73,15 @@
 // Un pelo, non una montagna: devono impensierirti senza fermare la giornata.
 #define SCARTO_SFIDANTE       1
 // Gli Elite invece sono un muro: cinque sopra di te, tutti i giorni.
-#define BONUS_ELITE           5
+// NEGATIVO: gli Elite stanno SOTTO di te. A decidere e' la squadra.
+#define BONUS_ELITE          -2
 // IL TORNEO: l'invito arriva quando il tuo piu' forte tocca questo livello.
 // Qui non si gira per l'erba alta a livellare: si combatte cinque volte al
 // giorno e basta. Quindi ogni lotta deve pesare.
 // Quante volte l'esperienza normale. Adesso che gli sfidanti stanno al tuo
 // passo, ogni lotta vale sempre: non ci sono piu' le giornate contro gente
 // di dieci livelli sotto che non dava niente.
-#define ESPERIENZA_PER       6
+#define ESPERIENZA_PER       3
 
 #define LIVELLO_TORNEO      40
 #define BONUS_TORNEO         6   // quanto sono sopra di te i capipalestra

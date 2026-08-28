@@ -3101,8 +3101,10 @@ BattleScript_Pausex20::
 BattleScript_LevelUp::
 	fanfare MUS_LEVEL_UP
 	printstring STRINGID_PKMNGREWTOLV
-	setbyte sLVLBOX_STATE, 0
-	drawlvlupbox
+@ Niente scheda delle statistiche: qui si sale di livello di continuo
+@ (cinque lotte al giorno) e due pagine di numeri a ogni KO fermavano
+@ la giornata. Resta il suono e la riga "e' salito al livello X".
+@ Le statistiche si guardano dal riassunto, quando si vuole.
 	handlelearnnewmove BattleScript_LearnedNewMove, BattleScript_LearnMoveReturn, TRUE
 	goto BattleScript_AskToLearnMove
 BattleScript_TryLearnMoveLoop::
