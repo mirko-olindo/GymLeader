@@ -673,4 +673,6 @@ gSpecials::
 	def_special SalvaLaPartita
 
 	def_special TornaInPalestra, waitstate=1
+	def_special SistemaLaSquadra, waitstate=1
+	def_special ArmaLaPortaDiCasa
 

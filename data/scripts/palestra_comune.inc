@@ -242,6 +242,14 @@ Palestra_EventScript_PausaSenzaSalvare::
 
 Palestra_EventScript_PausaAvanti::
 	closemessage
+@ Prima del prossimo: la squadra si aggiusta adesso. Da qui si
+@ riordina, si danno oggetti e — dal riassunto — si cambiano le
+@ mosse, che questo gioco le fa ricordare tutte.
+	msgbox Palestra_Text_CambiSquadra, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PausaSubito
+	special SistemaLaSquadra
+	waitstate
+Palestra_EventScript_PausaSubito::
 	setvar VAR_RESULT, 1
 	return
 
@@ -317,6 +325,8 @@ Palestra_EventScript_BastaTutto::
 @ --- la soglia: si esce verso la citta' scelta ---
 Palestra_EventScript_Esci::
 	lockall
+@ Arma la porta in citta', se no da fuori non si rientra piu'.
+	special ArmaLaPortaDiCasa
 	goto_if_eq VAR_CITTA, 0, Palestra_EventScript_Verso0
 	goto_if_eq VAR_CITTA, 1, Palestra_EventScript_Verso1
 	goto_if_eq VAR_CITTA, 2, Palestra_EventScript_Verso2
@@ -495,6 +505,10 @@ Palestra_Text_ApriPorta:
 Palestra_Text_FilaFinita:
 	.string "Non c'e' piu' nessuno in fila.\p"
 	.string "Per oggi hai finito.$"
+
+Palestra_Text_CambiSquadra:
+	.string "Hai un attimo prima del prossimo.\p"
+	.string "Vuoi sistemare la squadra?$"
 
 Palestra_Text_Pausa:
 	.string "Un altro sta gia' salendo.\p"

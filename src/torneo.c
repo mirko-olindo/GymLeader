@@ -2,6 +2,8 @@
 
 #include "global.h"
 #include "config/palestra.h"
+#include "battle_setup.h"
+#include "constants/opponents.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/pokemon.h"
@@ -241,6 +243,29 @@ void TornaInPalestra(void)
     ResetInitialPlayerAvatarState();
 }
 
+// LA PORTA DI CASA.
+//
+// La palestra non ha warp propri: si entra e si esce via codice. In citta'
+// la porta e' un warp "dinamico", cioe' con la destinazione decisa a
+// runtime — ma nessuno la impostava, quindi uscendo si restava fuori per
+// sempre. Qui la si arma appena prima di uscire: da quel momento la porta
+// sa dove riportarti, e vale anche dopo aver spento e riacceso, perche'
+// il warp dinamico vive nel salvataggio.
+void ArmaLaPortaDiCasa(void)
+{
+    u32 tipo = VarGet(VAR_TIPO);
+
+    if (tipo < 1 || tipo > 6)
+        tipo = 1;
+    SetDynamicWarpWithCoords(0, sPalestreDelTipo[tipo - 1].gruppo,
+                             sPalestreDelTipo[tipo - 1].numero, WARP_ID_NONE,
+                             sPalestreDelTipo[tipo - 1].ingressoX,
+                             sPalestreDelTipo[tipo - 1].ingressoY);
+    // Come al rientro dal torneo: si entra dalla porta, non sulla
+    // postazione, se no il trigger della giornata non scatta.
+    VarSet(VAR_FASE, 0);
+}
+
 // SOLO PER PROVARE IL TORNEO. Venti giornate per arrivare alla soglia sono
 // venti giornate: qui la squadra parte gia' pronta e due tipi sono aperti,
 // cosi' Justina e Mirmo entrano nell'urna del tabellone e si vede subito se
@@ -278,7 +303,14 @@ u32 TettoSquadraAvversaria(void)
     u32 turno;
 
     if (VarGet(VAR_TORNEO) != TORNEO_IN_CORSO)
+    {
+        // Gli Elite schierano uno in piu': il muro deve sembrare un muro,
+        // e la quarta palla e' quella che non ti aspettavi.
+        if (TRAINER_BATTLE_PARAM.opponentA >= TRAINER_SFIDANTE_30
+         && TRAINER_BATTLE_PARAM.opponentA <= TRAINER_SFIDANTE_41)
+            return SQUADRA_SFIDA + 1;
         return SQUADRA_SFIDA;
+    }
 
     turno = VarGet(VAR_TORNEO_TURNO);
     if (turno >= TURNI_TORNEO)

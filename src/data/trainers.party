@@ -17393,19 +17393,38 @@ Pic: Mirmo
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 8
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Fake Out
+- Grassy Glide
+- Wood Hammer
+- U-turn
 
 Venusaur @ Venusaurite
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Sludge Bomb
+- Giga Drain
+- Sleep Powder
+- Protect
 
-Shaymin-Sky
-Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Rillaboom
+Shaymin-Sky @ Life Orb
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Air Slash
+- Energy Ball
+- Earth Power
+- Protect
 
 === TRAINER_SFIDANTE_31 ===
 Name: ODILLA
@@ -17414,19 +17433,39 @@ Pic: Psychic F
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Gardevoir
+Hatterene @ Life Orb
+Ability: Magic Bounce
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 SpA / 4 Def
+- Trick Room
+- Dazzling Gleam
+- Psychic
+- Protect
 
-Reuniclus
+Reuniclus @ Leftovers
+Ability: Magic Guard
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 SpA / 4 Def
+- Trick Room
+- Psychic
+- Focus Blast
+- Protect
 
-Hatterene
+Gardevoir @ Choice Specs
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Psychic
+- Moonblast
+- Mystical Fire
+- Trick
 
 === TRAINER_SFIDANTE_32 ===
 Name: JUSTINA
@@ -17435,19 +17474,48 @@ Pic: Justina
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction
 
-Umbreon
+Drifblim @ Mental Herb
+Ability: Unburden
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Spe / 4 SpD
+- Minimize
+- Baton Pass
+- Tailwind
+- Shadow Ball
 
-Grimmsnarl
+Umbreon @ Leftovers
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD / 4 SpA
+- Calm Mind
+- Dark Pulse
+- Reflect
+- Protect
 
-Weavile
+Greninja-Battle-Bond @ Life Orb
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Water Shuriken
+- Dark Pulse
+- Ice Beam
+- Protect
+
+Decidueye @ Focus Sash
+Level: 8
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Spirit Shackle
+- Leaf Blade
+- Sucker Punch
+- Protect
 
 === TRAINER_SFIDANTE_33 ===
 Name: DRAGO
@@ -17456,19 +17524,38 @@ Pic: Dragon Tamer
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Haxorus
+Haxorus @ Life Orb
+Ability: Mold Breaker
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Dragon Claw
+- Iron Head
+- Rock Slide
+- Protect
 
-Goodra
+Goodra @ Assault Vest
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Muddy Water
+- Dragon Pulse
+- Flamethrower
+- Sludge Bomb
 
-Dragapult
+Dragapult @ Focus Sash
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Shadow Ball
+- Dragon Pulse
+- Thunderbolt
+- Protect
 
 === TRAINER_SFIDANTE_34 ===
 Name: TITO
@@ -17477,19 +17564,40 @@ Pic: Black Belt
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Conkeldurr
+Conkeldurr @ Flame Orb
+Ability: Guts
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Mach Punch
+- Drain Punch
+- Knock Off
+- Protect
 
-Lucario
+Lucario @ Focus Sash
+Ability: Inner Focus
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Close Combat
+- Bullet Punch
+- Extreme Speed
+- Protect
 
-Falinks
+Falinks @ Life Orb
+Ability: Defiant
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- No Retreat
+- Close Combat
+- Rock Slide
+- Protect
 
 === TRAINER_SFIDANTE_35 ===
 Name: ALDA
@@ -17498,19 +17606,39 @@ Pic: Bird Keeper
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Corviknight
+Talonflame @ Life Orb
+Ability: Gale Wings
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Brave Bird
+- Flare Blitz
+- Tailwind
+- Protect
 
-Talonflame
+Corviknight @ Leftovers
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Impish Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- Brave Bird
+- Iron Head
+- Roost
+- Protect
 
-Togekiss
+Togekiss @ Sitrus Berry
+Ability: Serene Grace
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Air Slash
+- Dazzling Gleam
+- Follow Me
+- Protect
 
 === TRAINER_SFIDANTE_36 ===
 Name: GERO
@@ -17519,19 +17647,40 @@ Pic: Ruin Maniac
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Excadrill
+Excadrill @ Focus Sash
+Ability: Mold Breaker
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
 
-Mudsdale
+Mudsdale @ Leftovers
+Ability: Stamina
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Brave Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- High Horsepower
+- Body Press
+- Heavy Slam
+- Protect
 
-Garchomp
+Garchomp @ Life Orb
+Ability: Rough Skin
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
 
 === TRAINER_SFIDANTE_37 ===
 Name: PIETRO
@@ -17540,19 +17689,40 @@ Pic: Hiker
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Gigalith
+Gigalith @ Leftovers
+Ability: Sand Stream
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Sassy Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 SpD / 4 Atk
+- Rock Slide
+- Body Press
+- Wide Guard
+- Protect
 
-Tyranitar
+Coalossal @ Weakness Policy
+Ability: Flame Body
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Heat Wave
+- Rock Slide
+- Body Press
+- Protect
 
-Coalossal
+Tyranitar @ Assault Vest
+Ability: Sand Stream
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Rock Slide
+- Crunch
+- Stomping Tantrum
+- Ice Punch
 
 === TRAINER_SFIDANTE_38 ===
 Name: NINO
@@ -17561,40 +17731,91 @@ Pic: Bug Maniac
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Volcarona
+Golisopod @ Focus Sash
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 HP / 4 SpD
+- First Impression
+- Liquidation
+- Sucker Punch
+- Protect
 
-Scizor
+Scizor @ Life Orb
+Ability: Technician
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 HP / 4 SpD
+- Bullet Punch
+- Dual Wingbeat
+- U-turn
+- Protect
 
-Golisopod
+Volcarona @ Leftovers
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Quiver Dance
+- Heat Wave
+- Bug Buzz
+- Protect
 
 === TRAINER_SFIDANTE_39 ===
-Name: VELA
+Name: TOFFI
 Class: Senza Titolo
 Pic: Hex Maniac
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Toxapex
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 SpD / 4 Def
+- Spore
+- Rage Powder
+- Pollen Puff
+- Protect
 
-Salazzle
+Salazzle @ Focus Sash
+Ability: Corrosion
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Sludge Bomb
+- Flamethrower
+- Toxic
+- Protect
 
-Dragalge
+Dragalge @ Life Orb
+Ability: Adaptability
+Level: 8
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Sludge Bomb
+- Dragon Pulse
+- Hydro Pump
+- Protect
+
+Toxapex @ Black Sludge
+Ability: Regenerator
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- Scald
+- Baneful Bunker
+- Haze
+- Toxic
 
 === TRAINER_SFIDANTE_40 ===
 Name: GELA
@@ -17603,19 +17824,39 @@ Pic: Beauty
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Weavile
+Froslass @ Focus Sash
+Ability: Cursed Body
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Icy Wind
+- Shadow Ball
+- Destiny Bond
+- Protect
 
-Froslass
+Weavile @ Life Orb
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Icicle Crash
+- Knock Off
+- Ice Shard
+- Protect
 
-Baxcalibur
+Baxcalibur @ Loaded Dice
+Ability: Thermal Exchange
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Icicle Spear
+- Dragon Claw
+- Ice Shard
+- Protect
 
 === TRAINER_SFIDANTE_41 ===
 Name: NORMA
@@ -17624,19 +17865,40 @@ Pic: Lady
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Obstagoon
+Obstagoon @ Flame Orb
+Ability: Guts
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- Facade
+- Knock Off
+- Close Combat
+- Obstruct
 
-Bewear
+Bewear @ Assault Vest
+Ability: Fluffy
 Level: 8
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Drain Punch
+- Double-Edge
+- Darkest Lariat
+- Ice Punch
 
-Snorlax
+Snorlax @ Leftovers
+Ability: Thick Fat
 Level: 9
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Brave Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+- Body Slam
+- Heavy Slam
+- High Horsepower
+- Protect
 
 === TRAINER_CAPO_1 ===
 Name: ROXANNE

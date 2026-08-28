@@ -3224,76 +3224,76 @@ Coda_Text_Sconfitta28:
 	.string "Non capita spesso. Ricordamelo.$"
 
 Coda_Text_Sfida29:
-	.string "Zie', occhio che sono parecchio forte.$"
+	.string "Sento l'erba crescere sotto\nquesto pavimento.\pStrano posto per una radura.$"
 
 Coda_Text_Sconfitta29:
-	.string "Zie'. Non me l'aspettavo proprio.$"
+	.string "Cresciuto in fretta,\nquesto posto.$"
 
 Coda_Text_Sfida30:
-	.string "So gia' come va a finire.$"
+	.string "So gia' come finisce.\pMa voglio vedere se lo sai\nanche tu.$"
 
 Coda_Text_Sconfitta30:
-	.string "L'avevo previsto. Fa male lo stesso.$"
+	.string "Questo... non l'avevo visto.$"
 
 Coda_Text_Sfida31:
-	.string "Senti che pezzaccio.$"
+	.string "Harry o Potter, qual'e'\nil nome di Harry?$"
 
 Coda_Text_Sconfitta31:
-	.string "Il pezzaccio stavolta l'hai fatto tu.$"
+	.string "...era Harry il nome.\pE tu eri piu' forte.$"
 
 Coda_Text_Sfida32:
-	.string "Sono venuto da molto lontano.$"
+	.string "Non serve che parliamo.\pQuello che conta vola gia'\nsopra le nostre teste.$"
 
 Coda_Text_Sconfitta32:
-	.string "Sono venuto da molto lontano per perdere. Ne valeva la pena.$"
+	.string "Anche i draghi toccano terra,\nprima o poi.$"
 
 Coda_Text_Sfida33:
-	.string "Niente trucchi. Solo braccia.$"
+	.string "Cento flessioni prima di\ncolazione. Ogni giorno.\pE oggi tocca a te contarle.$"
 
 Coda_Text_Sconfitta33:
-	.string "Braccia buone anche le tue. Mi arrendo.$"
+	.string "Centouno, da domani.$"
 
 Coda_Text_Sfida34:
-	.string "Guarda in alto, capopalestra.$"
+	.string "Il vento di stamattina\nmi e' piaciuto.\pPortava odore di sconfitta.\nLa tua.$"
 
 Coda_Text_Sconfitta34:
-	.string "Guardavo in alto. Sono caduto.$"
+	.string "Il vento e' girato.$"
 
 Coda_Text_Sfida35:
-	.string "Sotto i piedi c'e' piu' di quanto credi.$"
+	.string "Piano coi piedi: qui sotto\nc'e' gente che dorme\nda tremila anni.$"
 
 Coda_Text_Sconfitta35:
-	.string "Sotto i piedi c'era anche questa.$"
+	.string "Va bene. Li lascio dormire.$"
 
 Coda_Text_Sfida36:
-	.string "Sono qui da prima di te.$"
+	.string "Ho scalato cose piu' dure\ndella tua palestra.\pMa da qualche parte si comincia.$"
 
 Coda_Text_Sconfitta36:
-	.string "Ero qui da prima di te. Resto comunque.$"
+	.string "Questa era piu' dura,\nlo ammetto.$"
 
 Coda_Text_Sfida37:
-	.string "Piccoli. Ma sono tanti.$"
+	.string "Shhh. Le senti anche tu?\pSei zampe. Anzi dodici.\nAnzi... lascia perdere.$"
 
 Coda_Text_Sconfitta37:
-	.string "Mi hai bruciato le ali. Ricrescono.$"
+	.string "Dodici zampe e nessuna\ne' bastata...$"
 
 Coda_Text_Sfida38:
-	.string "Ti passa. Prima o poi.$"
+	.string "Ti e' caduto\nl'anzfenzanianaiooh.$"
 
 Coda_Text_Sconfitta38:
-	.string "Il veleno agisce piano. Tu no.$"
+	.string "Tienilo pure,\nl'anzfenzanianaiooh.$"
 
 Coda_Text_Sfida39:
-	.string "Fa freddo, qui dentro? Aspetta.$"
+	.string "Che caldo insopportabile\nfate qui dentro.\pCi penso io a sistemare.$"
 
 Coda_Text_Sconfitta39:
-	.string "Si e' sciolto tutto. Che disdetta.$"
+	.string "Brrr. Qui fa freddo\nadesso.$"
 
 Coda_Text_Sfida40:
-	.string "Niente di speciale. E' il punto.$"
+	.string "Niente trucchi, niente scene.\pSolo io, te, e chi dei due\nha lavorato meglio.$"
 
 Coda_Text_Sconfitta40:
-	.string "Tipo Normale. Ci hai fatto caso, alla fine.$"
+	.string "Lavoro pulito.\nMe lo ricordero'.$"
 
 Coda_Text_Sfida41:
 	.string "Insegno a dei ragazzini. Adesso vengo a imparare io.$"
