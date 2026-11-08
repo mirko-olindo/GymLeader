@@ -1763,3 +1763,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PalestraGhiaccio/scripts.inc"
 	.include "data/maps/PalestraNormale/scripts.inc"
 	.include "data/maps/SalaTorneo/scripts.inc"
+	.include "data/scripts/voci.inc"
