@@ -79,7 +79,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_METEOR_FALLS_MAGMA_GRUNT_2",
@@ -93,7 +93,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_METEOR_FALLS_ARCHIE",
@@ -107,7 +107,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_METEOR_FALLS_TEAM_AQUA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_METEOR_FALLS_AQUA_GRUNT_1",
@@ -121,7 +121,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_METEOR_FALLS_TEAM_AQUA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_METEOR_FALLS_AQUA_GRUNT_2",
@@ -135,7 +135,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_METEOR_FALLS_TEAM_AQUA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
@@ -195,17 +195,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 14,
-      "y": 18,
-      "elevation": 4,
-      "var": "VAR_METEOR_FALLS_STATE",
-      "var_value": "0",
-      "script": "MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",

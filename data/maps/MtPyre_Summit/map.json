@@ -40,7 +40,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_OLD_LADY",
@@ -68,7 +68,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MtPyre_Summit_EventScript_Grunt1",
-      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_GRUNT_2",
@@ -82,7 +82,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MtPyre_Summit_EventScript_Grunt2",
-      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_GRUNT_3",
@@ -96,7 +96,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MtPyre_Summit_EventScript_Grunt3",
-      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_GRUNT_4",
@@ -110,7 +110,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "MtPyre_Summit_EventScript_Grunt4",
-      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_MAXIE",
@@ -124,7 +124,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE"
+      "flag": "FLAG_STORIA_TOLTA"
     }
   ],
   "warp_events": [
@@ -150,62 +150,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 7,
-      "elevation": 3,
-      "var": "VAR_MT_PYRE_STATE",
-      "var_value": "0",
-      "script": "MtPyre_Summit_EventScript_TeamAquaTrigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 7,
-      "elevation": 3,
-      "var": "VAR_MT_PYRE_STATE",
-      "var_value": "0",
-      "script": "MtPyre_Summit_EventScript_TeamAquaTrigger1"
-    },
-    {
-      "type": "trigger",
-      "x": 24,
-      "y": 7,
-      "elevation": 3,
-      "var": "VAR_MT_PYRE_STATE",
-      "var_value": "0",
-      "script": "MtPyre_Summit_EventScript_TeamAquaTrigger2"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 9,
-      "elevation": 3,
-      "var": "VAR_MT_PYRE_STATE",
-      "var_value": "2",
-      "script": "MtPyre_Summit_EventScript_ArchieMaxieTrigger0"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 9,
-      "elevation": 3,
-      "var": "VAR_MT_PYRE_STATE",
-      "var_value": "2",
-      "script": "MtPyre_Summit_EventScript_ArchieMaxieTrigger1"
-    },
-    {
-      "type": "trigger",
-      "x": 24,
-      "y": 9,
-      "elevation": 3,
-      "var": "VAR_MT_PYRE_STATE",
-      "var_value": "2",
-      "script": "MtPyre_Summit_EventScript_ArchieMaxieTrigger2"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",

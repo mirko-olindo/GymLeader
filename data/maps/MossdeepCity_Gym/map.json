@@ -25,7 +25,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_Gym_EventScript_TateAndLiza",
+      "script": "Capi_EventScript_Olivia",
       "flag": "0"
     },
     {
@@ -39,7 +39,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Preston",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
@@ -52,7 +52,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Blake",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
@@ -65,7 +65,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Maura",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
@@ -78,7 +78,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Samantha",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
@@ -91,7 +91,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Virgil",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
@@ -104,7 +104,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Hannah",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
@@ -116,7 +116,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_Gym_EventScript_GymGuide",
+      "script": "Capi_EventScript_Guida",
       "flag": "0"
     },
     {
@@ -129,7 +129,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_Gym_EventScript_TateAndLiza",
+      "script": "Capi_EventScript_Olivia",
       "flag": "0"
     },
     {
@@ -234,7 +234,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Nate",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
@@ -247,7 +247,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Sylvia",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TRICK_HOUSE_STATUE",
@@ -338,7 +338,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Clifford",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TRICK_HOUSE_STATUE",
@@ -364,7 +364,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Macey",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
@@ -377,7 +377,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Kathleen",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TRICK_HOUSE_STATUE",
@@ -429,7 +429,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MossdeepCity_Gym_EventScript_Nicholas",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TRICK_HOUSE_STATUE",

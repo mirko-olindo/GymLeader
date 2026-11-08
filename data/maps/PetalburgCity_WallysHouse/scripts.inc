@@ -4,7 +4,6 @@ PetalburgCity_WallysHouse_MapScripts::
 	.byte 0
 
 PetalburgCity_WallysHouse_OnWarp:
-	map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther
 	.2byte 0
 
 PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther::
@@ -13,7 +12,6 @@ PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther::
 	end
 
 PetalburgCity_WallysHouse_OnFrame:
-	map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_WallysHouse_EventScript_GiveHMSurf
 	.2byte 0
 
 PetalburgCity_WallysHouse_EventScript_GiveHMSurf::

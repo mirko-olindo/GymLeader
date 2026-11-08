@@ -14,7 +14,6 @@ Route112_CableCarStation_EventScript_MoveAttendantAside::
 	return
 
 Route112_CableCarStation_OnFrame:
-	map_script_2 VAR_CABLE_CAR_STATION_STATE, 2, Route112_CableCarStation_EventScript_ExitCableCar
 	.2byte 0
 
 Route112_CableCarStation_EventScript_ExitCableCar::

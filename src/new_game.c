@@ -159,6 +159,9 @@ static void WarpToTruck(void)
     // Tutta la squadra cresce a ogni incontro: qui non si gira per l'erba
     // alta a livellare, si sta in palestra a ricevere.
     FlagSet(FLAG_EXP_CONDIVISA);
+    // La storia di Smeraldo non c'e': i suoi personaggi hanno tutti questa
+    // flag (la mette togli_storia.py), e alzata vuol dire "non compare".
+    FlagSet(FLAG_STORIA_TOLTA);
     ProvaPreparaTorneo();   // banco di prova: con PROVA_TORNEO spento non fa nulla
     ProvaRiempiIlBar();     // idem, con PROVA_BAR
     // la mappa la sceglie la schermata di creazione, in base al tipo

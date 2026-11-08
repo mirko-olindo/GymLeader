@@ -26,7 +26,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PetalburgCity_Gym_EventScript_Norman",
+      "script": "Capi_EventScript_Norman",
       "flag": "FLAG_HIDE_PETALBURG_GYM_NORMAN"
     },
     {
@@ -40,7 +40,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Mary",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
@@ -53,7 +53,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Randall",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
@@ -66,7 +66,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Parker",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
@@ -79,7 +79,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Alexia",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
@@ -92,7 +92,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_George",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
@@ -105,7 +105,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Jody",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
@@ -118,7 +118,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Berke",
-      "flag": "0"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
@@ -130,7 +130,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PetalburgCity_Gym_EventScript_GymGuide",
+      "script": "Capi_EventScript_Guida",
       "flag": "FLAG_HIDE_PETALBURG_GYM_GREETER"
     },
     {
@@ -145,7 +145,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_PETALBURG_GYM_WALLY"
+      "flag": "FLAG_STORIA_TOLTA"
     },
     {
       "local_id": "LOCALID_PETALBURG_GYM_WALLYS_DAD",

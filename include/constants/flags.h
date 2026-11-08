@@ -98,8 +98,7 @@
 #define FLAG_LEGA_6 0x4C // sopravvissuto alla giornata 7 della Lega
 #define FLAG_LEGA_7 0x4D // sopravvissuto alla giornata 8 della Lega
 #define FLAG_CORSA_VINTA 0x4E // hai gia portato a casa almeno una corsa
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
-
+#define FLAG_STORIA_TOLTA 0x4F // i personaggi della storia di Smeraldo: sempre alzata
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
 #define FLAG_SET_WALL_CLOCK                      0x51

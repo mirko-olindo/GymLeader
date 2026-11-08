@@ -14,7 +14,6 @@ RustboroCity_DevonCorp_3F_EventScript_SetEmployeePos::
 	return
 
 RustboroCity_DevonCorp_3F_OnWarp:
-	map_script_2 VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast
 	.2byte 0
 
 RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast::
@@ -22,7 +21,6 @@ RustboroCity_DevonCorp_3F_EventScript_PlayerFaceEast::
 	end
 
 RustboroCity_DevonCorp_3F_OnFrame:
-	map_script_2 VAR_DEVON_CORP_3F_STATE, 0, RustboroCity_DevonCorp_3F_EventScript_MeetPresident
 	.2byte 0
 
 RustboroCity_DevonCorp_3F_EventScript_MeetPresident::

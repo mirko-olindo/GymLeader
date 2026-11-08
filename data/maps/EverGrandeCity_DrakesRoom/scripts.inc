@@ -14,7 +14,6 @@ EverGrandeCity_DrakesRoom_EventScript_PlayerTurnNorth::
 	end
 
 EverGrandeCity_DrakesRoom_OnFrame:
-	map_script_2 VAR_ELITE_4_STATE, 3, EverGrandeCity_DrakesRoom_EventScript_WalkInCloseDoor
 	.2byte 0
 
 EverGrandeCity_DrakesRoom_EventScript_WalkInCloseDoor::

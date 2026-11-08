@@ -13,7 +13,6 @@ EverGrandeCity_PhoebesRoom_EventScript_PlayerTurnNorth::
 	end
 
 EverGrandeCity_PhoebesRoom_OnFrame:
-	map_script_2 VAR_ELITE_4_STATE, 1, EverGrandeCity_PhoebesRoom_EventScript_WalkInCloseDoor
 	.2byte 0
 
 EverGrandeCity_PhoebesRoom_EventScript_WalkInCloseDoor::

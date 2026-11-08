@@ -33,7 +33,6 @@ SkyPillar_Top_EventScript_ShowRayquaza::
 	return
 
 SkyPillar_Top_OnWarp:
-	map_script_2 VAR_SKY_PILLAR_STATE, 0, SkyPillar_Top_EventScript_RayquazaFaceDown
 	.2byte 0
 
 SkyPillar_Top_EventScript_RayquazaFaceDown::

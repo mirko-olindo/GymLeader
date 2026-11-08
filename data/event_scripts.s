@@ -1739,6 +1739,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/inizio.inc"
+	.include "data/scripts/capi.inc"
 	.include "data/maps/Bar/scripts.inc"
 	.include "data/scripts/palestra_comune.inc"
 	.include "data/maps/PalestraFuoco/scripts.inc"
