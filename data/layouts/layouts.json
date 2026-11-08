@@ -9411,6 +9411,17 @@
       "border_filepath": "data/layouts/Bar/border.bin",
       "blockdata_filepath": "data/layouts/Bar/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PARCO_LOTTA",
+      "name": "ParcoLotta_Layout",
+      "width": 56,
+      "height": 72,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleFrontierOutsideWest",
+      "border_filepath": "data/layouts/ParcoLotta/border.bin",
+      "blockdata_filepath": "data/layouts/ParcoLotta/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

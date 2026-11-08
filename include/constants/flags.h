@@ -105,9 +105,8 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
-
+#define FLAG_PARCO_0 0x54 // al Parco: alzata = MIRMO non c'e'
+#define FLAG_PARCO_1 0x55 // al Parco: alzata = ODILLA non c'e'
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
 #define FLAG_BIRCH_AIDE_MET                  0x58
@@ -127,8 +126,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
-
+#define FLAG_PARCO_2 0x68 // al Parco: alzata = JUSTINA non c'e'
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
 #define FLAG_RECEIVED_HM_ROCK_SMASH          0x6B
@@ -262,8 +260,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
-
+#define FLAG_PARCO_3 0xE9 // al Parco: alzata = DRAGO non c'e'
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
 #define FLAG_RECEIVED_GLASS_ORNAMENT         0xEC
@@ -467,9 +464,8 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
-
+#define FLAG_PARCO_4 0x1AA // al Parco: alzata = TITO non c'e'
+#define FLAG_PARCO_5 0x1AB // al Parco: alzata = ALDA non c'e'
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD
 #define FLAG_SHOWN_EON_TICKET                0x1AE
@@ -517,19 +513,17 @@
 #define FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL 0x1D8
 #define FLAG_ENABLE_JUAN_MATCH_CALL          0x1D9
 
-#define FLAG_UNUSED_0x1DA                    0x1DA // Unused Flag
-
+#define FLAG_PARCO_6 0x1DA // al Parco: alzata = GERO non c'e'
 #define FLAG_SHOWN_MYSTIC_TICKET             0x1DB
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
-#define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
-#define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
-
+#define FLAG_PARCO_7 0x1DE // al Parco: alzata = PIETRO non c'e'
+#define FLAG_PARCO_8 0x1DF // al Parco: alzata = NINO non c'e'
+#define FLAG_PARCO_9 0x1E0 // al Parco: alzata = VELA non c'e'
+#define FLAG_PARCO_10 0x1E1 // al Parco: alzata = GELA non c'e'
+#define FLAG_PARCO_11 0x1E2 // al Parco: alzata = NORMA non c'e'
+#define FLAG_PARCO_12 0x1E3 // al Parco: alzata = PETRA non c'e'
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
 #define FLAG_MYSTERY_GIFT_1                  0x1E5
@@ -663,13 +657,13 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
+#define FLAG_PARCO_13 0x264 // al Parco: alzata = ROVIGO non c'e'
+#define FLAG_PARCO_14 0x265 // al Parco: alzata = MAX non c'e'
+#define FLAG_PARCO_15 0x266 // al Parco: alzata = FIAMMETTA non c'e'
+#define FLAG_PARCO_16 0x267 // al Parco: alzata = NORMAN non c'e'
+#define FLAG_PARCO_17 0x268 // al Parco: alzata = VOLANTE non c'e'
+#define FLAG_PARCO_18 0x269 // al Parco: alzata = OLIVIA non c'e'
+#define FLAG_PARCO_19 0x26A // al Parco: alzata = SPARTACO non c'e'
 #define FLAG_UNUSED_0x26B  0x26B // Unused Flag
 #define FLAG_UNUSED_0x26C  0x26C // Unused Flag
 #define FLAG_UNUSED_0x26D  0x26D // Unused Flag

@@ -648,6 +648,8 @@ gSpecials::
 	def_special ApreIlBar
 	def_special AvventoreDelPosto
 	def_special UsciDalBar, waitstate=1
+	def_special PreparaParco
+	def_special QuantiAlParco
 	def_special SegnaChiHaiBattuto
 	def_special SorteggiaGiornata
 	def_special SconfittaFatale
