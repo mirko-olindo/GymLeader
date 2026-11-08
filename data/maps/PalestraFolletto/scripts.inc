@@ -12,7 +12,7 @@ PalestraFolletto_OnTransition:
 @ le facce PRIMA che gli oggetti nascano: se no per un istante
 @ la fila e' fatta di gente sbagliata
 	call Coda_EventScript_MettoFacce
-	setdynamicwarp MAP_PALESTRA_FOLLETTO, 11, 15
+	setdynamicwarp MAP_PALESTRA_FOLLETTO, 8, 14
 	end
 
 @ Il funzionario: il rapporto e la chiusura della giornata.
@@ -164,10 +164,14 @@ PalestraFolletto_Mov_FunzionarioVieni:
 	walk_left
 	walk_left
 	walk_left
+	walk_left
+	walk_left
 	face_up
 	step_end
 
 PalestraFolletto_Mov_FunzionarioTorna:
+	walk_right
+	walk_right
 	walk_right
 	walk_right
 	walk_right
@@ -180,7 +184,7 @@ PalestraFolletto_Mov_GuardaFunzionario:
 	step_end
 
 PalestraFolletto_Mov_GuardaSfidante:
-	face_up
+	face_left
 	step_end
 
 PalestraFolletto_Mov_Sfidante0Sale:
@@ -188,9 +192,6 @@ PalestraFolletto_Mov_Sfidante0Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_right
-	walk_fast_up
-	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_left
@@ -199,14 +200,10 @@ PalestraFolletto_Mov_Sfidante0Sale:
 	walk_fast_left
 	walk_fast_up
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	face_down
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante0Scende:
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_right
@@ -217,12 +214,9 @@ PalestraFolletto_Mov_Sfidante0Scende:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	walk_fast_left
 	walk_fast_down
 	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_down
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante1Sale:
@@ -230,43 +224,33 @@ PalestraFolletto_Mov_Sfidante1Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_right
-	walk_fast_right
-	walk_fast_up
-	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
+	walk_fast_left
 	walk_fast_up
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	face_down
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante1Scende:
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	walk_fast_left
-	walk_fast_left
 	walk_fast_down
 	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_down
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante2Sale:
@@ -274,45 +258,35 @@ PalestraFolletto_Mov_Sfidante2Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_up
-	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
-	walk_fast_up
-	walk_fast_up
 	walk_fast_left
 	walk_fast_left
-	face_down
+	walk_fast_up
+	walk_fast_up
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante2Scende:
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_down
 	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_down
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante3Sale:
@@ -320,59 +294,43 @@ PalestraFolletto_Mov_Sfidante3Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_up
-	walk_fast_up
 	walk_fast_up
 	walk_fast_up
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
-	walk_fast_up
-	walk_fast_up
 	walk_fast_left
 	walk_fast_left
-	face_down
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante3Scende:
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_down
 	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_down
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante4Sale:
 	walk_fast_up
 	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
+	walk_fast_left
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
@@ -381,35 +339,31 @@ PalestraFolletto_Mov_Sfidante4Sale:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
-	walk_fast_up
-	walk_fast_up
 	walk_fast_left
 	walk_fast_left
-	face_down
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	face_right
 	step_end
 
 PalestraFolletto_Mov_Sfidante4Scende:
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_down
+	face_right
 	step_end
 

@@ -244,7 +244,7 @@ Palestra_EventScript_PausaAvanti::
 	closemessage
 @ Prima del prossimo: la squadra si aggiusta adesso. Da qui si
 @ riordina, si danno oggetti e — dal riassunto — si cambiano le
-@ mosse, che questo gioco le fa ricordare tutte.
+@ mosse, che questo gioco le fa ricordare tutte. (EiAL97)
 	msgbox Palestra_Text_CambiSquadra, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PausaSubito
 	special SistemaLaSquadra
