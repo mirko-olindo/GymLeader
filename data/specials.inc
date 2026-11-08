@@ -660,6 +660,12 @@ gSpecials::
 	def_special AttoCorrente
 
 	def_special ApriSchermataPassivo, waitstate=1
+	def_special ApriBacheca, waitstate=1
+	def_special MettiAsso
+	def_special AllenaSquadra
+	def_special ModoPremioDopoLotta
+	def_special PreparaStaff
+	def_special InfoProssimo
 	def_special TempoDelPassivo
 
 	def_special SorteggiaElite

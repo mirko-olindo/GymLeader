@@ -9,6 +9,7 @@ PalestraSpettro_OnFrame:
 
 PalestraSpettro_OnTransition:
 	setflag FLAG_NON_SVIENI
+	special PreparaStaff
 @ le facce PRIMA che gli oggetti nascano: se no per un istante
 @ la fila e' fatta di gente sbagliata
 	call Coda_EventScript_MettoFacce
@@ -26,6 +27,8 @@ PalestraSpettro_EventScript_Apertura::
 	lockall
 	call Inizio_EventScript_ApreBottega
 	setvar VAR_FASE, 1
+@ il primo giorno niente bacheca: si impara il mestiere
+	setflag FLAG_BACHECA_FATTA
 	delay 12
 	applymovement 6, PalestraSpettro_Mov_FunzionarioVieni
 	waitmovement 0
@@ -48,6 +51,10 @@ PalestraSpettro_EventScript_Ricevi::
 @ 1 = giornata in corso. La pausa lo rimette a 0, e la fila si
 @ ferma da sola invece di scorrere fino in fondo.
 	setvar VAR_FASE, 1
+@ LA BACHECA: la mattina, prima del primo. Se la carta chiude la
+@ giornata (allenamento, spedizione, voce) la fila oggi non c'e'.
+	call Palestra_EventScript_Bacheca
+	goto_if_eq VAR_RESULT, 1, PalestraSpettro_EventScript_InPausa
 	msgbox Palestra_Text_ApriPorta, MSGBOX_DEFAULT
 	call PalestraSpettro_EventScript_Fila
 	goto_if_ne VAR_FASE, 1, PalestraSpettro_EventScript_InPausa
@@ -67,6 +74,8 @@ PalestraSpettro_EventScript_Fila::
 PalestraSpettro_EventScript_Fila0::
 	goto_if_ne VAR_FASE, 1, PalestraSpettro_EventScript_Fila0Fine
 	goto_if_set FLAG_SFIDANTE_0, PalestraSpettro_EventScript_Fila0Fine
+	setvar VAR_0x8004, 0
+	call Palestra_EventScript_Spie
 	addobject 1
 	applymovement 1, PalestraSpettro_Mov_Sfidante0Sale
 	waitmovement 0
@@ -86,6 +95,8 @@ PalestraSpettro_EventScript_Fila0Fine::
 PalestraSpettro_EventScript_Fila1::
 	goto_if_ne VAR_FASE, 1, PalestraSpettro_EventScript_Fila1Fine
 	goto_if_set FLAG_SFIDANTE_1, PalestraSpettro_EventScript_Fila1Fine
+	setvar VAR_0x8004, 1
+	call Palestra_EventScript_Spie
 	addobject 2
 	applymovement 2, PalestraSpettro_Mov_Sfidante1Sale
 	waitmovement 0
@@ -105,6 +116,8 @@ PalestraSpettro_EventScript_Fila1Fine::
 PalestraSpettro_EventScript_Fila2::
 	goto_if_ne VAR_FASE, 1, PalestraSpettro_EventScript_Fila2Fine
 	goto_if_set FLAG_SFIDANTE_2, PalestraSpettro_EventScript_Fila2Fine
+	setvar VAR_0x8004, 2
+	call Palestra_EventScript_Spie
 	addobject 3
 	applymovement 3, PalestraSpettro_Mov_Sfidante2Sale
 	waitmovement 0
@@ -124,6 +137,8 @@ PalestraSpettro_EventScript_Fila2Fine::
 PalestraSpettro_EventScript_Fila3::
 	goto_if_ne VAR_FASE, 1, PalestraSpettro_EventScript_Fila3Fine
 	goto_if_set FLAG_SFIDANTE_3, PalestraSpettro_EventScript_Fila3Fine
+	setvar VAR_0x8004, 3
+	call Palestra_EventScript_Spie
 	addobject 4
 	applymovement 4, PalestraSpettro_Mov_Sfidante3Sale
 	waitmovement 0
@@ -143,6 +158,8 @@ PalestraSpettro_EventScript_Fila3Fine::
 PalestraSpettro_EventScript_Fila4::
 	goto_if_ne VAR_FASE, 1, PalestraSpettro_EventScript_Fila4Fine
 	goto_if_set FLAG_SFIDANTE_4, PalestraSpettro_EventScript_Fila4Fine
+	setvar VAR_0x8004, 4
+	call Palestra_EventScript_Spie
 	addobject 5
 	applymovement 5, PalestraSpettro_Mov_Sfidante4Sale
 	waitmovement 0
@@ -222,11 +239,11 @@ PalestraSpettro_Mov_Sfidante0Scende:
 PalestraSpettro_Mov_Sfidante1Sale:
 	walk_fast_up
 	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
 	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -243,11 +260,11 @@ PalestraSpettro_Mov_Sfidante1Scende:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
 	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
 	walk_fast_down
 	walk_fast_down
 	face_right
@@ -259,9 +276,9 @@ PalestraSpettro_Mov_Sfidante2Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
+	walk_fast_left
+	walk_fast_left
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -278,9 +295,9 @@ PalestraSpettro_Mov_Sfidante2Scende:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
+	walk_fast_right
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
@@ -295,10 +312,10 @@ PalestraSpettro_Mov_Sfidante3Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -315,10 +332,10 @@ PalestraSpettro_Mov_Sfidante3Scende:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
@@ -334,10 +351,10 @@ PalestraSpettro_Mov_Sfidante4Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
@@ -354,10 +371,10 @@ PalestraSpettro_Mov_Sfidante4Scende:
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down

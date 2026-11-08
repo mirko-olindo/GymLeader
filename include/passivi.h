@@ -25,4 +25,10 @@ const u8 *DescrizionePassivo(u32 quale);
 u32 uq4_12_BonusCapopalestra(u32 battlerAtk, u32 battlerDef);
 bool32 ProvaVampirismo(u32 battlerAtk);
 
+// lo staff: chi e', quanti sono, dove stanno, cosa ti dicono
+u32 RitrattoStaff(u32 i);
+u32 QuantoStaff(void);
+void PreparaStaff(void);
+u16 InfoProssimo(void);
+
 #endif // GUARD_PASSIVI_H

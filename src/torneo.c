@@ -228,7 +228,7 @@ void TornaInPalestra(void)
 {
     u32 tipo = VarGet(VAR_TIPO);
 
-    if (tipo < 1 || tipo > 6)
+    if (tipo < 1 || tipo > ARRAY_COUNT(sPalestreDelTipo))
         tipo = 1;
     // DALLA PORTA, non sulla postazione. La giornata la apre un trigger che
     // sta sulla postazione, e i trigger scattano quando ci si SALE: chi ci
@@ -255,7 +255,7 @@ void ArmaLaPortaDiCasa(void)
 {
     u32 tipo = VarGet(VAR_TIPO);
 
-    if (tipo < 1 || tipo > 6)
+    if (tipo < 1 || tipo > ARRAY_COUNT(sPalestreDelTipo))
         tipo = 1;
     SetDynamicWarpWithCoords(0, sPalestreDelTipo[tipo - 1].gruppo,
                              sPalestreDelTipo[tipo - 1].numero, WARP_ID_NONE,

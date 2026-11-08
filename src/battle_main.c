@@ -2158,7 +2158,11 @@ static u32 SogliaEvoluzione(const struct Evolution *evo, u32 passoPrima)
     return soglia;
 }
 
-static u32 EvolviPerLivello(u32 specie, u32 livello)
+// IL RAMO NON SI TIRA A SORTE. Stesso sfidante, stesso Pokemon nella
+// stessa posizione: stesso ramo (Eevee diventa sempre lo stesso). Serve allo
+// staff, che ti dice cosa porta il prossimo: se il ramo cambiasse a ogni
+// lotta, le informazioni sarebbero bugie.
+u32 FormaPerLivello(u32 specie, u32 livello, u32 seme)
 {
     u32 passoPrima = 0, giri;
 
@@ -2186,7 +2190,7 @@ static u32 EvolviPerLivello(u32 specie, u32 livello)
         if (quante == 0)
             break;
         // Eevee e compagnia: un allenatore diverso, un ramo diverso.
-        scelta = Random() % quante;
+        scelta = (seme * 7 + giri) % quante;
         specie = candidate[scelta];
         passoPrima = soglie[scelta];
     }
@@ -2204,7 +2208,7 @@ static void CambiaForma(struct Pokemon *mon, u32 vecchia, u32 nuova)
         SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(nuova));
 }
 
-static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus)
+static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus, u32 seme)
 {
     u32 i, base = 0;
 
@@ -2241,7 +2245,7 @@ static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus)
         // un Dusclops con l'Eviolite non va evoluto.
         if (!scritte)
         {
-            u32 forma = EvolviPerLivello(specie, nuovo);
+            u32 forma = FormaPerLivello(specie, nuovo, seme + i);
 
             if (forma != specie)
             {
@@ -2315,20 +2319,20 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         if (FlagGet(FLAG_TORNEO))
             bonus = BONUS_TORNEO;
 
-        ScalaSquadraSfidante(party, retVal, bonus);
+        ScalaSquadraSfidante(party, retVal, bonus, trainerNum);
     }
     else if (FlagGet(FLAG_TORNEO))
     {
         // al torneo si combattono i capipalestra veri, con le loro squadre:
         // i livelli pero' li riportiamo sulla tua giornata, un po' sopra
-        ScalaSquadraSfidante(party, retVal, BONUS_TORNEO);
+        ScalaSquadraSfidante(party, retVal, BONUS_TORNEO, trainerNum);
     }
     else if (trainerNum >= CAPO_PRIMO && trainerNum <= CAPO_ULTIMO)
     {
         // L'ATTO II: gli stessi capipalestra, ma a casa tua. Senza questo
         // arrivavano coi livelli scritti nei dati — quelli del gioco
         // originale — e a meta' corsa erano una passeggiata.
-        ScalaSquadraSfidante(party, retVal, BONUS_DIFESA);
+        ScalaSquadraSfidante(party, retVal, BONUS_DIFESA, trainerNum);
     }
     return retVal;
 }
@@ -6432,4 +6436,38 @@ void BattleDebug_WonBattle(void)
 {
     gBattleOutcome |= B_OUTCOME_WON;
     gBattleMainFunc = sEndTurnFuncsTable[gBattleOutcome & 0x7F];
+}
+
+// LA SQUADRA DI UNO SFIDANTE, SENZA LOTTARE.
+//
+// La costruisce come la costruirebbe la lotta (livelli, evoluzioni, mosse),
+// cosi' quello che lo staff ti riferisce e' quello che ti trovi davanti.
+// Solo il cromatico resta una sorpresa: quello si tira a sorte davvero.
+//
+// DUE TRAPPOLE, tutte e due perche' fuori dalla lotta mancano dei pezzi:
+//  · senza BATTLE_TYPE_TRAINER nei flag la squadra non si crea proprio;
+//  · gli Elite con la teracristallizzazione scrivono in gBattleStruct, che
+//    fuori dalla lotta e' NULL. Gli si presta un banco vuoto e poi si ridà.
+u32 SquadraDiProva(struct Pokemon *party, u16 trainerNum)
+{
+    u32 flagPrima = gBattleTypeFlags, quanti;
+    struct BattleStruct *structPrima = gBattleStruct;
+    struct BattleStruct *banco = NULL;
+
+    if (gBattleStruct == NULL)
+    {
+        banco = AllocZeroed(sizeof(struct BattleStruct));
+        if (banco == NULL)
+            return 0;
+        gBattleStruct = banco;
+    }
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE;
+    quanti = CreateNPCTrainerParty(party, trainerNum);
+    gBattleTypeFlags = flagPrima;
+    if (banco != NULL)
+    {
+        Free(banco);
+        gBattleStruct = structPrima;
+    }
+    return quanti;
 }

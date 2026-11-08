@@ -120,6 +120,15 @@ static const u8 sTipiScelti[N_TIPI] = {
     TYPE_GROUND, TYPE_ROCK, TYPE_BUG, TYPE_POISON, TYPE_ICE, TYPE_NORMAL,
 };
 
+// Il tipo vero (TYPE_*) di una palestra, dall'indice di VAR_TIPO (1..18).
+// Una tabella sola: premi, palestre e creazione la leggono tutti da qui.
+u32 TipoVeroDi(u32 tipoPalestra)
+{
+    if (tipoPalestra < 1 || tipoPalestra > N_TIPI)
+        tipoPalestra = 1;
+    return sTipiScelti[tipoPalestra - 1];
+}
+
 static bool32 TipoAperto(u32 i)
 {
     // Una flag per tipo, non una sola per tutti: l'apre l'Elite di QUEL tipo.

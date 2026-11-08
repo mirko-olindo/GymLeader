@@ -633,7 +633,19 @@
     "PalestraAcciaio",
     "PalestraFolletto",
     "SalaTorneo",
-    "ParcoLotta"
+    "ParcoLotta",
+    "PalestraErba",
+    "PalestraPsico",
+    "PalestraBuio",
+    "PalestraDrago",
+    "PalestraLotta",
+    "PalestraVolante",
+    "PalestraTerra",
+    "PalestraRoccia",
+    "PalestraColeottero",
+    "PalestraVeleno",
+    "PalestraGhiaccio",
+    "PalestraNormale"
   ],
   "gMapGroup_IndoorRoute104Prototype": [
     "Route104_Prototype",

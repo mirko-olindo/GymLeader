@@ -2037,7 +2037,7 @@ void CB2_NewGameAppenaCreato(void)
         // impostava niente e si finiva dove puntava il warp lasciato da
         // NewGameInitData: Littleroot, cioe' Emerald normale. Un buco che non
         // diceva niente e sembrava tutto un altro problema.
-        if (tipo < 1 || tipo > 6)
+        if (tipo < 1 || tipo > ARRAY_COUNT(sPalestreDelTipo))
             tipo = 1;
         SetWarpDestination(sPalestreDelTipo[tipo - 1].gruppo,
                            sPalestreDelTipo[tipo - 1].numero, WARP_ID_NONE,

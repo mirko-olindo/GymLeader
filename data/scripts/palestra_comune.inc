@@ -128,7 +128,11 @@ Palestra_EventScript_PresoStrumento::
 Palestra_EventScript_PremioFine::
 	waitfanfare
 	closemessage
-@ e ogni cinque vittorie la Lega ti riconosce qualcosa
+	return
+
+@ OGNI CINQUE VITTORIE si presenta qualcuno per lo staff. Solo
+@ dopo una vittoria: il premio della spedizione non conta.
+Palestra_EventScript_ForseStaff::
 	specialvar VAR_RESULT, TempoDelPassivo
 	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_NientePassivo
 	special ApriSchermataPassivo
@@ -145,10 +149,15 @@ Palestra_EventScript_NientePassivo::
 @ con release/end la giornata si fermerebbe al primo incontro.
 Palestra_EventScript_HaiVinto::
 	addvar VAR_RISPETTO, 2
+@ anche vincendo se ne parla, ma meno che perdendo
+	addvar VAR_FAMA, 2
 	addvar VAR_VITTORIE, 1
 	msgbox Palestra_Text_Vinto, MSGBOX_DEFAULT
 	closemessage
+@ era l'asso? allora il premio e' quello raro
+	special ModoPremioDopoLotta
 	call Palestra_EventScript_Premio
+	call Palestra_EventScript_ForseStaff
 	return
 
 @ Perdere costa: la medaglia se la porta via e il rispetto scende.
@@ -206,6 +215,7 @@ Palestra_EventScript_InFila::
 @ Quanti sfidanti domani: uno sempre, gli altri se sei famoso.
 @ La fila e' sempre di cinque: cinque sfide e la giornata e' finita.
 Palestra_EventScript_PreparaCoda::
+	clearflag FLAG_BACHECA_FATTA
 	clearflag FLAG_SFIDANTE_0
 	clearflag FLAG_SFIDANTE_1
 	clearflag FLAG_SFIDANTE_2
@@ -322,6 +332,120 @@ Palestra_EventScript_BastaTutto::
 	releaseall
 	end
 
+@ --- LA BACHECA ---
+@ Restituisce in VAR_RESULT 1 se la carta ha chiuso la giornata.
+Palestra_EventScript_Bacheca::
+	goto_if_set FLAG_BACHECA_FATTA, Palestra_EventScript_BachecaNo
+@ a giornata cominciata non si cambia programma
+	goto_if_set FLAG_SFIDANTE_0, Palestra_EventScript_BachecaNo
+@ alla Lega (atto III) non si sceglie: bussano e basta
+	specialvar VAR_RESULT, AttoCorrente
+	goto_if_eq VAR_RESULT, 3, Palestra_EventScript_BachecaNo
+	msgbox Palestra_Text_Bacheca, MSGBOX_DEFAULT
+	closemessage
+	special ApriBacheca
+	waitstate
+	goto_if_eq VAR_RESULT, 1, Palestra_EventScript_CartaAsso
+	goto_if_eq VAR_RESULT, 2, Palestra_EventScript_CartaAllenamento
+	goto_if_eq VAR_RESULT, 3, Palestra_EventScript_CartaSpedizione
+	goto_if_eq VAR_RESULT, 4, Palestra_EventScript_CartaVoce
+Palestra_EventScript_BachecaNo::
+	setvar VAR_RESULT, 0
+	return
+
+Palestra_EventScript_CartaAsso::
+	special MettiAsso
+	call Coda_EventScript_MettoFacce
+	call Coda_EventScript_RifaiFacce
+	msgbox Palestra_Text_CartaAsso, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_RESULT, 0
+	return
+
+Palestra_EventScript_CartaAllenamento::
+	msgbox Palestra_Text_CartaAllenamento, MSGBOX_DEFAULT
+	closemessage
+	special AllenaSquadra
+	playfanfare MUS_LEVEL_UP
+	waitfanfare
+	msgbox Palestra_Text_Allenati, MSGBOX_DEFAULT
+	closemessage
+	goto Palestra_EventScript_ChiusaPerOggi
+
+Palestra_EventScript_CartaSpedizione::
+	msgbox Palestra_Text_CartaSpedizione, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PREMIO, 1
+	call Palestra_EventScript_Premio
+	goto Palestra_EventScript_ChiusaPerOggi
+
+Palestra_EventScript_CartaVoce::
+	msgbox Palestra_Text_CartaVoce, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PREMIO, 2
+	call Palestra_EventScript_Premio
+	goto Palestra_EventScript_ChiusaPerOggi
+
+@ La palestra oggi non apre: il giorno passa senza fila.
+Palestra_EventScript_ChiusaPerOggi::
+	addvar VAR_GIORNO, 1
+	call Palestra_EventScript_PreparaCoda
+	call Coda_EventScript_Prepara
+	call Coda_EventScript_RifaiFacce
+	call Common_EventScript_OutOfCenterPartyHeal
+	setvar VAR_FASE, 0
+	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
+	waitmovement 0
+	setvar VAR_RESULT, 1
+	return
+
+@ --- LE SPIE: lo staff racconta chi sta per salire ---
+@ VAR_0x8004 = il posto in fila. Senza staff non si sa niente.
+Palestra_EventScript_Spie::
+	specialvar VAR_RESULT, InfoProssimo
+	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_SpieNo
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+Palestra_EventScript_SpieNo::
+	return
+
+Palestra_EventScript_Staff0::
+	lock
+	faceplayer
+	msgbox Palestra_Text_Staff0, MSGBOX_DEFAULT
+	release
+	end
+
+Palestra_EventScript_Staff1::
+	lock
+	faceplayer
+	msgbox Palestra_Text_Staff1, MSGBOX_DEFAULT
+	release
+	end
+
+Palestra_EventScript_Staff2::
+	lock
+	faceplayer
+	msgbox Palestra_Text_Staff2, MSGBOX_DEFAULT
+	release
+	end
+
+Palestra_EventScript_Staff3::
+	lock
+	faceplayer
+	msgbox Palestra_Text_Staff3, MSGBOX_DEFAULT
+	release
+	end
+
+Palestra_EventScript_Staff4::
+	lock
+	faceplayer
+	msgbox Palestra_Text_Staff4, MSGBOX_DEFAULT
+	release
+	end
+
 @ --- la soglia: si esce verso la citta' scelta ---
 Palestra_EventScript_Esci::
 	lockall
@@ -366,14 +490,18 @@ Palestra_Text_Tutorial1:
 	.string "a sfidarti, e tu decidi chi merita\nla medaglia.$"
 
 Palestra_Text_Tutorial2:
-	.string "Ogni mattina trovi qualcuno in coda.\p"
-	.string "Quanti, dipende dalla tua FAMA.\n"
-	.string "E la fama, mi dispiace dirtelo,\nsale quando PERDI.$"
+	.string "Ogni mattina c'e' la bacheca: decidi\n"
+	.string "cosa fare della giornata.\p"
+	.string "Chiudere, uscire, allenarsi costa\n"
+	.string "FAMA. E la fama, mi dispiace dirtelo,\p"
+	.string "sale soprattutto quando PERDI.$"
 
 Palestra_Text_Tutorial3:
 	.string "Il RISPETTO e' l'altra faccia.\p"
-	.string "Sale quando non dai la medaglia,\n"
-	.string "e serve a farti notare dalla Lega:\nle voci, gli inviti, la promozione.$"
+	.string "Sale quando non dai la medaglia.\n"
+	.string "Con piu' rispetto i premi migliorano,\p"
+	.string "e certe voci arrivano solo a chi\n"
+	.string "se l'e' guadagnato.$"
 
 Palestra_Text_Tutorial4:
 	.string "Quindi ricordati questo.\p"
@@ -435,8 +563,50 @@ Palestra_Text_PresoCromatico:
 	.string "Questo qui e' nato perfetto.$"
 
 Palestra_Text_PassivoPreso:
-	.string "{STR_VAR_1}.\p"
-	.string "Da adesso e' tuo, e non te lo\ntoglie piu' nessuno.$"
+	.string "{STR_VAR_1}\nentra nello staff.\p"
+	.string "Da domani lo trovi a bordo campo, e\n"
+	.string "ti dice chi c'e' in fila.$"
+
+Palestra_Text_Bacheca:
+	.string "Prima di aprire, la bacheca.\n"
+	.string "Cosa si fa oggi?$"
+
+Palestra_Text_CartaAsso:
+	.string "C'e' uno fuori scala, in fila.\p"
+	.string "Non si sa quale. Si sa che e' forte.$"
+
+Palestra_Text_CartaAllenamento:
+	.string "Porte chiuse. Oggi ci si allena\n"
+	.string "fra di noi, e basta.$"
+
+Palestra_Text_Allenati:
+	.string "Tutta la squadra e' salita\n"
+	.string "di tre livelli.$"
+
+Palestra_Text_CartaSpedizione:
+	.string "La palestra resta chiusa.\p"
+	.string "Fuori, nell'erba alta di Hoenn,\n"
+	.string "c'e' chi aspetta un capopalestra.$"
+
+Palestra_Text_CartaVoce:
+	.string "Se ne parla da giorni, in citta'.\p"
+	.string "Lo raccontano solo a chi si e'\n"
+	.string "fatto rispettare. Tu, per esempio.$"
+
+Palestra_Text_Staff0:
+	.string "Colpisci per primo e colpisci forte.\nIl resto e' chiacchiera.$"
+
+Palestra_Text_Staff1:
+	.string "Ne ho viste tante. Questa palestra\nregge. Tu reggi?$"
+
+Palestra_Text_Staff2:
+	.string "Ogni colpo che dai ti torna un po'.\nNon chiedermi come.$"
+
+Palestra_Text_Staff3:
+	.string "Guardo. Li guardo tutti, in fila.\nE poi ti dico.$"
+
+Palestra_Text_Staff4:
+	.string "Prima dell'alba, giro del porto.\nI tuoi Pokemon me lo chiedono.$"
 
 Palestra_Text_GiornataDiLega:
 	.string "Giornata {STR_VAR_1} di {STR_VAR_2}\nalla Lega.\p"

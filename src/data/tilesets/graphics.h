@@ -3182,3 +3182,255 @@ const u16 gTilesetPalettes_PalestraFolletto[][16] =
     INCGFX_U16("data/tilesets/secondary/palestra_folletto/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/palestra_folletto/palettes/15.pal", ".gbapal"),
 };
+
+// PalestraErba: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraErba[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_erba/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraPsico: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraPsico[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_psico/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraBuio: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraBuio[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_buio/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraDrago: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraDrago[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_drago/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraLotta: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraLotta[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_lotta/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraVolante: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraVolante[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_volante/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraTerra: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraTerra[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_terra/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraRoccia: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraRoccia[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_roccia/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraColeottero: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraColeottero[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_coleottero/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraVeleno: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraVeleno[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_veleno/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraGhiaccio: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraGhiaccio[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_ghiaccio/palettes/15.pal", ".gbapal"),
+};
+
+// PalestraNormale: le tessere del Super 4, le tavolozze del tipo (monta_sala.py)
+const u16 gTilesetPalettes_PalestraNormale[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/palestra_normale/palettes/15.pal", ".gbapal"),
+};

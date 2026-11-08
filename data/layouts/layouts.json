@@ -9422,6 +9422,138 @@
       "border_filepath": "data/layouts/ParcoLotta/border.bin",
       "blockdata_filepath": "data/layouts/ParcoLotta/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_ERBA",
+      "name": "PalestraErba_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraErba",
+      "border_filepath": "data/layouts/PalestraErba/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraErba/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_PSICO",
+      "name": "PalestraPsico_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraPsico",
+      "border_filepath": "data/layouts/PalestraPsico/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraPsico/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_BUIO",
+      "name": "PalestraBuio_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraBuio",
+      "border_filepath": "data/layouts/PalestraBuio/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraBuio/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_DRAGO",
+      "name": "PalestraDrago_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraDrago",
+      "border_filepath": "data/layouts/PalestraDrago/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraDrago/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_LOTTA",
+      "name": "PalestraLotta_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraLotta",
+      "border_filepath": "data/layouts/PalestraLotta/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraLotta/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_VOLANTE",
+      "name": "PalestraVolante_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraVolante",
+      "border_filepath": "data/layouts/PalestraVolante/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraVolante/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_TERRA",
+      "name": "PalestraTerra_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraTerra",
+      "border_filepath": "data/layouts/PalestraTerra/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraTerra/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_ROCCIA",
+      "name": "PalestraRoccia_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraRoccia",
+      "border_filepath": "data/layouts/PalestraRoccia/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraRoccia/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_COLEOTTERO",
+      "name": "PalestraColeottero_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraColeottero",
+      "border_filepath": "data/layouts/PalestraColeottero/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraColeottero/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_VELENO",
+      "name": "PalestraVeleno_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraVeleno",
+      "border_filepath": "data/layouts/PalestraVeleno/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraVeleno/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_GHIACCIO",
+      "name": "PalestraGhiaccio_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraGhiaccio",
+      "border_filepath": "data/layouts/PalestraGhiaccio/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraGhiaccio/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALESTRA_NORMALE",
+      "name": "PalestraNormale_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PalestraNormale",
+      "border_filepath": "data/layouts/PalestraNormale/border.bin",
+      "blockdata_filepath": "data/layouts/PalestraNormale/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

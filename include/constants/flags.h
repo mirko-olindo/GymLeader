@@ -664,13 +664,13 @@
 #define FLAG_PARCO_17 0x268 // al Parco: alzata = VOLANTE non c'e'
 #define FLAG_PARCO_18 0x269 // al Parco: alzata = OLIVIA non c'e'
 #define FLAG_PARCO_19 0x26A // al Parco: alzata = SPARTACO non c'e'
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
+#define FLAG_STAFF_0 0x26B // lo staff: alzata = non assunto
+#define FLAG_STAFF_1 0x26C // lo staff: alzata = non assunto
+#define FLAG_STAFF_2 0x26D // lo staff: alzata = non assunto
+#define FLAG_STAFF_3 0x26E // lo staff: alzata = non assunto
+#define FLAG_STAFF_4 0x26F // lo staff: alzata = non assunto
+#define FLAG_BACHECA_FATTA 0x270 // la bacheca di oggi e' gia' stata scelta
+#define FLAG_VOCE_SENTITA 0x271 // la voce del leggendario: una per corsa
 #define FLAG_UNUSED_0x272  0x272 // Unused Flag
 #define FLAG_UNUSED_0x273  0x273 // Unused Flag
 #define FLAG_UNUSED_0x274  0x274 // Unused Flag

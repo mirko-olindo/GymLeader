@@ -43,10 +43,15 @@
 #include "text_window.h"
 #include "trainer_pokemon_sprites.h"
 #include "window.h"
+#include "battle_setup.h"
+#include "script_pokemon_util.h"
+#include "constants/opponents.h"
+#include "constants/flags.h"
+#include "nomi_elite.h"
 
 #define SCELTE        3          // quanti Pokemon si offrono
 #define PROB_CROMATICO 10        // uno su dieci
-#define MAX_CANDIDATI 200
+#define MAX_CANDIDATI 400
 
 // CreatePicSprite non restituisce SPRITE_NONE quando fallisce: restituisce
 // 0xFFFF. Salvarlo in un u8 lo tronca, e leggere gSprites[255] esce
@@ -66,7 +71,7 @@ enum { FASE_STRADA, FASE_POKEMON, FASE_PASSIVO };
 #define FIN_AIUTO  3
 
 #define MOD_X       4            // la modale, in caselle
-#define MOD_Y       5
+#define MOD_Y       3
 #define MOD_L      22
 // PIU' ALTA DI PRIMA.
 //
@@ -74,7 +79,7 @@ enum { FASE_STRADA, FASE_POKEMON, FASE_PASSIVO };
 // y=54: si scrivevano addosso, e a schermo si leggeva un impasto. La modale
 // sta a cinque caselle dal bordo, e lo schermo ne e' alto venti: quattordici
 // ci stanno comode.
-#define MOD_A      14
+#define MOD_A      16
 // dentro la modale, in pixel relativi alla finestra. Fra una riga e l'altra
 // ci vogliono almeno trenta pixel: le icone sono alte ventiquattro e con
 // meno spazio si toccavano.
@@ -107,6 +112,11 @@ struct Premio
     u8 oggetto;
     u8 offerti[3];              // quali passivi si possono prendere
     u8 quantiOfferti;
+    u8 modo;                    // PREMIO_MODO_*, letto da VAR_PREMIO
+    u16 ritratto;               // lo staff: il ritratto di chi si presenta
+    u8 carte[3];                // la bacheca: le carte di oggi
+    u8 quanteCarte;
+    u8 iconeCarte[3];
 };
 
 static EWRAM_DATA struct Premio sDati = {0};
@@ -161,9 +171,33 @@ static const u16 sStrumenti[] = {
     ITEM_WISE_GLASSES, ITEM_SHELL_BELL, ITEM_QUICK_CLAW, ITEM_BRIGHT_POWDER,
 };
 
-// Del tipo giusto, leggendari compresi: e' un premio, non una selezione.
+// --- chi si offre ----------------------------------------------------------
+//
+// LA CURVA. Prima si pescava fra TUTTE le specie del tipo, leggendari
+// compresi, con la stessa probabilita': il giorno uno poteva uscire un
+// leggendario, il giorno trenta un Caterpie. Adesso:
+//
+//  · si offre la forma che quella specie avrebbe AL LIVELLO DI OGGI (un
+//    Charmander al 40 arriva Charizard), con lo stesso calcolo degli sfidanti;
+//  · c'e' un TETTO di forza (la somma delle statistiche base) che sale col
+//    livello, e il RISPETTO lo alza: chi si fa rispettare riceve di meglio;
+//  · e un PAVIMENTO, perche' al livello quaranta un Luvdisc non e' un premio;
+//  · i leggendari non escono qui: si guadagnano con la VOCE della bacheca.
+//
+// L'OSPITE. Una squadra di un tipo solo ha sempre le stesse debolezze, e in
+// doppio si paga. Ogni tanto uno dei tre e' di un altro tipo, scelto fra
+// quelli che coprono i tuoi punti deboli; la spedizione ne offre tre.
+
+static bool32 Leggendario(u32 specie)
+{
+    const struct SpeciesInfo *i = &gSpeciesInfo[specie];
+
+    return i->isRestrictedLegendary || i->isSubLegendary || i->isMythical
+        || i->isUltraBeast || i->isParadox;
+}
+
 // Si scartano solo le forme che da sole non esistono.
-static bool32 VaBene(u32 specie, u32 tipo)
+static bool32 Esiste(u32 specie)
 {
     const struct SpeciesInfo *info;
 
@@ -172,36 +206,179 @@ static bool32 VaBene(u32 specie, u32 tipo)
     info = &gSpeciesInfo[specie];
     if (info->baseHP == 0)
         return FALSE;
-    if (info->isMegaEvolution || info->isPrimalReversion || info->isUltraBurst
-     || info->isGigantamax || info->isTeraForm || info->isTotem)
-        return FALSE;
+    return !(info->isMegaEvolution || info->isPrimalReversion || info->isUltraBurst
+          || info->isGigantamax || info->isTeraForm || info->isTotem);
+}
+
+static bool32 DiTipo(u32 specie, u32 tipo)
+{
     return GetSpeciesType(specie, 0) == tipo || GetSpeciesType(specie, 1) == tipo;
+}
+
+static u32 Forza(u32 specie)
+{
+    const struct SpeciesInfo *i = &gSpeciesInfo[specie];
+
+    return i->baseHP + i->baseAttack + i->baseDefense
+         + i->baseSpAttack + i->baseSpDefense + i->baseSpeed;
+}
+
+static u32 Tetto(u32 extra)
+{
+    u32 rispetto = VarGet(VAR_RISPETTO);
+
+    if (rispetto > 120)
+        rispetto = 120;
+    return 330 + LivelloSfidanteOggi() * 6 + rispetto / 2 + extra;
+}
+
+// Chi copre le debolezze di ogni tipo: i tipi che battono quelli che ti
+// battono. Nell'ordine di VAR_TIPO (1..18), come la creazione.
+static const u8 sOspiti[QUANTE_PALESTRE][3] = {
+    {TYPE_GRASS,    TYPE_GRASS,    TYPE_GROUND},    // Fuoco: Acqua, Terra, Roccia
+    {TYPE_GROUND,   TYPE_FIRE,     TYPE_GROUND},    // Acqua: Erba, Elettro
+    {TYPE_WATER,    TYPE_GRASS,    TYPE_ICE},       // Elettro: Terra
+    {TYPE_DARK,     TYPE_FAIRY,    TYPE_NORMAL},    // Spettro: Spettro, Buio
+    {TYPE_WATER,    TYPE_PSYCHIC,  TYPE_FLYING},    // Acciaio: Fuoco, Lotta, Terra
+    {TYPE_GROUND,   TYPE_STEEL,    TYPE_GROUND},    // Folletto: Veleno, Acciaio
+    {TYPE_FIRE,     TYPE_FLYING,   TYPE_STEEL},     // Erba: Fuoco, Volante, Veleno, Coleottero, Ghiaccio
+    {TYPE_DARK,     TYPE_FAIRY,    TYPE_STEEL},     // Psico: Buio, Spettro, Coleottero
+    {TYPE_FIGHTING, TYPE_FAIRY,    TYPE_FIRE},      // Buio: Lotta, Folletto, Coleottero
+    {TYPE_STEEL,    TYPE_FAIRY,    TYPE_STEEL},     // Drago: Ghiaccio, Drago, Folletto
+    {TYPE_PSYCHIC,  TYPE_FLYING,   TYPE_STEEL},     // Lotta: Psico, Volante, Folletto
+    {TYPE_ELECTRIC, TYPE_STEEL,    TYPE_ROCK},      // Volante: Elettro, Ghiaccio, Roccia
+    {TYPE_GRASS,    TYPE_FIRE,     TYPE_WATER},     // Terra: Acqua, Erba, Ghiaccio
+    {TYPE_STEEL,    TYPE_GRASS,    TYPE_WATER},     // Roccia: Acqua, Erba, Lotta, Terra, Acciaio
+    {TYPE_FLYING,   TYPE_ROCK,     TYPE_WATER},     // Coleottero: Fuoco, Volante, Roccia
+    {TYPE_GROUND,   TYPE_STEEL,    TYPE_DARK},      // Veleno: Terra, Psico
+    {TYPE_WATER,    TYPE_ELECTRIC, TYPE_GRASS},     // Ghiaccio: Fuoco, Lotta, Roccia, Acciaio
+    {TYPE_PSYCHIC,  TYPE_FLYING,   TYPE_GHOST},     // Normale: Lotta
+};
+
+static u32 TipoPalestraCorrente(void)
+{
+    u32 t = VarGet(VAR_TIPO);
+
+    return (t >= 1 && t <= QUANTE_PALESTRE) ? t : 1;
+}
+
+// Riempie l'urna: le forme che si possono offrire oggi.
+//   tipi/quantiTipi  i tipi ammessi
+//   leggende         TRUE: solo leggendari (e niente tetto)
+static u32 Urna(u16 *urna, const u8 *tipi, u32 quantiTipi, bool32 leggende, u32 extra)
+{
+    u32 liv = LivelloSfidanteOggi(), tetto = Tetto(extra), quanti = 0, specie, i, j, t;
+    u32 pavimento = tetto > 200 ? tetto - 200 : 0;
+    u32 giro;
+
+    // due giri: se col pavimento restano troppo pochi, lo si toglie
+    for (giro = 0; giro < 2; giro++)
+    {
+        quanti = 0;
+        for (specie = 1; specie < NUM_SPECIES && quanti < MAX_CANDIDATI; specie++)
+        {
+            u32 forma;
+            bool32 ok = FALSE;
+
+            if (!Esiste(specie) || Leggendario(specie) != leggende)
+                continue;
+            forma = leggende ? specie : FormaPerLivello(specie, liv, specie);
+            if (!Esiste(forma))
+                continue;
+            for (t = 0; t < quantiTipi; t++)
+                if (DiTipo(forma, tipi[t]))
+                    ok = TRUE;
+            if (!ok)
+                continue;
+            if (!leggende && (Forza(forma) > tetto || (giro == 0 && Forza(forma) < pavimento)))
+                continue;
+            // la stessa forma arriva da piu' specie (Charmander e Charmeleon
+            // al 40 sono tutti e due Charizard): una volta sola
+            for (j = 0; j < quanti; j++)
+                if (urna[j] == forma)
+                    break;
+            if (j == quanti)
+                urna[quanti++] = forma;
+        }
+        if (quanti >= 6 || leggende)
+            break;
+    }
+    (void)i;
+    return quanti;
+}
+
+static u32 Pesca(const u16 *urna, u32 quanti, u32 giaPresi)
+{
+    u32 prova, j, s;
+
+    for (prova = 0; prova < 20 && quanti > 0; prova++)
+    {
+        s = urna[Random() % quanti];
+        for (j = 0; j < giaPresi; j++)
+            if (sP->specie[j] == s)
+                break;
+        if (j == giaPresi)
+            return s;
+    }
+    return quanti ? urna[Random() % quanti] : SPECIES_NONE;
 }
 
 static void Sorteggia(void)
 {
-    static const u8 sTipi[6] = {
-        TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_GHOST, TYPE_STEEL, TYPE_FAIRY,
-    };
     u16 *urna = Alloc(MAX_CANDIDATI * sizeof(u16));
-    u32 quanti = 0, specie, i, tipo;
+    u16 *ospiti = Alloc(MAX_CANDIDATI * sizeof(u16));
+    u32 palestra = TipoPalestraCorrente();
+    u8 suo = TipoVeroDi(palestra);
+    u32 nUrna = 0, nOspiti = 0, i, extra = 0;
 
-    tipo = VarGet(VAR_TIPO);
-    tipo = (tipo >= 1 && tipo <= 6) ? sTipi[tipo - 1] : TYPE_FIRE;
-
+    if (sP->modo == PREMIO_MODO_RARO)
+        extra = 80;
     if (urna != NULL)
     {
-        for (specie = 1; specie < NUM_SPECIES && quanti < MAX_CANDIDATI; specie++)
-            if (VaBene(specie, tipo))
-                urna[quanti++] = specie;
+        if (sP->modo == PREMIO_MODO_LEGGENDA)
+        {
+            nUrna = Urna(urna, &suo, 1, TRUE, 0);
+            if (nUrna < SCELTE)
+            {
+                // del tuo tipo ce ne sono pochi: la voce parla anche d'altro
+                static const u8 sTutti[] = {
+                    TYPE_NORMAL, TYPE_FIGHTING, TYPE_FLYING, TYPE_POISON, TYPE_GROUND,
+                    TYPE_ROCK, TYPE_BUG, TYPE_GHOST, TYPE_STEEL, TYPE_FIRE, TYPE_WATER,
+                    TYPE_GRASS, TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON,
+                    TYPE_DARK, TYPE_FAIRY,
+                };
+                nUrna = Urna(urna, sTutti, ARRAY_COUNT(sTutti), TRUE, 0);
+            }
+        }
+        else
+        {
+            nUrna = Urna(urna, &suo, 1, FALSE, extra);
+        }
     }
+    if (ospiti != NULL && sP->modo != PREMIO_MODO_LEGGENDA)
+        nOspiti = Urna(ospiti, sOspiti[palestra - 1], 3, FALSE, extra);
+
     for (i = 0; i < SCELTE; i++)
     {
-        sP->specie[i] = quanti ? urna[Random() % quanti] : SPECIES_BULBASAUR;
+        bool32 ospite = (sP->modo == PREMIO_MODO_OSPITI)
+                     || (i == SCELTE - 1 && sP->modo != PREMIO_MODO_LEGGENDA
+                         && (Random() % 3) == 0);
+
+        if (ospite && nOspiti > 0)
+            sP->specie[i] = Pesca(ospiti, nOspiti, i);
+        else
+            sP->specie[i] = Pesca(urna, nUrna, i);
+        if (sP->specie[i] == SPECIES_NONE)
+            sP->specie[i] = SPECIES_BULBASAUR;
         sP->cromatico[i] = (Random() % PROB_CROMATICO) == 0;
     }
+    // dopo l'asso, il primo e' cromatico di sicuro: e' il premio raro
+    if (sP->modo == PREMIO_MODO_RARO)
+        sP->cromatico[0] = TRUE;
     if (urna != NULL)
         Free(urna);
+    if (ospiti != NULL)
+        Free(ospiti);
     sP->strumento = sStrumenti[Random() % ARRAY_COUNT(sStrumenti)];
 }
 
@@ -290,6 +467,15 @@ static void Pulisci(void)
     {
         DestroySpriteAndFreeResources(&gSprites[sP->oggetto]);
         sP->oggetto = SPRITE_NONE;
+    }
+    if (VALIDO(sP->ritratto))
+        FreeAndDestroyTrainerPicSprite(sP->ritratto);
+    sP->ritratto = NESSUNO;
+    for (i = 0; i < 3; i++)
+    {
+        if (VALIDO(sP->iconeCarte[i]))
+            DestroySpriteAndFreeResources(&gSprites[sP->iconeCarte[i]]);
+        sP->iconeCarte[i] = SPRITE_NONE;
     }
 }
 
@@ -389,7 +575,12 @@ static void DisegnaPokemon(void)
     }
     MettiRiquadro(72 + sP->cursore * 48, 95);
 
-    RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("Chi ti porti dietro?"));
+    if (sP->modo == PREMIO_MODO_OSPITI)
+        RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("Chi incontri in giro per Hoenn?"));
+    else if (sP->modo == PREMIO_MODO_LEGGENDA)
+        RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("La voce era vera. Chi viene con te?"));
+    else
+        RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("Chi ti porti dietro?"));
     StringCopy(gStringVar1, GetSpeciesName(sP->specie[sP->cursore]));
     if (sP->cromatico[sP->cursore])
         StringExpandPlaceholders(riga, COMPOUND_STRING("{STR_VAR_1} - CROMATICO!"));
@@ -402,8 +593,11 @@ static void DisegnaPokemon(void)
                                STR_CONV_MODE_LEFT_ALIGN, 3);
     StringAppend(riga, gStringVar2);
     RigaCentrata(FIN_NOME, 28 * 8, 1, riga);
-    RigaCentrata(FIN_AIUTO, 28 * 8, 1,
-                 COMPOUND_STRING("{DPAD_LEFTRIGHT} guarda  {A_BUTTON} prendi  {B_BUTTON} indietro"));
+    if (sP->modo == PREMIO_MODO_OSPITI || sP->modo == PREMIO_MODO_LEGGENDA)
+        RigaCentrata(FIN_AIUTO, 28 * 8, 1, COMPOUND_STRING("{DPAD_LEFTRIGHT} guarda  {A_BUTTON} prendi"));
+    else
+        RigaCentrata(FIN_AIUTO, 28 * 8, 1,
+                     COMPOUND_STRING("{DPAD_LEFTRIGHT} guarda  {A_BUTTON} prendi  {B_BUTTON} indietro"));
     ChiudiDisegno(FALSE);
 }
 
@@ -541,7 +735,8 @@ static void Task_Premio(u8 taskId)
             Esci();
             return;
         }
-        else if (JOY_NEW(B_BUTTON))
+        else if (JOY_NEW(B_BUTTON) && sP->modo != PREMIO_MODO_OSPITI
+                                   && sP->modo != PREMIO_MODO_LEGGENDA)
         {
             PlaySE(SE_SELECT);
             sP->fase = FASE_STRADA;
@@ -615,9 +810,23 @@ void CB2_SchermataPremio(void)
     sP->oggetto = SPRITE_NONE;
     for (i = 0; i < SCELTE; i++)
         sP->icone[i] = SPRITE_NONE;
+    sP->ritratto = NESSUNO;
+    for (i = 0; i < 3; i++)
+        sP->iconeCarte[i] = SPRITE_NONE;
+    sP->modo = VarGet(VAR_PREMIO);
+    VarSet(VAR_PREMIO, PREMIO_MODO_NORMALE);
     Sorteggia();
 
-    DisegnaStrada();
+    // la spedizione e la voce non hanno strada da scegliere: e' un Pokemon
+    if (sP->modo == PREMIO_MODO_OSPITI || sP->modo == PREMIO_MODO_LEGGENDA)
+    {
+        sP->fase = FASE_POKEMON;
+        DisegnaPokemon();
+    }
+    else
+    {
+        DisegnaStrada();
+    }
 
     CreateTask(Task_Premio, 0);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
@@ -655,30 +864,41 @@ static void RaccogliPassivi(void)
     }
 }
 
+// LO STAFF SI PRESENTA. Non una lista di parole: una persona alla volta, col
+// suo ritratto in grande, il nome, cosa sa fare. Destra e sinistra per
+// vedere gli altri.
 static void DisegnaPassivo(void)
 {
-    u32 i;
+    u8 riga[48];
+    u32 chi;
 
     Pulisci();
-    SoloModale(TRUE);
-    RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_TIT,
-                 COMPOUND_STRING("La Lega ti riconosce qualcosa."));
-    for (i = 0; i < sP->quantiOfferti; i++)
+    SoloModale(FALSE);
+    if (sP->quantiOfferti == 0)
     {
-        u32 y = RIGA_UNO + i * 16;
-
-        Riga(FIN_MODALE, X_FRECCIA, y,
-             i == sP->cursore ? COMPOUND_STRING("{RIGHT_ARROW}") : COMPOUND_STRING(" "));
-        Riga(FIN_MODALE, 20, y, NomePassivo(sP->offerti[i]));
+        RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("Nessuno bussa."));
+        ChiudiDisegno(FALSE);
+        return;
     }
-    // La descrizione sotto l'ULTIMA voce, non a un'altezza fissa: con tre
-    // scelte quell'altezza cadeva sopra la terza.
-    if (sP->quantiOfferti != 0)
-        RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_UNO + sP->quantiOfferti * 16 + 2,
-                     DescrizionePassivo(sP->offerti[sP->cursore]));
-    RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_AIUTO,
-                 COMPOUND_STRING("{DPAD_UPDOWN} scegli    {A_BUTTON} prendi"));
-    ChiudiDisegno(TRUE);
+    chi = sP->offerti[sP->cursore];
+    // tavolozza 9: le 0..5 sono delle icone, e uno sprite grande li' sopra
+    // ruba i colori a tutto il resto
+    sP->ritratto = CreateTrainerPicSprite(RitrattoStaff(chi), TRUE, 120, 60, 9, TAG_RIQUADRO + 10);
+    if (VALIDO(sP->ritratto))
+        gSprites[sP->ritratto].oam.priority = 0;
+
+    StringCopy(riga, COMPOUND_STRING("Vuole lavorare con te:  "));
+    ConvertIntToDecimalStringN(gStringVar2, sP->cursore + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringAppend(riga, gStringVar2);
+    StringAppend(riga, COMPOUND_STRING("/"));
+    ConvertIntToDecimalStringN(gStringVar2, sP->quantiOfferti, STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringAppend(riga, gStringVar2);
+    RigaCentrata(FIN_TITOLO, 28 * 8, 1, riga);
+    // il nome sopra, cosa fa sotto: due righe nella fascia del nome
+    StringCopy(riga, NomePassivo(chi));
+    RigaCentrata(FIN_NOME, 28 * 8, 1, riga);
+    RigaCentrata(FIN_AIUTO, 28 * 8, 1, DescrizionePassivo(chi));
+    ChiudiDisegno(FALSE);
 }
 
 static void Task_Passivo(u8 taskId)
@@ -719,6 +939,8 @@ void CB2_SchermataPassivo(void)
     sP->riquadro = SPRITE_NONE;
     sP->ball = SPRITE_NONE;
     sP->oggetto = SPRITE_NONE;
+    sP->ritratto = NESSUNO;
+    sP->iconeCarte[0] = sP->iconeCarte[1] = sP->iconeCarte[2] = SPRITE_NONE;
     RaccogliPassivi();
     DisegnaPassivo();
 
@@ -800,4 +1022,244 @@ void SostituisciConPremio(void)
     gPlayerParty[posto] = sInAttesa;
     CalculatePlayerPartyCount();
     gSpecialVar_Result = TRUE;
+}
+
+// ============================================================ LA BACHECA ====
+//
+// Ogni mattina, prima di aprire, la bacheca della palestra: tre carte, e
+// una la scegli. E' qui che FAMA e RISPETTO diventano scelte:
+//
+//  · la FAMA si spende. Chiudere per allenarsi, uscire in spedizione,
+//    seguire una voce: costano, perche' la palestra chiusa non incassa.
+//    E la fama sale soprattutto PERDENDO — il morso del gioco.
+//  · il RISPETTO apre. La voce di un leggendario arriva solo a chi se lo
+//    merita; e piu' rispetto hai, piu' forti sono i premi (vedi Tetto).
+//  · l'ASSO in fila esce piu' spesso se sei famoso: fuori scala, ma il
+//    premio dopo e' raro.
+
+#define RISPETTO_PER_VOCE 60
+
+struct Carta { const u8 *nome; const u8 *cosa; u16 icona; u8 costo; };
+static const struct Carta sCarte[QUANTE_CARTE] = {
+    [CARTA_PIENA]       = { COMPOUND_STRING("GIORNATA PIENA"),
+                            COMPOUND_STRING("Cinque in fila, premi normali."), ITEM_POKE_BALL, 0 },
+    [CARTA_ASSO]        = { COMPOUND_STRING("L'ASSO IN FILA"),
+                            COMPOUND_STRING("Uno fuori scala. Premio raro."), ITEM_ULTRA_BALL, 0 },
+    [CARTA_ALLENAMENTO] = { COMPOUND_STRING("PORTE CHIUSE"),
+                            COMPOUND_STRING("Ci si allena: tutti +3 livelli."), ITEM_PROTEIN, 10 },
+    [CARTA_SPEDIZIONE]  = { COMPOUND_STRING("SPEDIZIONE"),
+                            COMPOUND_STRING("Fuori in Hoenn: un altro tipo."), ITEM_TOWN_MAP, 20 },
+    [CARTA_VOCE]        = { COMPOUND_STRING("LA VOCE"),
+                            COMPOUND_STRING("Si parla di un leggendario."), ITEM_MYSTIC_TICKET, 30 },
+};
+
+#define RIGA_CARTA(i)  (22 + (i) * 28)
+#define RIGA_COSA      102
+#define RIGA_TASTI     116
+
+static void RaccogliCarte(void)
+{
+    u8 possibili[4];
+    u32 n = 0, fama = VarGet(VAR_FAMA), asso;
+
+    asso = 20 + fama * 50 / FAMA_PER_ASSO;
+    if (asso > 80)
+        asso = 80;
+    // la voce, quando c'e', non la si nasconde: e' rara di suo
+    if (VarGet(VAR_RISPETTO) >= RISPETTO_PER_VOCE && !FlagGet(FLAG_VOCE_SENTITA))
+        possibili[n++] = CARTA_VOCE;
+    if ((Random() % 100) < asso)
+        possibili[n++] = CARTA_ASSO;
+    possibili[n++] = CARTA_ALLENAMENTO;
+    possibili[n++] = CARTA_SPEDIZIONE;
+
+    sP->carte[0] = CARTA_PIENA;
+    sP->quanteCarte = 1;
+    if (n > 0 && possibili[0] == CARTA_VOCE)
+    {
+        sP->carte[sP->quanteCarte++] = CARTA_VOCE;
+        possibili[0] = possibili[--n];
+    }
+    while (sP->quanteCarte < 3 && n > 0)
+    {
+        u32 k = Random() % n;
+
+        sP->carte[sP->quanteCarte++] = possibili[k];
+        possibili[k] = possibili[--n];
+    }
+}
+
+static void DisegnaBacheca(void)
+{
+    u8 riga[48];
+    u32 i, fama = VarGet(VAR_FAMA);
+
+    Pulisci();
+    SoloModale(TRUE);
+
+    Riga(FIN_MODALE, 8, RIGA_TIT, COMPOUND_STRING("BACHECA"));
+    StringCopy(riga, COMPOUND_STRING("Fama "));
+    ConvertIntToDecimalStringN(gStringVar2, fama, STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(riga, gStringVar2);
+    StringAppend(riga, COMPOUND_STRING("  Rispetto "));
+    ConvertIntToDecimalStringN(gStringVar2, VarGet(VAR_RISPETTO), STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(riga, gStringVar2);
+    Riga(FIN_MODALE, MOD_L * 8 - 8 - GetStringWidth(FONT_NORMAL, riga, 0), RIGA_TIT, riga);
+
+    for (i = 0; i < sP->quanteCarte; i++)
+    {
+        const struct Carta *c = &sCarte[sP->carte[i]];
+
+        sP->iconeCarte[i] = AddItemIconSprite(TAG_BALL + 10 + i, TAG_BALL + 10 + i, c->icona);
+        if (VALIDO(sP->iconeCarte[i]))
+        {
+            gSprites[sP->iconeCarte[i]].x = ICONA_X;
+            gSprites[sP->iconeCarte[i]].y = MOD_Y * 8 + RIGA_CARTA(i) + 8;
+            gSprites[sP->iconeCarte[i]].x2 = gSprites[sP->iconeCarte[i]].y2 = 0;
+            gSprites[sP->iconeCarte[i]].oam.priority = 0;
+        }
+        Riga(FIN_MODALE, X_FRECCIA, RIGA_CARTA(i),
+             i == sP->cursore ? COMPOUND_STRING("{RIGHT_ARROW}") : COMPOUND_STRING(" "));
+        Riga(FIN_MODALE, X_NOME, RIGA_CARTA(i), c->nome);
+        if (c->costo == 0)
+        {
+            StringCopy(riga, COMPOUND_STRING("gratis"));
+        }
+        else
+        {
+            StringCopy(riga, COMPOUND_STRING("-"));
+            ConvertIntToDecimalStringN(gStringVar2, c->costo, STR_CONV_MODE_LEFT_ALIGN, 3);
+            StringAppend(riga, gStringVar2);
+        }
+        Riga(FIN_MODALE, MOD_L * 8 - 8 - GetStringWidth(FONT_NORMAL, riga, 0), RIGA_CARTA(i), riga);
+    }
+    {
+        const struct Carta *c = &sCarte[sP->carte[sP->cursore]];
+
+        if (c->costo > fama)
+            RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_COSA,
+                         COMPOUND_STRING("Non hai abbastanza fama."));
+        else
+            RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_COSA, c->cosa);
+    }
+    RigaCentrata(FIN_MODALE, MOD_L * 8, RIGA_TASTI,
+                 COMPOUND_STRING("{DPAD_UPDOWN} scegli    {A_BUTTON} conferma"));
+    ChiudiDisegno(TRUE);
+}
+
+static void Task_Bacheca(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+
+    if (JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_LEFT))
+    {
+        sP->cursore = (sP->cursore + sP->quanteCarte - 1) % sP->quanteCarte;
+        PlaySE(SE_SELECT); DisegnaBacheca();
+    }
+    else if (JOY_NEW(DPAD_DOWN) || JOY_NEW(DPAD_RIGHT))
+    {
+        sP->cursore = (sP->cursore + 1) % sP->quanteCarte;
+        PlaySE(SE_SELECT); DisegnaBacheca();
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        u32 carta = sP->carte[sP->cursore];
+        u32 fama = VarGet(VAR_FAMA);
+
+        if (sCarte[carta].costo > fama)
+        {
+            PlaySE(SE_FAILURE);
+            return;
+        }
+        PlaySE(SE_SELECT);
+        VarSet(VAR_FAMA, fama - sCarte[carta].costo);
+        FlagSet(FLAG_BACHECA_FATTA);
+        if (carta == CARTA_VOCE)
+            FlagSet(FLAG_VOCE_SENTITA);
+        gSpecialVar_Result = carta;
+        DestroyTask(taskId);
+        Esci();
+    }
+}
+
+void CB2_SchermataBacheca(void)
+{
+    u32 i;
+
+    PreparaSchermo();
+    memset(sP, 0, sizeof(*sP));
+    sP->grande = NESSUNO;
+    sP->riquadro = SPRITE_NONE;
+    sP->ball = SPRITE_NONE;
+    sP->oggetto = SPRITE_NONE;
+    sP->ritratto = NESSUNO;
+    for (i = 0; i < SCELTE; i++)
+        sP->icone[i] = SPRITE_NONE;
+    for (i = 0; i < 3; i++)
+        sP->iconeCarte[i] = SPRITE_NONE;
+    RaccogliCarte();
+    DisegnaBacheca();
+
+    CreateTask(Task_Bacheca, 0);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    EnableInterrupts(DISPSTAT_VBLANK);
+    SetVBlankCallback(VBlank_Premio);
+    SetMainCallback2(CB2_Premio);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP
+                                | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+}
+
+void ApriBacheca(void)
+{
+    SetMainCallback2(CB2_SchermataBacheca);
+}
+
+// --- quello che le carte fanno ------------------------------------------------
+static const u16 sFila[] = {
+    VAR_SFIDA_0, VAR_SFIDA_1, VAR_SFIDA_2, VAR_SFIDA_3, VAR_SFIDA_4,
+};
+
+// L'asso prende il posto di uno sfidante qualunque (mai di un Elite o di un
+// capopalestra, e mai del primo: si comincia con calma).
+void MettiAsso(void)
+{
+    u8 liberi[ARRAY_COUNT(sFila)];
+    u32 k, n = 0;
+
+    for (k = 1; k < ARRAY_COUNT(sFila); k++)
+        if (VarGet(sFila[k]) < QUANTI_SFIDANTI)
+            liberi[n++] = k;
+    if (n != 0)
+        VarSet(sFila[liberi[Random() % n]], QUANTI_SFIDANTI);
+}
+
+// Porte chiuse: tutta la squadra sale di tre livelli.
+void AllenaSquadra(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 specie = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        u32 liv, exp;
+
+        if (specie == SPECIES_NONE || specie == SPECIES_EGG)
+            continue;
+        liv = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL) + 3;
+        if (liv > MAX_LEVEL)
+            liv = MAX_LEVEL;
+        exp = gExperienceTables[gSpeciesInfo[specie].growthRate][liv];
+        SetMonData(&gPlayerParty[i], MON_DATA_EXP, &exp);
+        SetMonData(&gPlayerParty[i], MON_DATA_LEVEL, &liv);
+        CalculateMonStats(&gPlayerParty[i]);
+    }
+    HealPlayerParty();
+}
+
+// Dopo una vittoria: se era l'asso, il premio e' quello raro.
+void ModoPremioDopoLotta(void)
+{
+    if (TRAINER_BATTLE_PARAM.opponentA == SFIDANTE_PRIMO + QUANTI_SFIDANTI)
+        VarSet(VAR_PREMIO, PREMIO_MODO_RARO);
 }

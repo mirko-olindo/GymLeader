@@ -108,5 +108,10 @@
 #define BONUS_ASSO            8    // quanto e' sopra la media, quello fuori scala
 
 u32 LivelloSfidanteOggi(void);
+u32 FormaPerLivello(u32 specie, u32 livello, u32 seme);
+struct Pokemon;
+u32 SquadraDiProva(struct Pokemon *party, u16 trainerNum);
+u32 TipoVeroDi(u32 tipoPalestra);
+#define QUANTE_PALESTRE 18
 
 #endif // GUARD_CONFIG_PALESTRA_H
