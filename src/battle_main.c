@@ -2118,6 +2118,92 @@ static bool32 HaMosseScritte(struct Pokemon *mon)
     return FALSE;
 }
 
+// GLI SFIDANTI CRESCONO ANCHE DI FORMA.
+//
+// Le schede dicono "Rookidee", e il livello lo riscrive il codice: senza
+// questo, al giorno trenta arrivava un Rookidee a livello cinquanta.
+//
+// Si evolve come farebbe un allenatore vero: chi si evolve a un livello lo
+// fa a quel livello; chi chiede altro (pietre, scambi, amicizia) lo fa a una
+// soglia fissa, e comunque almeno DOPO_IL_PASSO livelli dopo il passo prima,
+// cosi' Pichu non diventa Raichu a livello venti.
+#define EVOLVE_PRESTO   20   // amicizia e condizioni senza livello, al primo passo
+#define EVOLVE_TARDI    34   // pietre, scambi, tutto il resto
+#define DOPO_IL_PASSO   12
+
+static u32 SogliaEvoluzione(const struct Evolution *evo, u32 passoPrima)
+{
+    u32 soglia;
+
+    switch (evo->method)
+    {
+    case EVO_LEVEL:
+    case EVO_LEVEL_BATTLE_ONLY:
+        if (evo->param != 0)
+            return evo->param;
+        soglia = EVOLVE_PRESTO;
+        break;
+    case EVO_ITEM:
+    case EVO_TRADE:
+    case EVO_SCRIPT_TRIGGER:
+    case EVO_BATTLE_END:
+    case EVO_SPIN:
+        soglia = EVOLVE_TARDI;
+        break;
+    default:
+        return 0;   // EVO_NONE, Shedinja: non e' un'evoluzione da allenatore
+    }
+    if (passoPrima && soglia < passoPrima + DOPO_IL_PASSO)
+        soglia = passoPrima + DOPO_IL_PASSO;
+    return soglia;
+}
+
+static u32 EvolviPerLivello(u32 specie, u32 livello)
+{
+    u32 passoPrima = 0, giri;
+
+    for (giri = 0; giri < 3; giri++)
+    {
+        const struct Evolution *evo = GetSpeciesEvolutions(specie);
+        u16 candidate[8];
+        u32 soglie[8];
+        u32 quante = 0, i, scelta;
+
+        if (evo == NULL)
+            break;
+        for (i = 0; evo[i].method != EVOLUTIONS_END && quante < ARRAY_COUNT(candidate); i++)
+        {
+            u32 soglia = SogliaEvoluzione(&evo[i], passoPrima);
+
+            if (soglia == 0 || soglia > livello)
+                continue;
+            if (!IsSpeciesEnabled(evo[i].targetSpecies))
+                continue;
+            candidate[quante] = evo[i].targetSpecies;
+            soglie[quante] = soglia;
+            quante++;
+        }
+        if (quante == 0)
+            break;
+        // Eevee e compagnia: un allenatore diverso, un ramo diverso.
+        scelta = Random() % quante;
+        specie = candidate[scelta];
+        passoPrima = soglie[scelta];
+    }
+    return specie;
+}
+
+static void CambiaForma(struct Pokemon *mon, u32 vecchia, u32 nuova)
+{
+    u8 nome[POKEMON_NAME_LENGTH + 1];
+
+    // Il nome segue la specie, a meno che la scheda non gliene desse uno suo.
+    GetMonData(mon, MON_DATA_NICKNAME, nome);
+    SetMonData(mon, MON_DATA_SPECIES, &nuova);
+    if (StringCompare(nome, GetSpeciesName(vecchia)) == 0)
+        SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(nuova));
+}
+
 static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus)
 {
     u32 i, base = 0;
@@ -2135,9 +2221,15 @@ static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus)
         u32 vecchio = GetMonData(&party[i], MON_DATA_LEVEL, NULL);
         s32 nuovo;
         u32 exp;
+        bool32 scritte;
 
         if (specie == SPECIES_NONE)
             continue;
+        // PRIMA di toccare il livello. HaMosseScritte confronta le mosse con
+        // quelle che il gioco darebbe al livello attuale: chiesto dopo, le
+        // confrontava col livello NUOVO, le trovava sempre diverse, e gli
+        // sfidanti a livello quaranta tenevano le mosse da livello otto.
+        scritte = HaMosseScritte(&party[i]);
         // con segno: il bonus puo' essere negativo (gli Elite ora stanno
         // SOTTO di te, e a decidere la lotta sono i set, non i livelli)
         nuovo = (s32)LivelloSfidanteOggi() + bonus + (s32)vecchio - (s32)base;
@@ -2145,6 +2237,18 @@ static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus)
             nuovo = 2;
         if (nuovo > MAX_LEVEL)
             nuovo = MAX_LEVEL;
+        // Chi ha un set scritto a mano e' stato pensato cosi' com'e':
+        // un Dusclops con l'Eviolite non va evoluto.
+        if (!scritte)
+        {
+            u32 forma = EvolviPerLivello(specie, nuovo);
+
+            if (forma != specie)
+            {
+                CambiaForma(&party[i], specie, forma);
+                specie = forma;
+            }
+        }
         exp = gExperienceTables[gSpeciesInfo[specie].growthRate][nuovo];
         SetMonData(&party[i], MON_DATA_EXP, &exp);
         SetMonData(&party[i], MON_DATA_LEVEL, &nuovo);
@@ -2162,7 +2266,7 @@ static void ScalaSquadraSfidante(struct Pokemon *party, u32 quanti, s32 bonus)
         // (Riflesso, Staffetta, Minimizzato) e li rimandava in campo con
         // le mosse da livello otto. Quindi ora si rigenera solo per chi
         // non ha mosse proprie: chi ce le ha, se le tiene.
-        if (!HaMosseScritte(&party[i]))
+        if (!scritte)
             GiveMonInitialMoveset(&party[i]);
         CalculateMonStats(&party[i]);
     }
