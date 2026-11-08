@@ -71,4 +71,4 @@ Inizio_Text_EccoIlPrimo:
 Inizio_Text_Aperta:
 	.string "Cosi' funziona, tutti i giorni.\p"
 	.string "Quando ne hai abbastanza chiamami,\n"
-	.string "chiudiamo, e domattina torni al tuo\nposto: la fila si rifa' da sola.$"
+	.string "chiudiamo, e domattina torni al tuo\lposto: la fila si rifa' da sola.$"

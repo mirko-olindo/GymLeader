@@ -3050,7 +3050,7 @@ Coda_Text_TipoAperto:
 	.string "prossima corsa potrai sceglierlo.$"
 
 Coda_Text_Sfida0:
-	.string "Ho sentito che qui c'e' una palestra nuova.$"
+	.string "Ho sentito che qui c'e'\nuna palestra nuova.$"
 
 Coda_Text_Sconfitta0:
 	.string "Va bene, hai vinto tu. Ci riprovo.$"
@@ -3080,7 +3080,7 @@ Coda_Text_Sconfitta4:
 	.string "Le pietre non si spostano. Io si'.$"
 
 Coda_Text_Sfida5:
-	.string "Non voglio rovinarmi il trucco. Faccia veloce.$"
+	.string "Non voglio rovinarmi il\ntrucco. Faccia veloce.$"
 
 Coda_Text_Sconfitta5:
 	.string "Ecco, adesso ho il trucco rovinato.$"
@@ -3092,7 +3092,7 @@ Coda_Text_Sconfitta6:
 	.string "L'acqua trova sempre una strada. Oggi no.$"
 
 Coda_Text_Sfida7:
-	.string "Le ho chiesto se vincevo. Non ha risposto.$"
+	.string "Le ho chiesto se vincevo.\nNon ha risposto.$"
 
 Coda_Text_Sconfitta7:
 	.string "Si spegne cosi', la fiammella.$"
@@ -3260,7 +3260,7 @@ Coda_Text_Sconfitta34:
 	.string "Il vento e' girato.$"
 
 Coda_Text_Sfida35:
-	.string "Piano coi piedi: qui sotto\nc'e' gente che dorme\nda tremila anni.$"
+	.string "Piano coi piedi: qui sotto\nc'e' gente che dorme\lda tremila anni.$"
 
 Coda_Text_Sconfitta35:
 	.string "Va bene. Li lascio dormire.$"
@@ -3296,7 +3296,7 @@ Coda_Text_Sconfitta40:
 	.string "Lavoro pulito.\nMe lo ricordero'.$"
 
 Coda_Text_Sfida41:
-	.string "Insegno a dei ragazzini. Adesso vengo a imparare io.$"
+	.string "Insegno a dei ragazzini.\nAdesso vengo a imparare io.$"
 
 Coda_Text_Sconfitta41:
 	.string "Insegno ai ragazzini. Oggi ho imparato io.$"
@@ -3308,25 +3308,25 @@ Coda_Text_Sconfitta42:
 	.string "L'onda si e' ritirata. Torna sempre.$"
 
 Coda_Text_Sfida43:
-	.string "Alla mia eta' si ride e si vince. In quest'ordine.$"
+	.string "Alla mia eta' si ride e si\nvince. In quest'ordine.$"
 
 Coda_Text_Sconfitta43:
 	.string "Ho riso anche stavolta. Che ci vuoi fare.$"
 
 Coda_Text_Sfida44:
-	.string "Mio nonno diceva di non scaldarsi troppo. Pazienza.$"
+	.string "Mio nonno diceva di non\nscaldarsi troppo. Pazienza.$"
 
 Coda_Text_Sconfitta44:
 	.string "Mi sono scaldata troppo. Come sempre.$"
 
 Coda_Text_Sfida45:
-	.string "Una palestra ce l'ho anch'io. Ne voglio due.$"
+	.string "Una palestra ce l'ho\nanch'io. Ne voglio due.$"
 
 Coda_Text_Sconfitta45:
 	.string "Una palestra mi basta. Tienti la tua.$"
 
 Coda_Text_Sfida46:
-	.string "Dall'alto ho visto quanto sei arrivato in alto.$"
+	.string "Dall'alto ho visto quanto\nsei arrivato in alto.$"
 
 Coda_Text_Sconfitta46:
 	.string "Dall'alto avevo visto giusto. Sei forte.$"

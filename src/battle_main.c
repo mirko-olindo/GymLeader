@@ -2327,6 +2327,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         // i livelli pero' li riportiamo sulla tua giornata, un po' sopra
         ScalaSquadraSfidante(party, retVal, BONUS_TORNEO, trainerNum);
     }
+    else if (trainerNum == TRAINER_WALLACE)
+    {
+        // IL CAMPIONE, alla fine della Lega: due sopra il torneo, e con la
+        // squadra scritta a mano (mosse e forme restano le sue).
+        ScalaSquadraSfidante(party, retVal, BONUS_TORNEO + 2, trainerNum);
+    }
     else if (trainerNum >= CAPO_PRIMO && trainerNum <= CAPO_ULTIMO)
     {
         // L'ATTO II: gli stessi capipalestra, ma a casa tua. Senza questo

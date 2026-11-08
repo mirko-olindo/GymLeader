@@ -413,8 +413,8 @@ Torneo_Text_Sconfitto:
 
 Torneo_Text_Cerimonia:
 	.string "A nome della Lega.\p"
-	.string "{PLAYER}, capopalestra da {STR_VAR_1} giorni,\n"
-	.string "{STR_VAR_2} incontri vinti.\p"
+	.string "{PLAYER}, capopalestra\n"
+	.string "da {STR_VAR_1} giorni, {STR_VAR_2} incontri vinti.\p"
 	.string "Nessuno qui dentro ci era mai\narrivato al primo tentativo.$"
 
 Torneo_Text_GioiComplimenti:
@@ -501,7 +501,7 @@ Torneo_Text_Promosso:
 	.string "Gli altri otto capipalestra hanno\nvisto cosa hai fatto qui.\p"
 	.string "Verranno da te, uno per giornata,\na prendersi il posto.\p"
 	.string "Se uno di loro ti batte in casa tua,\n"
-	.string "la palestra passa di mano. Lo sanno\ntutti come funziona.$"
+	.string "la palestra passa di mano. Lo sanno\ltutti come funziona.$"
 
 Torneo_Text_Perso:
 	.string "Sei fuori dal torneo.\p"

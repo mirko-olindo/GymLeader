@@ -274,7 +274,7 @@ Palestra_EventScript_ChiudeDaSola::
 @ vuol dire non aver affrontato nessuno.
 	specialvar VAR_RESULT, GiornataDiLega
 	goto_if_eq VAR_RESULT, 0, Palestra_EventScript_GiornataNormale
-	goto_if_ge VAR_RESULT, 7, Palestra_EventScript_CorsaVinta
+	goto_if_ge VAR_RESULT, 7, Palestra_EventScript_Campione
 	msgbox Palestra_Text_GiornataDiLega, MSGBOX_DEFAULT
 	closemessage
 Palestra_EventScript_GiornataNormale::
@@ -293,6 +293,41 @@ Palestra_EventScript_GiornataNormale::
 	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
 	waitmovement 0
 	return
+
+@ --- IL CAMPIONE: l'ultima porta della corsa ---
+@ Sette giornate alla Lega senza cadere, e alla fine della settima
+@ bussa lui. Batterlo vince la corsa; perdere la chiude, come ogni
+@ sconfitta alla Lega.
+Palestra_EventScript_Campione::
+	msgbox Palestra_Text_CampioneArriva, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
+	clearflag FLAG_CAMPIONE_VIA
+	addobject 14
+	applymovement 14, Palestra_Mov_CampioneSale
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Palestra_Mov_GuardaCampione
+	waitmovement 0
+	msgbox Palestra_Text_Campione1, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_WALLACE
+	trainerbattle_no_intro TRAINER_WALLACE, Palestra_Text_CampioneBattuto
+	special GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Palestra_EventScript_CampionePerso
+	msgbox Palestra_Text_Campione2, MSGBOX_DEFAULT
+	closemessage
+	goto Palestra_EventScript_CorsaVinta
+
+Palestra_EventScript_CampionePerso::
+	msgbox Palestra_Text_CampionePerso, MSGBOX_DEFAULT
+	buffernumberstring 0, VAR_GIORNO
+	buffernumberstring 1, VAR_VITTORIE
+	msgbox Coda_Text_BilancioFinale, MSGBOX_DEFAULT
+	closemessage
+	special SalvaLaPartita
+	special FineDellaCorsa
+	end
 
 @ --- SETTE GIORNATE ALLA LEGA: la corsa e' finita, e bene ---
 Palestra_EventScript_CorsaVinta::
@@ -486,8 +521,15 @@ Palestra_EventScript_Verso4::
 
 Palestra_Text_Tutorial1:
 	.string "Benvenuto. Sono il funzionario\nche la Lega ti ha assegnato.\p"
-	.string "Il mestiere e' semplice da dire\ne difficile da fare: la gente viene\n"
-	.string "a sfidarti, e tu decidi chi merita\nla medaglia.$"
+	.string "Qualche anno fa Hoenn ha visto il\n"
+	.string "mare e la terra farsi la guerra.\p"
+	.string "Ce la siamo cavata. E da allora la\n"
+	.string "gente ha voglia di lottare.\p"
+	.string "Cosi' la Lega apre palestre nuove,\n"
+	.string "in citta' che non ne hanno mai\l"
+	.string "avuta una. Questa e' la tua.\p"
+	.string "Il mestiere e' semplice da dire\ne difficile da fare: la gente viene\l"
+	.string "a sfidarti, e tu decidi chi merita\lla medaglia.$"
 
 Palestra_Text_Tutorial2:
 	.string "Ogni mattina c'e' la bacheca: decidi\n"
@@ -626,6 +668,32 @@ Palestra_Text_VintaTre:
 	.string "Domani ne apre un altra, da un altra\nparte, con un altro tipo.\p"
 	.string "Quello che hai aperto tu, pero',\nresta aperto.$"
 
+Palestra_Text_CampioneArriva:
+	.string "Aspetta. Non chiudere.\p"
+	.string "C'e' ancora qualcuno alla porta,\n"
+	.string "e non e' uno qualunque.$"
+
+Palestra_Text_Campione1:
+	.string "Sono Adriano. Il Campione, dicono.\p"
+	.string "Sette giornate alla Lega senza\n"
+	.string "cadere. In Hoenn se ne parla.\p"
+	.string "Non sono venuto a toglierti niente.\n"
+	.string "Sono venuto a vedere se e' vero.$"
+
+Palestra_Text_CampioneBattuto:
+	.string "Allora e' vero.$"
+
+Palestra_Text_Campione2:
+	.string "Ho cominciato anch'io dietro un\n"
+	.string "banco come il tuo, a Ceneride.\p"
+	.string "Il titolo adesso e' tuo. Difenderlo\n"
+	.string "e' un altro mestiere. Buona fortuna.$"
+
+Palestra_Text_CampionePerso:
+	.string "Sette giornate, e l'ottava era la mia.\p"
+	.string "Torna quando vuoi. Il Parco Lotta\n"
+	.string "si ricordera' di te.$"
+
 Palestra_Text_Segnato:
 	.string "La Lega ha segnato l'incontro.$"
 
@@ -700,6 +768,26 @@ Palestra_Text_CuraChiesta:
 
 Palestra_Text_InFila:
 	.string "Aspetto il mio turno.$"
+
+
+@ il Campione: dalla porta al posto degli sfidanti
+Palestra_Mov_CampioneSale:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	face_up
+	step_end
+
+Palestra_Mov_GuardaCampione:
+	face_down
+	step_end
 
 
 @ un passo indietro: libera la casella della postazione

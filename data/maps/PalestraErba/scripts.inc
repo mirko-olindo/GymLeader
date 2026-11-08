@@ -10,6 +10,7 @@ PalestraErba_OnFrame:
 PalestraErba_OnTransition:
 	setflag FLAG_NON_SVIENI
 	special PreparaStaff
+	setflag FLAG_CAMPIONE_VIA
 @ le facce PRIMA che gli oggetti nascano: se no per un istante
 @ la fila e' fatta di gente sbagliata
 	call Coda_EventScript_MettoFacce
@@ -183,10 +184,14 @@ PalestraErba_Mov_FunzionarioVieni:
 	walk_left
 	walk_left
 	walk_left
-	face_up
+	walk_left
+	walk_up
+	face_right
 	step_end
 
 PalestraErba_Mov_FunzionarioTorna:
+	walk_down
+	walk_right
 	walk_right
 	walk_right
 	walk_right
@@ -197,43 +202,39 @@ PalestraErba_Mov_FunzionarioTorna:
 	step_end
 
 PalestraErba_Mov_GuardaFunzionario:
-	face_down
-	step_end
-
-PalestraErba_Mov_GuardaSfidante:
 	face_left
 	step_end
 
+PalestraErba_Mov_GuardaSfidante:
+	face_down
+	step_end
+
 PalestraErba_Mov_Sfidante0Sale:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_up
-	walk_fast_up
-	face_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante0Scende:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante1Sale:
@@ -244,22 +245,18 @@ PalestraErba_Mov_Sfidante1Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_up
-	walk_fast_up
-	face_right
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante1Scende:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
@@ -267,7 +264,7 @@ PalestraErba_Mov_Sfidante1Scende:
 	walk_fast_right
 	walk_fast_down
 	walk_fast_down
-	face_right
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante2Sale:
@@ -276,26 +273,20 @@ PalestraErba_Mov_Sfidante2Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_up
 	walk_fast_up
-	face_right
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante2Scende:
-	walk_fast_down
-	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
-	walk_fast_right
-	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_down
@@ -303,7 +294,9 @@ PalestraErba_Mov_Sfidante2Scende:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	face_right
+	walk_fast_down
+	walk_fast_down
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante3Sale:
@@ -312,27 +305,21 @@ PalestraErba_Mov_Sfidante3Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_up
 	walk_fast_up
-	face_right
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante3Scende:
-	walk_fast_down
-	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
-	walk_fast_right
-	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -341,7 +328,9 @@ PalestraErba_Mov_Sfidante3Scende:
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
-	face_right
+	walk_fast_down
+	walk_fast_down
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante4Sale:
@@ -351,36 +340,32 @@ PalestraErba_Mov_Sfidante4Sale:
 	walk_fast_up
 	walk_fast_up
 	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
 	walk_fast_up
 	walk_fast_up
-	face_right
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	face_up
 	step_end
 
 PalestraErba_Mov_Sfidante4Scende:
-	walk_fast_down
-	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
-	walk_fast_right
-	walk_fast_down
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
+	walk_fast_down
+	walk_fast_down
 	walk_fast_right
 	walk_fast_down
 	walk_fast_down
-	face_right
+	face_up
 	step_end
 

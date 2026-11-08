@@ -671,7 +671,7 @@
 #define FLAG_STAFF_4 0x26F // lo staff: alzata = non assunto
 #define FLAG_BACHECA_FATTA 0x270 // la bacheca di oggi e' gia' stata scelta
 #define FLAG_VOCE_SENTITA 0x271 // la voce del leggendario: una per corsa
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
+#define FLAG_CAMPIONE_VIA 0x272 // il Campione: alzata = non e' in palestra
 #define FLAG_UNUSED_0x273  0x273 // Unused Flag
 #define FLAG_UNUSED_0x274  0x274 // Unused Flag
 #define FLAG_UNUSED_0x275  0x275 // Unused Flag
