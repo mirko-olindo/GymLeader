@@ -1225,9 +1225,9 @@
 #define FLAG_REGISTRO_85 0x49C // le leggende: nel registro (resta fra le corse)
 #define FLAG_REGISTRO_86 0x49D // le leggende: nel registro (resta fra le corse)
 #define FLAG_REGISTRO_87 0x49E // le leggende: nel registro (resta fra le corse)
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
+#define FLAG_PUBBLICO_0 0x49F // in palestra: alzata = quello spettatore non c'e'
+#define FLAG_PUBBLICO_1 0x4A0 // in palestra: alzata = quello spettatore non c'e'
+#define FLAG_PUBBLICO_2 0x4A1 // in palestra: alzata = quello spettatore non c'e'
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
 #define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
 #define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag

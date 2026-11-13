@@ -14,6 +14,18 @@ PalestraPsico_OnTransition:
 @ le facce PRIMA che gli oggetti nascano: se no per un istante
 @ la fila e' fatta di gente sbagliata
 	call Coda_EventScript_MettoFacce
+	call PalestraPsico_EventScript_RimettiFila
+@ il pubblico: quanto sei famoso, tanta gente
+	setflag FLAG_PUBBLICO_0
+	setflag FLAG_PUBBLICO_1
+	setflag FLAG_PUBBLICO_2
+	goto_if_lt VAR_FAMA, 40, PalestraPsico_OnTransitionPubblico
+	clearflag FLAG_PUBBLICO_0
+	goto_if_lt VAR_FAMA, 120, PalestraPsico_OnTransitionPubblico
+	clearflag FLAG_PUBBLICO_1
+	goto_if_lt VAR_FAMA, 250, PalestraPsico_OnTransitionPubblico
+	clearflag FLAG_PUBBLICO_2
+PalestraPsico_OnTransitionPubblico:
 	setdynamicwarp MAP_PALESTRA_PSICO, 8, 14
 	end
 
@@ -78,15 +90,32 @@ PalestraPsico_EventScript_Fila0::
 	setvar VAR_0x8004, 0
 	call Palestra_EventScript_Spie
 	addobject 1
-	applymovement 1, PalestraPsico_Mov_Sfidante0Sale
+@ tutti salgono dal primo posto: la fila e' avanzata
+	goto_if_ge VAR_SFIDA_0, 29, PalestraPsico_EventScript_Fila0Grande
+	applymovement 1, PalestraPsico_Mov_Sale
+	goto PalestraPsico_EventScript_Fila0Salito
+PalestraPsico_EventScript_Fila0Grande::
+@ gli Elite e i capipalestra entrano col doppio punto esclamativo
+	applymovement 1, PalestraPsico_Mov_SaleGrande
+PalestraPsico_EventScript_Fila0Salito::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, PalestraPsico_Mov_GuardaSfidante
 	waitmovement 0
 	call Coda_EventScript_Sfida0
-	applymovement 1, PalestraPsico_Mov_Sfidante0Scende
+@ e se ne va dalla porta: contento se ha vinto, a testa bassa se no
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, PalestraPsico_EventScript_Fila0Perso
+	applymovement 1, PalestraPsico_Mov_EsceContento
 	waitmovement 0
+	goto PalestraPsico_EventScript_Fila0Uscito
+PalestraPsico_EventScript_Fila0Perso::
+	call PalestraPsico_EventScript_Esulta
+	applymovement 1, PalestraPsico_Mov_EsceBattuto
+	waitmovement 0
+PalestraPsico_EventScript_Fila0Uscito::
 	removeobject 1
 	setflag FLAG_SFIDANTE_0
+	call PalestraPsico_EventScript_Avanza0
 	call Palestra_EventScript_Infermiera
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
@@ -99,15 +128,32 @@ PalestraPsico_EventScript_Fila1::
 	setvar VAR_0x8004, 1
 	call Palestra_EventScript_Spie
 	addobject 2
-	applymovement 2, PalestraPsico_Mov_Sfidante1Sale
+@ tutti salgono dal primo posto: la fila e' avanzata
+	goto_if_ge VAR_SFIDA_1, 29, PalestraPsico_EventScript_Fila1Grande
+	applymovement 2, PalestraPsico_Mov_Sale
+	goto PalestraPsico_EventScript_Fila1Salito
+PalestraPsico_EventScript_Fila1Grande::
+@ gli Elite e i capipalestra entrano col doppio punto esclamativo
+	applymovement 2, PalestraPsico_Mov_SaleGrande
+PalestraPsico_EventScript_Fila1Salito::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, PalestraPsico_Mov_GuardaSfidante
 	waitmovement 0
 	call Coda_EventScript_Sfida1
-	applymovement 2, PalestraPsico_Mov_Sfidante1Scende
+@ e se ne va dalla porta: contento se ha vinto, a testa bassa se no
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, PalestraPsico_EventScript_Fila1Perso
+	applymovement 2, PalestraPsico_Mov_EsceContento
 	waitmovement 0
+	goto PalestraPsico_EventScript_Fila1Uscito
+PalestraPsico_EventScript_Fila1Perso::
+	call PalestraPsico_EventScript_Esulta
+	applymovement 2, PalestraPsico_Mov_EsceBattuto
+	waitmovement 0
+PalestraPsico_EventScript_Fila1Uscito::
 	removeobject 2
 	setflag FLAG_SFIDANTE_1
+	call PalestraPsico_EventScript_Avanza1
 	call Palestra_EventScript_Infermiera
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
@@ -120,15 +166,32 @@ PalestraPsico_EventScript_Fila2::
 	setvar VAR_0x8004, 2
 	call Palestra_EventScript_Spie
 	addobject 3
-	applymovement 3, PalestraPsico_Mov_Sfidante2Sale
+@ tutti salgono dal primo posto: la fila e' avanzata
+	goto_if_ge VAR_SFIDA_2, 29, PalestraPsico_EventScript_Fila2Grande
+	applymovement 3, PalestraPsico_Mov_Sale
+	goto PalestraPsico_EventScript_Fila2Salito
+PalestraPsico_EventScript_Fila2Grande::
+@ gli Elite e i capipalestra entrano col doppio punto esclamativo
+	applymovement 3, PalestraPsico_Mov_SaleGrande
+PalestraPsico_EventScript_Fila2Salito::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, PalestraPsico_Mov_GuardaSfidante
 	waitmovement 0
 	call Coda_EventScript_Sfida2
-	applymovement 3, PalestraPsico_Mov_Sfidante2Scende
+@ e se ne va dalla porta: contento se ha vinto, a testa bassa se no
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, PalestraPsico_EventScript_Fila2Perso
+	applymovement 3, PalestraPsico_Mov_EsceContento
 	waitmovement 0
+	goto PalestraPsico_EventScript_Fila2Uscito
+PalestraPsico_EventScript_Fila2Perso::
+	call PalestraPsico_EventScript_Esulta
+	applymovement 3, PalestraPsico_Mov_EsceBattuto
+	waitmovement 0
+PalestraPsico_EventScript_Fila2Uscito::
 	removeobject 3
 	setflag FLAG_SFIDANTE_2
+	call PalestraPsico_EventScript_Avanza2
 	call Palestra_EventScript_Infermiera
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
@@ -141,15 +204,32 @@ PalestraPsico_EventScript_Fila3::
 	setvar VAR_0x8004, 3
 	call Palestra_EventScript_Spie
 	addobject 4
-	applymovement 4, PalestraPsico_Mov_Sfidante3Sale
+@ tutti salgono dal primo posto: la fila e' avanzata
+	goto_if_ge VAR_SFIDA_3, 29, PalestraPsico_EventScript_Fila3Grande
+	applymovement 4, PalestraPsico_Mov_Sale
+	goto PalestraPsico_EventScript_Fila3Salito
+PalestraPsico_EventScript_Fila3Grande::
+@ gli Elite e i capipalestra entrano col doppio punto esclamativo
+	applymovement 4, PalestraPsico_Mov_SaleGrande
+PalestraPsico_EventScript_Fila3Salito::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, PalestraPsico_Mov_GuardaSfidante
 	waitmovement 0
 	call Coda_EventScript_Sfida3
-	applymovement 4, PalestraPsico_Mov_Sfidante3Scende
+@ e se ne va dalla porta: contento se ha vinto, a testa bassa se no
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, PalestraPsico_EventScript_Fila3Perso
+	applymovement 4, PalestraPsico_Mov_EsceContento
 	waitmovement 0
+	goto PalestraPsico_EventScript_Fila3Uscito
+PalestraPsico_EventScript_Fila3Perso::
+	call PalestraPsico_EventScript_Esulta
+	applymovement 4, PalestraPsico_Mov_EsceBattuto
+	waitmovement 0
+PalestraPsico_EventScript_Fila3Uscito::
 	removeobject 4
 	setflag FLAG_SFIDANTE_3
+	call PalestraPsico_EventScript_Avanza3
 	call Palestra_EventScript_Infermiera
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
@@ -162,15 +242,32 @@ PalestraPsico_EventScript_Fila4::
 	setvar VAR_0x8004, 4
 	call Palestra_EventScript_Spie
 	addobject 5
-	applymovement 5, PalestraPsico_Mov_Sfidante4Sale
+@ tutti salgono dal primo posto: la fila e' avanzata
+	goto_if_ge VAR_SFIDA_4, 29, PalestraPsico_EventScript_Fila4Grande
+	applymovement 5, PalestraPsico_Mov_Sale
+	goto PalestraPsico_EventScript_Fila4Salito
+PalestraPsico_EventScript_Fila4Grande::
+@ gli Elite e i capipalestra entrano col doppio punto esclamativo
+	applymovement 5, PalestraPsico_Mov_SaleGrande
+PalestraPsico_EventScript_Fila4Salito::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, PalestraPsico_Mov_GuardaSfidante
 	waitmovement 0
 	call Coda_EventScript_Sfida4
-	applymovement 5, PalestraPsico_Mov_Sfidante4Scende
+@ e se ne va dalla porta: contento se ha vinto, a testa bassa se no
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, PalestraPsico_EventScript_Fila4Perso
+	applymovement 5, PalestraPsico_Mov_EsceContento
 	waitmovement 0
+	goto PalestraPsico_EventScript_Fila4Uscito
+PalestraPsico_EventScript_Fila4Perso::
+	call PalestraPsico_EventScript_Esulta
+	applymovement 5, PalestraPsico_Mov_EsceBattuto
+	waitmovement 0
+PalestraPsico_EventScript_Fila4Uscito::
 	removeobject 5
 	setflag FLAG_SFIDANTE_4
+	call PalestraPsico_EventScript_Avanza4
 	call Palestra_EventScript_Infermiera
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
@@ -209,7 +306,23 @@ PalestraPsico_Mov_GuardaSfidante:
 	face_down
 	step_end
 
-PalestraPsico_Mov_Sfidante0Sale:
+PalestraPsico_Mov_Sale:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	face_up
+	emote_exclamation_mark
+	step_end
+
+PalestraPsico_Mov_SaleGrande:
+	emote_double_exclamation_mark
 	walk_up
 	walk_up
 	walk_up
@@ -223,10 +336,8 @@ PalestraPsico_Mov_Sfidante0Sale:
 	face_up
 	step_end
 
-PalestraPsico_Mov_Sfidante0Scende:
-	walk_right
-	walk_right
-	walk_right
+PalestraPsico_Mov_EsceContento:
+	jump_in_place_up
 	walk_down
 	walk_down
 	walk_down
@@ -234,138 +345,146 @@ PalestraPsico_Mov_Sfidante0Scende:
 	walk_down
 	walk_down
 	walk_down
-	face_up
+	walk_down
+	walk_down
+	walk_down
 	step_end
 
-PalestraPsico_Mov_Sfidante1Sale:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	face_up
+PalestraPsico_Mov_EsceBattuto:
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
 	step_end
 
-PalestraPsico_Mov_Sfidante1Scende:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	face_up
+PalestraPsico_EventScript_Avanza0:
+	applymovement 2, PalestraPsico_Mov_Passo1
+	applymovement 3, PalestraPsico_Mov_Passo2
+	applymovement 4, PalestraPsico_Mov_Passo3
+	applymovement 5, PalestraPsico_Mov_Passo4
+	waitmovement 0
+	setobjectxyperm 2, 11, 11
+	setobjectxyperm 3, 12, 11
+	setobjectxyperm 4, 13, 11
+	setobjectxyperm 5, 14, 11
+	return
+
+PalestraPsico_EventScript_Avanza1:
+	applymovement 3, PalestraPsico_Mov_Passo1
+	applymovement 4, PalestraPsico_Mov_Passo2
+	applymovement 5, PalestraPsico_Mov_Passo3
+	waitmovement 0
+	setobjectxyperm 3, 11, 11
+	setobjectxyperm 4, 12, 11
+	setobjectxyperm 5, 13, 11
+	return
+
+PalestraPsico_EventScript_Avanza2:
+	applymovement 4, PalestraPsico_Mov_Passo1
+	applymovement 5, PalestraPsico_Mov_Passo2
+	waitmovement 0
+	setobjectxyperm 4, 11, 11
+	setobjectxyperm 5, 12, 11
+	return
+
+PalestraPsico_EventScript_Avanza3:
+	applymovement 5, PalestraPsico_Mov_Passo1
+	waitmovement 0
+	setobjectxyperm 5, 11, 11
+	return
+
+PalestraPsico_EventScript_Avanza4:
+	return
+
+PalestraPsico_Mov_Passo1:
+	walk_left
 	step_end
 
-PalestraPsico_Mov_Sfidante2Sale:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	face_up
+PalestraPsico_Mov_Passo2:
+	walk_left
 	step_end
 
-PalestraPsico_Mov_Sfidante2Scende:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_up
+PalestraPsico_Mov_Passo3:
+	walk_left
 	step_end
 
-PalestraPsico_Mov_Sfidante3Sale:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	face_up
+PalestraPsico_Mov_Passo4:
+	walk_left
 	step_end
 
-PalestraPsico_Mov_Sfidante3Scende:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	face_up
+PalestraPsico_EventScript_RimettiFila:
+	goto_if_unset FLAG_SFIDANTE_0, PalestraPsico_EventScript_RimettiFila0
+	goto_if_unset FLAG_SFIDANTE_1, PalestraPsico_EventScript_RimettiFila1
+	goto_if_unset FLAG_SFIDANTE_2, PalestraPsico_EventScript_RimettiFila2
+	goto_if_unset FLAG_SFIDANTE_3, PalestraPsico_EventScript_RimettiFila3
+	goto PalestraPsico_EventScript_RimettiFila4
+PalestraPsico_EventScript_RimettiFila0:
+	setobjectxyperm 1, 11, 11
+	setobjectxyperm 2, 12, 11
+	setobjectxyperm 3, 13, 11
+	setobjectxyperm 4, 14, 11
+	setobjectxyperm 5, 15, 11
+	return
+
+PalestraPsico_EventScript_RimettiFila1:
+	setobjectxyperm 2, 11, 11
+	setobjectxyperm 3, 12, 11
+	setobjectxyperm 4, 13, 11
+	setobjectxyperm 5, 14, 11
+	return
+
+PalestraPsico_EventScript_RimettiFila2:
+	setobjectxyperm 3, 11, 11
+	setobjectxyperm 4, 12, 11
+	setobjectxyperm 5, 13, 11
+	return
+
+PalestraPsico_EventScript_RimettiFila3:
+	setobjectxyperm 4, 11, 11
+	setobjectxyperm 5, 12, 11
+	return
+
+PalestraPsico_EventScript_RimettiFila4:
+	setobjectxyperm 5, 11, 11
+	return
+
+PalestraPsico_EventScript_Esulta:
+	applymovement 15, PalestraPsico_Mov_Esulta0
+	applymovement 16, PalestraPsico_Mov_Esulta1
+	applymovement 17, PalestraPsico_Mov_Esulta2
+	waitmovement 0
+	return
+
+PalestraPsico_Mov_Esulta0:
+	jump_in_place_right
+	jump_in_place_right
 	step_end
 
-PalestraPsico_Mov_Sfidante4Sale:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	face_up
+PalestraPsico_Mov_GuardaPorta0:
+	face_down
 	step_end
 
-PalestraPsico_Mov_Sfidante4Scende:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	face_up
+PalestraPsico_Mov_Esulta1:
+	jump_in_place_left
+	jump_in_place_left
+	step_end
+
+PalestraPsico_Mov_GuardaPorta1:
+	face_down
+	step_end
+
+PalestraPsico_Mov_Esulta2:
+	jump_in_place_right
+	jump_in_place_right
+	step_end
+
+PalestraPsico_Mov_GuardaPorta2:
+	face_down
 	step_end
 

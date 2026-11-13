@@ -221,7 +221,20 @@ Palestra_EventScript_PreparaCoda::
 	clearflag FLAG_SFIDANTE_2
 	clearflag FLAG_SFIDANTE_3
 	clearflag FLAG_SFIDANTE_4
+@ e ognuno al suo posto: ieri la fila era avanzata
+	setobjectxyperm 1, 11, 11
+	setobjectxyperm 2, 12, 11
+	setobjectxyperm 3, 13, 11
+	setobjectxyperm 4, 14, 11
+	setobjectxyperm 5, 15, 11
 	return
+
+Palestra_EventScript_Tifoso::
+	lock
+	faceplayer
+	msgbox Palestra_Text_Tifoso, MSGBOX_DEFAULT
+	release
+	end
 
 @ --- il registro: a che punto sei ---
 Palestra_EventScript_Registro::
@@ -304,6 +317,16 @@ Palestra_EventScript_Campione::
 	call Common_EventScript_OutOfCenterPartyHeal
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
 	clearflag FLAG_CAMPIONE_VIA
+@ la sala trema, e tutti si girano verso la porta
+	applymovement 15, Palestra_Mov_GuardaPorta
+	applymovement 16, Palestra_Mov_GuardaPorta
+	applymovement 17, Palestra_Mov_GuardaPorta
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 3
+	setvar VAR_0x8006, 16
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
 	addobject 14
 	applymovement 14, Palestra_Mov_CampioneSale
 	waitmovement 0
@@ -786,6 +809,10 @@ Palestra_Text_CuraChiesta:
 Palestra_Text_InFila:
 	.string "Aspetto il mio turno.$"
 
+Palestra_Text_Tifoso:
+	.string "Sono venuto apposta per vederti\n"
+	.string "lottare. Non deludermi!$"
+
 
 @ il Campione: dalla porta al posto degli sfidanti
 Palestra_Mov_CampioneSale:
@@ -803,6 +830,10 @@ Palestra_Mov_CampioneSale:
 	step_end
 
 Palestra_Mov_GuardaCampione:
+	face_down
+	step_end
+
+Palestra_Mov_GuardaPorta:
 	face_down
 	step_end
 
