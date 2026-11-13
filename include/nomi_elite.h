@@ -35,7 +35,7 @@ static const u8 sNomiElite[QUANTI_ELITE][12] = {
     _("GERO"),   // Terra
     _("PIETRO"),   // Roccia
     _("NINO"),   // Coleottero
-    _("VELA"),   // Veleno
+    _("TOFFI"),   // Veleno
     _("GELA"),   // Ghiaccio
     _("NORMA"),   // Normale
 };

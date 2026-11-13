@@ -520,7 +520,7 @@
 
 #define FLAG_PARCO_7 0x1DE // al Parco: alzata = PIETRO non c'e'
 #define FLAG_PARCO_8 0x1DF // al Parco: alzata = NINO non c'e'
-#define FLAG_PARCO_9 0x1E0 // al Parco: alzata = VELA non c'e'
+#define FLAG_PARCO_9 0x1E0 // al Parco: alzata = TOFFI non c'e'
 #define FLAG_PARCO_10 0x1E1 // al Parco: alzata = GELA non c'e'
 #define FLAG_PARCO_11 0x1E2 // al Parco: alzata = NORMA non c'e'
 #define FLAG_PARCO_12 0x1E3 // al Parco: alzata = PETRA non c'e'
@@ -672,80 +672,79 @@
 #define FLAG_BACHECA_FATTA 0x270 // la bacheca di oggi e' gia' stata scelta
 #define FLAG_VOCE_SENTITA 0x271 // la voce del leggendario: una per corsa
 #define FLAG_CAMPIONE_VIA 0x272 // il Campione: alzata = non e' in palestra
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
-
+#define FLAG_LEGGENDA_VIA 0x273 // le leggende: alzata = il leggendario non c'e'
+#define FLAG_COMPAGNO_VIA 0x274 // le leggende: alzata = il compagno non c'e'
+#define FLAG_REGISTRO_00 0x275 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_01 0x276 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_02 0x277 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_03 0x278 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_04 0x279 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_05 0x27A // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_06 0x27B // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_07 0x27C // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_08 0x27D // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_09 0x27E // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_10 0x27F // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_11 0x280 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_12 0x281 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_13 0x282 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_14 0x283 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_15 0x284 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_16 0x285 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_17 0x286 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_18 0x287 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_19 0x288 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_20 0x289 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_21 0x28A // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_22 0x28B // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_23 0x28C // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_24 0x28D // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_25 0x28E // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_26 0x28F // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_27 0x290 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_28 0x291 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_29 0x292 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_30 0x293 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_31 0x294 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_32 0x295 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_33 0x296 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_34 0x297 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_35 0x298 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_36 0x299 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_37 0x29A // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_38 0x29B // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_39 0x29C // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_40 0x29D // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_41 0x29E // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_42 0x29F // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_43 0x2A0 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_44 0x2A1 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_45 0x2A2 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_46 0x2A3 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_47 0x2A4 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_48 0x2A5 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_49 0x2A6 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_50 0x2A7 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_51 0x2A8 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_52 0x2A9 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_53 0x2AA // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_54 0x2AB // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_55 0x2AC // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_56 0x2AD // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_57 0x2AE // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_58 0x2AF // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_59 0x2B0 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_60 0x2B1 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_61 0x2B2 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_62 0x2B3 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_63 0x2B4 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_64 0x2B5 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_65 0x2B6 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_66 0x2B7 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_67 0x2B8 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_68 0x2B9 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_69 0x2BA // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_70 0x2BB // le leggende: nel registro (resta fra le corse)
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
 #define FLAG_HIDE_APPRENTICE                                        0x2BD
@@ -769,8 +768,7 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
 
-#define FLAG_UNUSED_0x2D9                                           0x2D9 // Unused Flag
-
+#define FLAG_REGISTRO_71 0x2D9 // le leggende: nel registro (resta fra le corse)
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1                    0x2DC
@@ -1171,7 +1169,7 @@
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
+#define FLAG_REGISTRO_72 0x468 // le leggende: nel registro (resta fra le corse)
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
@@ -1179,16 +1177,16 @@
 #define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
 #define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
 #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
+#define FLAG_REGISTRO_73 0x470 // le leggende: nel registro (resta fra le corse)
 #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
-#define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
+#define FLAG_REGISTRO_74 0x472 // le leggende: nel registro (resta fra le corse)
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
 #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
 #define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
 #define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
 #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
 #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
+#define FLAG_REGISTRO_75 0x479 // le leggende: nel registro (resta fra le corse)
 #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
 #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
@@ -1215,18 +1213,18 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
+#define FLAG_REGISTRO_76 0x493 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_77 0x494 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_78 0x495 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_79 0x496 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_80 0x497 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_81 0x498 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_82 0x499 // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_83 0x49A // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_84 0x49B // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_85 0x49C // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_86 0x49D // le leggende: nel registro (resta fra le corse)
+#define FLAG_REGISTRO_87 0x49E // le leggende: nel registro (resta fra le corse)
 #define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
 #define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag

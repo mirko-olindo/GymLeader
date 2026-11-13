@@ -26,6 +26,7 @@
 #include "nomi_elite.h"
 #include "atti.h"
 #include "torneo.h"
+#include "leggende.h"
 
 static const u8 sNomiCapi[CAPIPALESTRA][12] = {
     _("PETRA"), _("ROVIGO"), _("MAX"), _("FIAMMETTA"),
@@ -35,11 +36,16 @@ static const u8 sNomiCapi[CAPIPALESTRA][12] = {
 // Un leggendario per ogni tipo, nell'ordine di sTipiScelti. Se in questa
 // versione del gioco non esiste, il premio salta il Pokemon e resta il
 // passivo: meglio niente che una specie che non c'e'.
+//
+// Erano mezzi sbagliati: allo Spettro toccava Latios, al Buio Houndoom, alla
+// Lotta Machamp, al Coleottero Heracross, al Veleno Crobat. Adesso uno vero
+// per tipo; dove di leggendari non ce n'e' (Coleottero, Veleno) c'e' il piu'
+// vicino che esista.
 static const u16 sLeggendari[18] = {
-    SPECIES_ENTEI, SPECIES_SUICUNE, SPECIES_RAIKOU, SPECIES_LATIOS,
-    SPECIES_REGISTEEL, SPECIES_LATIAS, SPECIES_CELEBI, SPECIES_MEWTWO,
-    SPECIES_HOUNDOOM, SPECIES_RAYQUAZA, SPECIES_MACHAMP, SPECIES_LUGIA,
-    SPECIES_GROUDON, SPECIES_REGIROCK, SPECIES_HERACROSS, SPECIES_CROBAT,
+    SPECIES_ENTEI, SPECIES_SUICUNE, SPECIES_RAIKOU, SPECIES_GIRATINA_ALTERED,
+    SPECIES_REGISTEEL, SPECIES_XERNEAS, SPECIES_VIRIZION, SPECIES_MEWTWO,
+    SPECIES_YVELTAL, SPECIES_RAYQUAZA, SPECIES_ZAMAZENTA_HERO, SPECIES_TORNADUS_INCARNATE,
+    SPECIES_GROUDON, SPECIES_REGIROCK, SPECIES_GENESECT, SPECIES_OKIDOGI,
     SPECIES_REGICE, SPECIES_REGIGIGAS,
 };
 
@@ -158,6 +164,7 @@ void FineDellaCorsa(void)
 {
     bool8 tipi[TIPI_DA_APRIRE];
     bool8 capi[QUANTI_CAPI];
+    u8 registro[BYTE_REGISTRO];
     u32 i;
 
     for (i = 0; i < TIPI_DA_APRIRE; i++)
@@ -168,6 +175,8 @@ void FineDellaCorsa(void)
     // ogni volta non e' una memoria.
     for (i = 0; i < QUANTI_CAPI; i++)
         capi[i] = CapoGiaBattuto(i);
+    // e il registro delle leggende: la collezione non si azzera
+    ConservaRegistro(registro);
 
     if (MODO_COLLAUDO) DebugPrintf("TORNEO: corsa finita, si ricomincia");
     NewGameInitData();            // azzera tutto, salvataggio compreso
@@ -179,6 +188,7 @@ void FineDellaCorsa(void)
         if (capi[i])
             SegnaCapoPerNumero(i);
 
+    RipristinaRegistro(registro);
     AzzeraCreazione();
     SetMainCallback2(CB2_CreazioneCapopalestra);
 }
@@ -192,12 +202,14 @@ void VittoriaDellaCorsa(void)
 {
     bool8 tipi[TIPI_DA_APRIRE];
     bool8 capi[QUANTI_CAPI];
+    u8 registro[BYTE_REGISTRO];
     u32 i;
 
     for (i = 0; i < TIPI_DA_APRIRE; i++)
         tipi[i] = TipoSbloccato(TIPI_APERTI_SUBITO + i);
     for (i = 0; i < QUANTI_CAPI; i++)
         capi[i] = CapoGiaBattuto(i);
+    ConservaRegistro(registro);
 
     if (MODO_COLLAUDO) DebugPrintf("LEGA: corsa VINTA");
     NewGameInitData();
@@ -210,6 +222,7 @@ void VittoriaDellaCorsa(void)
             SegnaCapoPerNumero(i);
     FlagSet(FLAG_CORSA_VINTA);
 
+    RipristinaRegistro(registro);
     AzzeraCreazione();
     SetMainCallback2(CB2_CreazioneCapopalestra);
 }

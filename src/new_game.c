@@ -162,6 +162,9 @@ static void WarpToTruck(void)
     // La storia di Smeraldo non c'e': i suoi personaggi hanno tutti questa
     // flag (la mette togli_storia.py), e alzata vuol dire "non compare".
     FlagSet(FLAG_STORIA_TOLTA);
+    // le leggende: nessuno ti aspetta da nessuna parte finche' non parti
+    FlagSet(FLAG_LEGGENDA_VIA);
+    FlagSet(FLAG_COMPAGNO_VIA);
     ProvaPreparaTorneo();   // banco di prova: con PROVA_TORNEO spento non fa nulla
     ProvaRiempiIlBar();     // idem, con PROVA_BAR
     // la mappa la sceglie la schermata di creazione, in base al tipo

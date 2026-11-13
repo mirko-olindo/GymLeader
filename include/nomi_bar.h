@@ -14,7 +14,7 @@ static const u8 sNomiAlBar[QUANTI_AL_BAR][12] = {
     _("GERO"),
     _("PIETRO"),
     _("NINO"),
-    _("VELA"),
+    _("TOFFI"),
     _("GELA"),
     _("NORMA"),
     _("PETRA"),

@@ -654,7 +654,7 @@ ParcoLotta_Text_Sfida9:
 	.string "Vediamo se stavolta fai in tempo.$"
 
 ParcoLotta_Text_Simbolo9:
-	.string "Il TOXAPEX di VELA.\p"
+	.string "Il TOXAPEX di TOFFI.\p"
 	.string "Ti guarda come se ti riconoscesse.$"
 
 ParcoLotta_Text_Dice10:

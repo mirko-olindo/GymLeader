@@ -417,9 +417,21 @@ Palestra_EventScript_CartaSpedizione::
 Palestra_EventScript_CartaVoce::
 	msgbox Palestra_Text_CartaVoce, MSGBOX_DEFAULT
 	closemessage
+@ LA SPEDIZIONE: tre voci, se ne sceglie una e si parte. Il giorno
+@ passa (come porte chiuse); al ritorno si rientra dalla porta.
 	setvar VAR_PREMIO, 2
-	call Palestra_EventScript_Premio
-	goto Palestra_EventScript_ChiusaPerOggi
+	special ApriSchermataPremio
+	waitstate
+	msgbox Palestra_Text_SiParte, MSGBOX_DEFAULT
+	closemessage
+	addvar VAR_GIORNO, 1
+	call Palestra_EventScript_PreparaCoda
+	call Coda_EventScript_Prepara
+	call Coda_EventScript_RifaiFacce
+	setvar VAR_FASE, 0
+	special PartiPerLaLeggenda
+	waitstate
+	end
 
 @ La palestra oggi non apre: il giorno passa senza fila.
 Palestra_EventScript_ChiusaPerOggi::
@@ -634,6 +646,12 @@ Palestra_Text_CartaVoce:
 	.string "Se ne parla da giorni, in citta'.\p"
 	.string "Lo raccontano solo a chi si e'\n"
 	.string "fatto rispettare. Tu, per esempio.$"
+
+Palestra_Text_SiParte:
+	.string "{STR_VAR_1}, dicono.\n"
+	.string "Il posto: {STR_VAR_2}.\p"
+	.string "Oggi la palestra resta chiusa.\n"
+	.string "Si parte!$"
 
 Palestra_Text_Staff0:
 	.string "Colpisci per primo e colpisci forte.\nIl resto e' chiacchiera.$"

@@ -31,5 +31,6 @@ void ModoPremioDopoLotta(void);
 
 void DaiStrumentoAlMon(void);
 void SostituisciConPremio(void);
+void ConsegnaSpecie(u32 specie, u32 livello, bool32 cromatico);
 
 #endif // GUARD_PREMIO_H

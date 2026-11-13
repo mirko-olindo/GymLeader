@@ -677,7 +677,10 @@ static void CB2_EndScriptedWildBattle(void)
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        // LE LEGGENDE: perdere contro un leggendario chiude la spedizione,
+        // non ti fa svenire in un centro Pokemon dall'altra parte di Hoenn.
+        // Lo script riprende, cura la squadra e ti riporta in palestra.
+        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(B_FLAG_NO_WHITEOUT))
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
             SetMainCallback2(CB2_WhiteOut);

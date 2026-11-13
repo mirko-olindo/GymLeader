@@ -48,6 +48,7 @@
 #include "constants/opponents.h"
 #include "constants/flags.h"
 #include "nomi_elite.h"
+#include "leggende.h"
 
 #define SCELTE        3          // quanti Pokemon si offrono
 #define PROB_CROMATICO 10        // uno su dieci
@@ -333,6 +334,25 @@ static void Sorteggia(void)
 
     if (sP->modo == PREMIO_MODO_RARO)
         extra = 80;
+    // LA VOCE: tre leggende, ognuna col suo posto e la sua prova. Non si
+    // pescano qui: le sceglie leggende.c, che sa chi ti ritiene degno e
+    // cosa manca al registro.
+    if (sP->modo == PREMIO_MODO_LEGGENDA)
+    {
+        u32 n = SorteggiaVoci(sP->specie, SCELTE);
+
+        for (i = 0; i < SCELTE; i++)
+        {
+            if (i >= n)
+                sP->specie[i] = n > 0 ? sP->specie[0] : SPECIES_RAYQUAZA;
+            sP->cromatico[i] = FALSE;
+        }
+        if (urna != NULL)
+            Free(urna);
+        if (ospiti != NULL)
+            Free(ospiti);
+        return;
+    }
     if (urna != NULL)
     {
         if (sP->modo == PREMIO_MODO_LEGGENDA)
@@ -578,7 +598,11 @@ static void DisegnaPokemon(void)
     if (sP->modo == PREMIO_MODO_OSPITI)
         RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("Chi incontri in giro per Hoenn?"));
     else if (sP->modo == PREMIO_MODO_LEGGENDA)
-        RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("La voce era vera. Chi viene con te?"));
+    {
+        // dove, e che prova: e' su questo che si sceglie
+        TitoloDellaVoce(sP->specie[sP->cursore], riga);
+        RigaCentrata(FIN_TITOLO, 28 * 8, 1, riga);
+    }
     else
         RigaCentrata(FIN_TITOLO, 28 * 8, 1, COMPOUND_STRING("Chi ti porti dietro?"));
     StringCopy(gStringVar1, GetSpeciesName(sP->specie[sP->cursore]));
@@ -589,11 +613,26 @@ static void DisegnaPokemon(void)
     // IL LIVELLO A CUI ARRIVA. Senza, si sceglieva alla cieca: un nome non
     // dice se quello ti serve stasera o fra dieci giornate.
     StringAppend(riga, COMPOUND_STRING("  Lv"));
-    ConvertIntToDecimalStringN(gStringVar2, LivelloSfidanteOggi(),
+    ConvertIntToDecimalStringN(gStringVar2, sP->modo == PREMIO_MODO_LEGGENDA
+                                            ? LivelloDellaVoce(sP->specie[sP->cursore])
+                                            : LivelloSfidanteOggi(),
                                STR_CONV_MODE_LEFT_ALIGN, 3);
     StringAppend(riga, gStringVar2);
+    // gia' nel registro: si puo' andare lo stesso, ma lo si sa
+    if (sP->modo == PREMIO_MODO_LEGGENDA && LeggendaRegistrata(sP->specie[sP->cursore]))
+        StringAppend(riga, COMPOUND_STRING("  (gia' tuo)"));
     RigaCentrata(FIN_NOME, 28 * 8, 1, riga);
-    if (sP->modo == PREMIO_MODO_OSPITI || sP->modo == PREMIO_MODO_LEGGENDA)
+    if (sP->modo == PREMIO_MODO_LEGGENDA)
+    {
+        StringCopy(riga, COMPOUND_STRING("{A_BUTTON} parti   Registro "));
+        ConvertIntToDecimalStringN(gStringVar2, QuanteRegistrate(), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringAppend(riga, gStringVar2);
+        StringAppend(riga, COMPOUND_STRING("/"));
+        ConvertIntToDecimalStringN(gStringVar2, QuanteLeggendeInTutto(), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringAppend(riga, gStringVar2);
+        RigaCentrata(FIN_AIUTO, 28 * 8, 1, riga);
+    }
+    else if (sP->modo == PREMIO_MODO_OSPITI)
         RigaCentrata(FIN_AIUTO, 28 * 8, 1, COMPOUND_STRING("{DPAD_LEFTRIGHT} guarda  {A_BUTTON} prendi"));
     else
         RigaCentrata(FIN_AIUTO, 28 * 8, 1,
@@ -610,12 +649,17 @@ static struct Pokemon sInAttesa;
 static void Consegna(void)
 {
     if (MODO_COLLAUDO) DebugPrintf("PREMIO: consegnato");
-    u32 specie = sP->specie[sP->cursore];
-    bool32 cromatico = sP->cromatico[sP->cursore];
+    ConsegnaSpecie(sP->specie[sP->cursore], LivelloSfidanteOggi(), sP->cromatico[sP->cursore]);
+}
+
+// Anche le leggende arrivano cosi' (leggende.c): stessa squadra piena, stessa
+// scelta di chi lasciare andare.
+void ConsegnaSpecie(u32 specie, u32 livello, bool32 cromatico)
+{
     struct Pokemon nuovo;
     u32 i, max = MAX_PER_STAT_IVS;
 
-    CreateMon(&nuovo, specie, LivelloSfidanteOggi(), Random32(), OTID_STRUCT_PLAYER_ID);
+    CreateMon(&nuovo, specie, livello, Random32(), OTID_STRUCT_PLAYER_ID);
     // E LE MOSSE. CreateMon non le da': le mettono le funzioni che la
     // avvolgono, e questa e' quella nuda. Senza, il premio arrivava senza
     // nemmeno una mossa e in campo attaccava a testate.
@@ -625,7 +669,7 @@ static void Consegna(void)
     GiveMonInitialMoveset(&nuovo);
     if (MODO_COLLAUDO)
         DebugPrintf("PREMIO: creato specie %d liv %d PSmax %d", specie,
-                    LivelloSfidanteOggi(), GetMonData(&nuovo, MON_DATA_MAX_HP));
+                    livello, GetMonData(&nuovo, MON_DATA_MAX_HP));
     SetMonData(&nuovo, MON_DATA_IS_SHINY, &cromatico);
     if (cromatico)
     {
@@ -729,7 +773,11 @@ static void Task_Premio(u8 taskId)
         else if (JOY_NEW(A_BUTTON))
         {
             PlaySE(SE_SELECT);
-            Consegna();
+            // la voce non regala niente: dice dove andare
+            if (sP->modo == PREMIO_MODO_LEGGENDA)
+                ScegliVoce(sP->specie[sP->cursore]);
+            else
+                Consegna();
             gSpecialVar_Result = PREMIO_POKEMON;
             DestroyTask(taskId);
             Esci();
@@ -1050,7 +1098,7 @@ static const struct Carta sCarte[QUANTE_CARTE] = {
     [CARTA_SPEDIZIONE]  = { COMPOUND_STRING("SPEDIZIONE"),
                             COMPOUND_STRING("Fuori in Hoenn: un altro tipo."), ITEM_TOWN_MAP, 20 },
     [CARTA_VOCE]        = { COMPOUND_STRING("LA VOCE"),
-                            COMPOUND_STRING("Si parla di un leggendario."), ITEM_MYSTIC_TICKET, 30 },
+                            COMPOUND_STRING("Spedizione per un leggendario."), ITEM_MYSTIC_TICKET, 30 },
 };
 
 #define RIGA_CARTA(i)  (22 + (i) * 28)
@@ -1065,9 +1113,18 @@ static void RaccogliCarte(void)
     asso = 20 + fama * 50 / FAMA_PER_ASSO;
     if (asso > 80)
         asso = 80;
-    // la voce, quando c'e', non la si nasconde: e' rara di suo
-    if (VarGet(VAR_RISPETTO) >= RISPETTO_PER_VOCE && !FlagGet(FLAG_VOCE_SENTITA))
-        possibili[n++] = CARTA_VOCE;
+    // LA VOCE. Prima una per corsa; adesso le leggende sono tante e il
+    // registro le tiene da una corsa all'altra, quindi puo' tornare. Ma non
+    // ogni mattina: un quarto delle volte, di piu' se sei molto rispettato.
+    if (VarGet(VAR_RISPETTO) >= RISPETTO_PER_VOCE)
+    {
+        u32 voce = 25 + (VarGet(VAR_RISPETTO) - RISPETTO_PER_VOCE) / 2;
+
+        if (voce > 60)
+            voce = 60;
+        if ((Random() % 100) < voce)
+            possibili[n++] = CARTA_VOCE;
+    }
     if ((Random() % 100) < asso)
         possibili[n++] = CARTA_ASSO;
     possibili[n++] = CARTA_ALLENAMENTO;

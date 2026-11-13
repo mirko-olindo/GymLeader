@@ -681,6 +681,13 @@ gSpecials::
 	def_special SalvaLaPartita
 
 	def_special TornaInPalestra, waitstate=1
+	def_special PartiPerLaLeggenda, waitstate=1
+	def_special QualeProva
+	def_special ProssimoNascondiglio
+	def_special LottaGuardiani, waitstate=1
+	def_special GuardianiBattuti
+	def_special LottaLeggenda, waitstate=1
+	def_special EsitoLeggenda
 	def_special SistemaLaSquadra, waitstate=1
 	def_special ArmaLaPortaDiCasa
 

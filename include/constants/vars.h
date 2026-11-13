@@ -49,7 +49,7 @@
 #define VAR_OBJ_GFX_ID_F           0x401F
 
 // general purpose vars
-#define VAR_UNUSED_0x4020 0x4020 // Unused Var
+#define VAR_LEGGENDA 0x4020 // le leggende: quale si e' andati a cercare
 #define VAR_REPEL_STEP_COUNT                             0x4021
 #define VAR_ICE_STEP_COUNT                               0x4022
 #define VAR_STARTER_MON                                  0x4023 // 0=Treecko, 1=Torchic, 2=Mudkip
@@ -101,7 +101,7 @@
 #define VAR_LOTAD_SIZE_RECORD                            0x404F
 #define VAR_LITTLEROOT_TOWN_STATE                        0x4050
 #define VAR_OLDALE_TOWN_STATE                            0x4051
-#define VAR_UNUSED_0x4052 0x4052 // Unused Var
+#define VAR_LEGG_PASSO 0x4052 // le leggende: quante volte e' gia' scappato
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
 #define VAR_UNUSED_0x4055 0x4055 // Unused Var

@@ -17413,19 +17413,9 @@ Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
 
-Rillaboom @ Assault Vest
-Ability: Grassy Surge
+Venusaur @ Black Sludge
 Level: 8
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
-- Fake Out
-- Grassy Glide
-- Wood Hammer
-- U-turn
-
-Venusaur @ Venusaurite
-Level: 8
+Shiny: Yes
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 252 Spe / 4 HP
@@ -17435,13 +17425,36 @@ EVs: 252 SpA / 252 Spe / 4 HP
 - Protect
 
 Shaymin-Sky @ Life Orb
-Level: 9
+Level: 8
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 252 Spe / 4 HP
 - Air Slash
 - Energy Ball
 - Earth Power
+- Protect
+
+Serperior @ Leftovers
+Ability: Contrary
+Level: 9
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- Leaf Storm
+- Dragon Pulse
+- Glare
+- Protect
+
+Abomasnow @ Abomasite
+Ability: Snow Warning
+Level: 9
+Shiny: Yes
+Quiet Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Atk
+- Blizzard
+- Giga Drain
+- Ice Shard
 - Protect
 
 === TRAINER_SFIDANTE_31 ===

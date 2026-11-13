@@ -27,7 +27,33 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NavelRock_Bottom_EventScript_Lugia",
-      "flag": "FLAG_HIDE_LUGIA"
+      "flag": "FLAG_STORIA_TOLTA"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_VAR_E",
+      "x": 11,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Leggende_EventScript_NavelRock_Bottom",
+      "flag": "FLAG_LEGGENDA_VIA"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_VAR_F",
+      "x": 12,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Leggende_EventScript_NavelRock_Bottom",
+      "flag": "FLAG_COMPAGNO_VIA"
     }
   ],
   "warp_events": [
