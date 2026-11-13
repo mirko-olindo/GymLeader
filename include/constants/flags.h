@@ -1228,7 +1228,7 @@
 #define FLAG_PUBBLICO_0 0x49F // in palestra: alzata = quello spettatore non c'e'
 #define FLAG_PUBBLICO_1 0x4A0 // in palestra: alzata = quello spettatore non c'e'
 #define FLAG_PUBBLICO_2 0x4A1 // in palestra: alzata = quello spettatore non c'e'
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
+#define FLAG_SEGUACE_VIA 0x4A2 // alzata = il primo della squadra non ti segue (in palestra)
 #define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
 #define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
 #define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag

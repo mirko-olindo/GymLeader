@@ -9,6 +9,9 @@ PalestraGhiaccio_OnFrame:
 
 PalestraGhiaccio_OnTransition:
 	setflag FLAG_NON_SVIENI
+@ in palestra niente Pokemon al seguito: starebbe proprio davanti
+@ alla postazione, sulla casella degli sfidanti
+	setflag FLAG_SEGUACE_VIA
 	special PreparaStaff
 	setflag FLAG_CAMPIONE_VIA
 @ le facce PRIMA che gli oggetti nascano: se no per un istante

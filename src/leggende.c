@@ -221,6 +221,8 @@ void PartiPerLaLeggenda(void)
         FlagSet(FLAG_COMPAGNO_VIA);
     }
     VarSet(VAR_LEGG_PASSO, 0);
+    // in spedizione il primo della squadra viene con te
+    FlagClear(FLAG_SEGUACE_VIA);
     SetWarpDestination(p->gruppo, p->numero, WARP_ID_NONE, p->arrivoX, p->arrivoY);
     DoWarp();
     ResetInitialPlayerAvatarState();

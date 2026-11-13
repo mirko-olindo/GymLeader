@@ -518,6 +518,8 @@ Palestra_EventScript_Staff4::
 @ --- la soglia: si esce verso la citta' scelta ---
 Palestra_EventScript_Esci::
 	lockall
+@ fuori il primo della squadra torna a seguirti
+	clearflag FLAG_SEGUACE_VIA
 @ Arma la porta in citta', se no da fuori non si rientra piu'.
 	special ArmaLaPortaDiCasa
 	goto_if_eq VAR_CITTA, 0, Palestra_EventScript_Verso0
