@@ -1931,6 +1931,13 @@ static bool8 RunFieldCallback(void)
 // Partita nuova: prima la schermata di creazione del capopalestra, e solo
 // dopo si entra nel mondo. NewGameInitData deve girare per primo, altrimenti
 // le variabili che la schermata scrive finirebbero nel vuoto.
+// LA CREAZIONE E' APERTA IN QUESTA ACCENSIONE? Sta in memoria di lavoro, non
+// nel salvataggio. Prima la guardia leggeva VAR_ASPETTO, che sta nel
+// salvataggio: ma il menu iniziale ha GIA' caricato la partita vecchia, quindi
+// con un salvataggio presente la guardia credeva di essere a meta' creazione,
+// saltava NewGameInitData e la squadra della partita prima restava li'.
+static EWRAM_DATA bool8 sCreazioneAperta = FALSE;
+
 void CB2_NuovaPartitaConCreazione(void)
 {
     // GUARDIA. Dopo la schermata del nome questa funzione veniva rieseguita:
@@ -1938,11 +1945,12 @@ void CB2_NuovaPartitaConCreazione(void)
     // rimetteva la creazione al primo passo. Il giro si ripeteva finche' il
     // gioco non si schiantava — ed e' per questo che il nome veniva chiesto
     // due volte e che scegliendo un allenatore si bloccava tutto.
-    if (CreazioneInCorso())
+    if (sCreazioneAperta)
     {
         SetMainCallback2(CB2_CreazioneCapopalestra);
         return;
     }
+    sCreazioneAperta = TRUE;
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
     ResetSafariZoneFlag_();
@@ -2001,6 +2009,7 @@ void CB2_NuovaPartitaConCreazione(void)
 // Fatte le scelte, si entra nel mondo.
 void CB2_NewGameAppenaCreato(void)
 {
+    sCreazioneAperta = FALSE;
     if (MODO_COLLAUDO) DebugPrintf("TAPPA 5: mondo. squadra=%d borsa=%d exp=%d",
                                    FlagGet(FLAG_SYS_POKEMON_GET),
                                    FlagGet(FLAG_SYS_POKEDEX_GET),
