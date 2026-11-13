@@ -7,6 +7,7 @@
 // Pokemon.
 
 #include "global.h"
+#include "sfondo.h"
 #include "battle_main.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -165,6 +166,7 @@ static const u8 sNomiTipi[N_TIPI][12] = {
 };
 static const struct BgTemplate sBg[] = {
     { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 0 },
+    SFONDO_BG_TEMPLATE,
 };
 
 
@@ -757,6 +759,7 @@ void CB2_CreazioneCapopalestra(void)
 
     for (i = 0; i < 3; i++)
         PutWindowTilemap(i);
+    CaricaSfondo(SFONDO_CREAZIONE);
     ShowBg(0);
     MostraPasso();
 
@@ -767,5 +770,5 @@ void CB2_CreazioneCapopalestra(void)
     SetMainCallback2(CB2_Creazione);
     // BG1 NON si accende qui: lo accende MostraVedutaCitta quando ha
     // qualcosa da mostrare. Acceso e vuoto mostrava VRAM sporca.
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
 }

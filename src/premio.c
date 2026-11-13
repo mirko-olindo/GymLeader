@@ -49,6 +49,7 @@
 #include "constants/flags.h"
 #include "nomi_elite.h"
 #include "leggende.h"
+#include "sfondo.h"
 
 #define SCELTE        3          // quanti Pokemon si offrono
 #define PROB_CROMATICO 10        // uno su dieci
@@ -125,6 +126,7 @@ static struct Premio *const sP = &sDati;
 
 static const struct BgTemplate sBg[] = {
     { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 0 },
+    SFONDO_BG_TEMPLATE,
 };
 
 static const struct WindowTemplate sFinestre[] = {
@@ -850,6 +852,7 @@ void CB2_SchermataPremio(void)
 
     if (MODO_COLLAUDO) DebugPrintf("PREMIO: schermata aperta");
     PreparaSchermo();
+    CaricaSfondo(SFONDO_PREMI);
 
     memset(sP, 0, sizeof(*sP));
     sP->grande = NESSUNO;
@@ -882,7 +885,7 @@ void CB2_SchermataPremio(void)
     SetVBlankCallback(VBlank_Premio);
     SetMainCallback2(CB2_Premio);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP
-                                | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+                                | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
 }
 
 // il special che la fa partire dallo script
@@ -982,6 +985,7 @@ void CB2_SchermataPassivo(void)
 {
     if (MODO_COLLAUDO) DebugPrintf("PASSIVO: schermata aperta");
     PreparaSchermo();
+    CaricaSfondo(SFONDO_PREMI);
     memset(sP, 0, sizeof(*sP));
     sP->grande = NESSUNO;
     sP->riquadro = SPRITE_NONE;
@@ -998,7 +1002,7 @@ void CB2_SchermataPassivo(void)
     SetVBlankCallback(VBlank_Premio);
     SetMainCallback2(CB2_Premio);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP
-                                | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+                                | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
 }
 
 void ApriSchermataPassivo(void)
@@ -1245,6 +1249,7 @@ void CB2_SchermataBacheca(void)
     u32 i;
 
     PreparaSchermo();
+    CaricaSfondo(SFONDO_BACHECA);
     memset(sP, 0, sizeof(*sP));
     sP->grande = NESSUNO;
     sP->riquadro = SPRITE_NONE;
@@ -1264,7 +1269,7 @@ void CB2_SchermataBacheca(void)
     SetVBlankCallback(VBlank_Premio);
     SetMainCallback2(CB2_Premio);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP
-                                | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+                                | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
 }
 
 void ApriBacheca(void)

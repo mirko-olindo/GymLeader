@@ -31,6 +31,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "leggende.h"
+#include "sfondo.h"
 
 #define COLONNE   8
 #define RIGHE     4
@@ -54,6 +55,7 @@ static EWRAM_DATA struct Scheda *sS = NULL;
 
 static const struct BgTemplate sBgScheda[] = {
     { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 0 },
+    SFONDO_BG_TEMPLATE,
 };
 
 static const struct WindowTemplate sFinestreScheda[] = {
@@ -363,6 +365,7 @@ void CB2_ApriScheda(void)
         sS->icone[i] = NESSUNO_SPR;
 
     LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    CaricaSfondo(SFONDO_SCHEDA);
     gPlttBufferUnfaded[0] = RGB(6, 8, 13);
     gPlttBufferFaded[0] = RGB(6, 8, 13);
     LoadMonIconPalettes();
@@ -383,4 +386,5 @@ void CB2_ApriScheda(void)
     SetMainCallback2(CB2_Scheda);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
     ShowBg(0);
+    ShowBg(1);
 }
