@@ -50,6 +50,7 @@
 #include "nomi_elite.h"
 #include "leggende.h"
 #include "sfondo.h"
+#include "trainer.h"
 
 #define SCELTE        3          // quanti Pokemon si offrono
 #define PROB_CROMATICO 10        // uno su dieci
@@ -934,7 +935,12 @@ static void DisegnaPassivo(void)
     chi = sP->offerti[sP->cursore];
     // tavolozza 9: le 0..5 sono delle icone, e uno sprite grande li' sopra
     // ruba i colori a tutto il resto
-    sP->ritratto = CreateTrainerPicSprite(RitrattoStaff(chi), TRUE, 120, 60, 9, TAG_RIQUADRO + 10);
+    // LA TARGA dev'essere quella con cui il gioco CARICA la tavolozza
+    // (GetTrainerPicTag). Con una nostra, lo sprite cercava una tavolozza mai
+    // caricata e prendeva i colori di un altro; e sfogliando, quella vera non
+    // si liberava mai, quindi a ogni candidato i colori peggioravano.
+    sP->ritratto = CreateTrainerPicSprite(RitrattoStaff(chi), TRUE, 120, 60, 9,
+                                          GetTrainerPicTag(RitrattoStaff(chi), TRUE));
     if (VALIDO(sP->ritratto))
         gSprites[sP->ritratto].oam.priority = 0;
 

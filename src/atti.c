@@ -174,10 +174,17 @@ u16 SorteggiaGiornata(void)
     // capopalestra. Gli Elite continuano ad aprire tipi anche mentre difendi
     // il titolo.
     posto = (atto == ATTO_TITOLO) ? POSTI_IN_FILA - 2 : POSTI_IN_FILA - 1;
-    if (SorteggiaElite())
+    switch (SorteggiaElite())
+    {
+    case ELITE_OGGI:
         VarSet(sPostiInFila[posto], VarGet(VAR_SFIDA_4));
-    else
+        break;
+    case ELITE_TUTTI_APERTI:
         VarSet(sPostiInFila[posto], QUANTI_SFIDANTI);   // aperti tutti: l'asso
+        break;
+    default:
+        break;      // ELITE_A_RIPOSO: il posto resta a uno sfidante qualunque
+    }
 
     if (atto == ATTO_TITOLO)
     {
@@ -199,6 +206,10 @@ u16 SorteggiaGiornata(void)
 u16 SconfittaFatale(void)
 {
     u32 chi = VarGet(VAR_0x8000);
+
+    // un Elite ti ha battuto: si riposa, e per un po' tornano gli sfidanti
+    if (chi >= PRIMO_ELITE_IN_FILA && chi < PRIMO_ELITE_IN_FILA + TIPI_DA_APRIRE)
+        EliteTiHaBattuto(chi - PRIMO_ELITE_IN_FILA);
 
     switch (AttoCorrente())
     {

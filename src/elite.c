@@ -15,6 +15,7 @@
 #include "random.h"
 #include "string_util.h"
 #include "text.h"
+#include "atti.h"
 
 // Una flag per tipo. La tabella invece di FLAG_TIPO_00 + i: gli indirizzi
 // oggi sono consecutivi, ma nessuno lo garantisce dopo il prossimo strumento
@@ -32,9 +33,11 @@ static const u8 sNomiTipo[TIPI_DA_APRIRE][12] = {
     _("TERRA"), _("ROCCIA"), _("COLEOTTERO"), _("VELENO"), _("GHIACCIO"), _("NORMALE"),
 };
 
-// I due che arrivano sempre per primi, e in quest'ordine. Il resto e' a
-// sorte: dopo Justina e Mirmo il gioco puo' permettersi di sorprenderti.
-static const u8 sOrdineFisso[] = { ELITE_BUIO, ELITE_ERBA };
+// IL PRIMO E' MIRMO. Prima erano Justina e poi Mirmo, e Justina tornava ogni
+// giorno finche' non la battevi: un muro, sempre lo stesso. Adesso si comincia
+// da Mirmo; chi ti batte si riposa (vedi EliteTiHaBattuto) e dopo arriva un
+// altro. Lui torna piu' avanti, quando lo pesca l'urna.
+static const u8 sOrdineFisso[] = { ELITE_ERBA };
 
 // indiceTipo e' la posizione in sTipiScelti: i primi sei sono sempre aperti.
 bool32 TipoSbloccato(u32 indiceTipo)
@@ -53,33 +56,59 @@ bool32 TipoSbloccato(u32 indiceTipo)
 u16 SorteggiaElite(void)
 {
     u32 chiusi[TIPI_DA_APRIRE], quanti = 0, i, scelto;
+    u32 perso = VarGet(VAR_ELITE_PERSO);   // 1+indice, 0 nessuno
 
     for (i = 0; i < TIPI_DA_APRIRE; i++)
         if (!FlagGet(sFlagTipo[i]))
             chiusi[quanti++] = i;
 
     if (quanti == 0)
-        return FALSE;
+        return ELITE_TUTTI_APERTI;
 
-    // I PRIMI DUE IN ORDINE: JUSTINA, poi MIRMO. Justina e' il muro che
-    // insegna subito che gli Elite non si abbattono a spallate; Mirmo arriva
-    // dopo, quando quella lezione l'hai gia' presa. Dalla terza si sorteggia
-    // fra i tipi ancora chiusi.
+    // TI HA BATTUTO DA POCO: per qualche giorno soli sfidanti. Ci si allena,
+    // si cresce, e l'Elite si riprova piu' avanti.
+    if (VarGet(VAR_GIORNO) < VarGet(VAR_ELITE_PAUSA))
+        return ELITE_A_RIPOSO;
+
+    // prima Mirmo, se e' ancora chiuso e non e' lui che ti ha appena battuto
     scelto = TIPI_DA_APRIRE;
     for (i = 0; i < ARRAY_COUNT(sOrdineFisso); i++)
     {
-        if (!FlagGet(sFlagTipo[sOrdineFisso[i]]))
+        if (!FlagGet(sFlagTipo[sOrdineFisso[i]]) && perso != sOrdineFisso[i] + 1)
         {
             scelto = sOrdineFisso[i];
             break;
         }
     }
+    // poi a sorte, ma non quello che ti ha appena battuto (se c'e' altro)
     if (scelto == TIPI_DA_APRIRE)
-        scelto = chiusi[Random() % quanti];
+    {
+        u32 j, altri = 0;
+
+        for (j = 0; j < quanti; j++)
+            if (chiusi[j] + 1 != perso)
+                chiusi[altri++] = chiusi[j];
+        if (altri == 0)
+            altri = quanti;     // e' rimasto solo lui: tocca a lui
+        scelto = chiusi[Random() % altri];
+    }
+    // il prossimo dopo il riposo e' gia' un altro: il ricordo si cancella
+    VarSet(VAR_ELITE_PERSO, 0);
     if (MODO_COLLAUDO) DebugPrintf("ELITE: oggi il tipo %d (allenatore %d)", scelto, PRIMO_ELITE_IN_FILA + scelto);
     VarSet(VAR_ELITE_TIPO, scelto);
     VarSet(VAR_SFIDA_4, PRIMO_ELITE_IN_FILA + scelto);
-    return TRUE;
+    return ELITE_OGGI;
+}
+
+// Un Elite ti ha battuto. Riposa lui e riposi tu: i prossimi giorni sono di
+// sfidanti normali, e il prossimo Elite sara' un altro.
+void EliteTiHaBattuto(u32 quale)
+{
+    if (AttoCorrente() == ATTO_LEGA)
+        return;
+    VarSet(VAR_ELITE_PERSO, quale + 1);
+    // oggi e' gia' andato; dal giorno dopo, GIORNI_SENZA_ELITE di riposo
+    VarSet(VAR_ELITE_PAUSA, VarGet(VAR_GIORNO) + 1 + GIORNI_SENZA_ELITE);
 }
 
 // L'hai battuto: quel tipo e' tuo per la prossima corsa.

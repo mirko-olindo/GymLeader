@@ -110,8 +110,8 @@
 #define VAR_SLATEPORT_CITY_STATE                         0x4058
 #define VAR_RIVALE_GIORNO 0x4059 // il rivale: ultimo giorno in cui la sua fama e cresciuta
 #define VAR_RUSTBORO_CITY_STATE                          0x405A
-#define VAR_UNUSED_0x405B 0x405B // Unused Var
-#define VAR_UNUSED_0x405C 0x405C // Unused Var
+#define VAR_ELITE_PERSO 0x405B // l Elite che ti ha battuto per ultimo (1+indice, 0 nessuno)
+#define VAR_ELITE_PAUSA 0x405C // fino a che giorno niente Elite dopo una sconfitta
 #define VAR_MOSSDEEP_CITY_STATE                          0x405D
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_UNUSED_0x405F 0x405F // Unused Var

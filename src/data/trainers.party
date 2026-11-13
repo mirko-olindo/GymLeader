@@ -17509,9 +17509,8 @@ Pic: Justina
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
 Mugshot: Purple
-Starting Status: Wonder Room Temporary
 
 Drifblim @ Mental Herb
 Ability: Unburden
@@ -17519,10 +17518,10 @@ Level: 8
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Spe / 4 SpD
-- Minimize
-- Baton Pass
 - Tailwind
 - Shadow Ball
+- Will-O-Wisp
+- Protect
 
 Umbreon @ Leftovers
 Level: 8
@@ -17534,7 +17533,7 @@ EVs: 252 HP / 252 SpD / 4 SpA
 - Reflect
 - Protect
 
-Greninja-Battle-Bond @ Life Orb
+Greninja @ Expert Belt
 Level: 9
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe

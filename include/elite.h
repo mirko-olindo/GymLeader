@@ -21,7 +21,15 @@
 #define ELITE_BUIO         2
 
 bool32 TipoSbloccato(u32 indiceTipo);
+// Cosa dice SorteggiaElite
+#define ELITE_TUTTI_APERTI 0    // non ne resta nessuno: tocca all'asso
+#define ELITE_OGGI         1    // c'e', in VAR_SFIDA_4
+#define ELITE_A_RIPOSO     2    // ti ha appena battuto uno: oggi niente Elite
+// dopo una sconfitta contro un Elite, quanti giorni di soli sfidanti
+#define GIORNI_SENZA_ELITE 2
+
 u16 SorteggiaElite(void);
+void EliteTiHaBattuto(u32 quale);
 void ProvaEliteInTesta(void);
 u16 SbloccaTipoElite(void);
 void SbloccaTipoPerNumero(u32 i);
