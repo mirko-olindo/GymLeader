@@ -419,8 +419,7 @@ Palestra_EventScript_CartaVoce::
 	closemessage
 @ LA SPEDIZIONE: tre voci, se ne sceglie una e si parte. Il giorno
 @ passa (come porte chiuse); al ritorno si rientra dalla porta.
-	setvar VAR_PREMIO, 2
-	special ApriSchermataPremio
+	special ApriVoci
 	waitstate
 	msgbox Palestra_Text_SiParte, MSGBOX_DEFAULT
 	closemessage

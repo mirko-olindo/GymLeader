@@ -682,6 +682,7 @@ gSpecials::
 
 	def_special TornaInPalestra, waitstate=1
 	def_special PartiPerLaLeggenda, waitstate=1
+	def_special ApriVoci, waitstate=1
 	def_special QualeProva
 	def_special ProssimoNascondiglio
 	def_special LottaGuardiani, waitstate=1

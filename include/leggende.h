@@ -16,6 +16,7 @@ struct Luogo
     u16 gruppo, numero;
     u8 arrivoX, arrivoY;
     u8 fuga1X, fuga1Y, fuga2X, fuga2Y;   // dove scappa chi scappa
+    u8 mappaX, mappaY;                   // dove sta sulla mappa di Hoenn
 };
 
 struct Leggenda
@@ -33,11 +34,18 @@ u32 LivelloDellaVoce(u32 specie);
 bool32 LeggendaRegistrata(u32 specie);
 u32 QuanteRegistrate(void);
 u32 QuanteLeggendeInTutto(void);
+u32 SpecieDellaLeggenda(u32 i);
+bool32 LeggendaNumeroPresa(u32 i);
+const u8 *LuogoDellaLeggenda(u32 i);
 
 // il registro resta fra una corsa e l'altra (torneo.c)
 #define BYTE_REGISTRO 16
 void ConservaRegistro(u8 *bit);
 void RipristinaRegistro(const u8 *bit);
+
+// la schermata della voce (voce.c)
+void ApriVoci(void);
+void PosizioneSullaMappa(u32 specie, s16 *x, s16 *y);
 
 // specials
 void PartiPerLaLeggenda(void);

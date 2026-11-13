@@ -96,6 +96,22 @@ bool32 LeggendaRegistrata(u32 specie)
     return i >= 0 && FlagGet(sLeggende[i].flag);
 }
 
+// per il registro (scheda.c): la tabella resta qui dentro
+u32 SpecieDellaLeggenda(u32 i)
+{
+    return i < QUANTE_LEGGENDE ? sLeggende[i].specie : SPECIES_NONE;
+}
+
+bool32 LeggendaNumeroPresa(u32 i)
+{
+    return i < QUANTE_LEGGENDE && FlagGet(sLeggende[i].flag);
+}
+
+const u8 *LuogoDellaLeggenda(u32 i)
+{
+    return sLuoghi[sLeggende[i < QUANTE_LEGGENDE ? i : 0].luogo].nome;
+}
+
 u32 QuanteLeggendeInTutto(void)
 {
     return QUANTE_LEGGENDE;
@@ -166,6 +182,17 @@ void TitoloDellaVoce(u32 specie, u8 *dest)
     dest = StringCopy(dest, sLuoghi[sLeggende[i].luogo].nome);
     dest = StringCopy(dest, COMPOUND_STRING(" - "));
     StringCopy(dest, sNomiProva[sLeggende[i].prova]);
+}
+
+// Dove sta sulla mappa di Hoenn, in pixel: la stessa conta del cursore
+// della mappa (region_map.c), che parte da una casella a destra e due in giu'.
+void PosizioneSullaMappa(u32 specie, s16 *x, s16 *y)
+{
+    s32 i = Cerca(specie);
+    const struct Luogo *p = &sLuoghi[i < 0 ? 0 : sLeggende[i].luogo];
+
+    *x = 8 * (p->mappaX + 1) + 4;
+    *y = 8 * (p->mappaY + 2) + 4;
 }
 
 u32 LivelloDellaVoce(u32 specie)
