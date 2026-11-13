@@ -17462,7 +17462,7 @@ EVs: 252 HP / 252 SpA / 4 Atk
 === TRAINER_SFIDANTE_31 ===
 Name: ODILLA
 Class: Senza Titolo
-Pic: Psychic F
+Pic: Odilla
 Gender: Female
 Music: Female
 Double Battle: Yes
@@ -17557,7 +17557,7 @@ EVs: 252 Atk / 252 Spe / 4 HP
 === TRAINER_SFIDANTE_33 ===
 Name: DRAGO
 Class: Senza Titolo
-Pic: Dragon Tamer
+Pic: Drago
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -17599,7 +17599,7 @@ EVs: 252 SpA / 252 Spe / 4 HP
 === TRAINER_SFIDANTE_34 ===
 Name: TITO
 Class: Senza Titolo
-Pic: Black Belt
+Pic: Tito
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -17643,7 +17643,7 @@ EVs: 252 Atk / 252 Spe / 4 HP
 === TRAINER_SFIDANTE_35 ===
 Name: ALDA
 Class: Senza Titolo
-Pic: Bird Keeper
+Pic: Alda
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -17686,7 +17686,7 @@ EVs: 252 HP / 252 SpA / 4 SpD
 === TRAINER_SFIDANTE_36 ===
 Name: GERO
 Class: Senza Titolo
-Pic: Ruin Maniac
+Pic: Gero
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -17730,7 +17730,7 @@ EVs: 252 Atk / 252 Spe / 4 HP
 === TRAINER_SFIDANTE_37 ===
 Name: PIETRO
 Class: Senza Titolo
-Pic: Hiker
+Pic: Pietro
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -17774,7 +17774,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 === TRAINER_SFIDANTE_38 ===
 Name: NINO
 Class: Senza Titolo
-Pic: Bug Maniac
+Pic: Nino
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -17816,7 +17816,7 @@ EVs: 252 SpA / 252 Spe / 4 HP
 === TRAINER_SFIDANTE_39 ===
 Name: TOFFI
 Class: Senza Titolo
-Pic: Hex Maniac
+Pic: Toffi
 Gender: Female
 Music: Female
 Double Battle: Yes
@@ -17871,7 +17871,7 @@ EVs: 252 HP / 252 Def / 4 SpD
 === TRAINER_SFIDANTE_40 ===
 Name: GELA
 Class: Senza Titolo
-Pic: Beauty
+Pic: Gela
 Gender: Female
 Music: Female
 Double Battle: Yes
@@ -17914,7 +17914,7 @@ EVs: 252 Atk / 252 Spe / 4 HP
 === TRAINER_SFIDANTE_41 ===
 Name: NORMA
 Class: Senza Titolo
-Pic: Lady
+Pic: Norma
 Gender: Female
 Music: Female
 Double Battle: Yes

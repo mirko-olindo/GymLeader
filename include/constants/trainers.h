@@ -181,6 +181,16 @@ enum __attribute__((packed)) TrainerPicID
     // (64x64, PNG indicizzato a 16 colori, il colore 0 e' lo sfondo).
     TRAINER_PIC_JUSTINA,
     TRAINER_PIC_MIRMO,
+    TRAINER_PIC_ODILLA,
+    TRAINER_PIC_DRAGO,
+    TRAINER_PIC_TITO,
+    TRAINER_PIC_ALDA,
+    TRAINER_PIC_GERO,
+    TRAINER_PIC_PIETRO,
+    TRAINER_PIC_NINO,
+    TRAINER_PIC_TOFFI,
+    TRAINER_PIC_GELA,
+    TRAINER_PIC_NORMA,
     TRAINER_PIC_COUNT,
 };
 

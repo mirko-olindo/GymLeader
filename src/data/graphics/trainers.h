@@ -50,6 +50,26 @@ const u32 gTrainerFrontPic_HexManiac[] = INCGFX_U32("graphics/trainers/front_pic
 // JUSTINA, la prima Elite. Per cambiarle la faccia basta sovrascrivere il png.
 const u32 gTrainerFrontPic_Justina[] = INCGFX_U32("graphics/trainers/front_pics/justina.png", ".4bpp.smol");
 const u16 gTrainerPalette_Justina[] = INCGFX_U16("graphics/trainers/front_pics/justina.png", ".gbapal");
+const u32 gTrainerFrontPic_Odilla[] = INCGFX_U32("graphics/trainers/front_pics/odilla.png", ".4bpp.smol");
+const u16 gTrainerPalette_Odilla[] = INCGFX_U16("graphics/trainers/front_pics/odilla.png", ".gbapal");
+const u32 gTrainerFrontPic_Drago[] = INCGFX_U32("graphics/trainers/front_pics/drago.png", ".4bpp.smol");
+const u16 gTrainerPalette_Drago[] = INCGFX_U16("graphics/trainers/front_pics/drago.png", ".gbapal");
+const u32 gTrainerFrontPic_Tito[] = INCGFX_U32("graphics/trainers/front_pics/tito.png", ".4bpp.smol");
+const u16 gTrainerPalette_Tito[] = INCGFX_U16("graphics/trainers/front_pics/tito.png", ".gbapal");
+const u32 gTrainerFrontPic_Alda[] = INCGFX_U32("graphics/trainers/front_pics/alda.png", ".4bpp.smol");
+const u16 gTrainerPalette_Alda[] = INCGFX_U16("graphics/trainers/front_pics/alda.png", ".gbapal");
+const u32 gTrainerFrontPic_Gero[] = INCGFX_U32("graphics/trainers/front_pics/gero.png", ".4bpp.smol");
+const u16 gTrainerPalette_Gero[] = INCGFX_U16("graphics/trainers/front_pics/gero.png", ".gbapal");
+const u32 gTrainerFrontPic_Pietro[] = INCGFX_U32("graphics/trainers/front_pics/pietro.png", ".4bpp.smol");
+const u16 gTrainerPalette_Pietro[] = INCGFX_U16("graphics/trainers/front_pics/pietro.png", ".gbapal");
+const u32 gTrainerFrontPic_Nino[] = INCGFX_U32("graphics/trainers/front_pics/nino.png", ".4bpp.smol");
+const u16 gTrainerPalette_Nino[] = INCGFX_U16("graphics/trainers/front_pics/nino.png", ".gbapal");
+const u32 gTrainerFrontPic_Toffi[] = INCGFX_U32("graphics/trainers/front_pics/toffi.png", ".4bpp.smol");
+const u16 gTrainerPalette_Toffi[] = INCGFX_U16("graphics/trainers/front_pics/toffi.png", ".gbapal");
+const u32 gTrainerFrontPic_Gela[] = INCGFX_U32("graphics/trainers/front_pics/gela.png", ".4bpp.smol");
+const u16 gTrainerPalette_Gela[] = INCGFX_U16("graphics/trainers/front_pics/gela.png", ".gbapal");
+const u32 gTrainerFrontPic_Norma[] = INCGFX_U32("graphics/trainers/front_pics/norma.png", ".4bpp.smol");
+const u16 gTrainerPalette_Norma[] = INCGFX_U16("graphics/trainers/front_pics/norma.png", ".gbapal");
 // MIRMO, la seconda Elite. Stessa storia: si sovrascrive il png.
 const u32 gTrainerFrontPic_Mirmo[] = INCGFX_U32("graphics/trainers/front_pics/mirmo.png", ".4bpp.smol");
 const u16 gTrainerPalette_Mirmo[] = INCGFX_U16("graphics/trainers/front_pics/mirmo.png", ".gbapal");
@@ -1236,6 +1256,46 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Justina, gTrainerPalette_Justina),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_ODILLA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Odilla, gTrainerPalette_Odilla),
+    },
+    [TRAINER_PIC_DRAGO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Drago, gTrainerPalette_Drago),
+    },
+    [TRAINER_PIC_TITO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Tito, gTrainerPalette_Tito),
+    },
+    [TRAINER_PIC_ALDA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Alda, gTrainerPalette_Alda),
+    },
+    [TRAINER_PIC_GERO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Gero, gTrainerPalette_Gero),
+    },
+    [TRAINER_PIC_PIETRO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Pietro, gTrainerPalette_Pietro),
+    },
+    [TRAINER_PIC_NINO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Nino, gTrainerPalette_Nino),
+    },
+    [TRAINER_PIC_TOFFI] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Toffi, gTrainerPalette_Toffi),
+    },
+    [TRAINER_PIC_GELA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Gela, gTrainerPalette_Gela),
+    },
+    [TRAINER_PIC_NORMA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Norma, gTrainerPalette_Norma),
     },
     [TRAINER_PIC_MIRMO] =
     {
