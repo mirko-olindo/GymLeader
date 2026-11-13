@@ -17412,6 +17412,8 @@ Gender: Male
 Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Green
+Starting Status: Grassy Terrain
 
 Venusaur @ Black Sludge
 Level: 8
@@ -17465,6 +17467,8 @@ Gender: Female
 Music: Female
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Pink
+Starting Status: Trick Room Temporary
 
 Hatterene @ Life Orb
 Ability: Magic Bounce
@@ -17506,6 +17510,8 @@ Gender: Female
 Music: Female
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction
+Mugshot: Purple
+Starting Status: Wonder Room Temporary
 
 Drifblim @ Mental Herb
 Ability: Unburden
@@ -17556,6 +17562,8 @@ Gender: Male
 Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Blue
+Starting Status: Sea Of Fire Player Temporary
 
 Haxorus @ Life Orb
 Ability: Mold Breaker
@@ -17596,6 +17604,8 @@ Gender: Male
 Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Yellow
+Starting Status: Rainbow Opponent Temporary
 
 Conkeldurr @ Flame Orb
 Ability: Guts
@@ -17638,6 +17648,8 @@ Gender: Male
 Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Blue
+Starting Status: Tailwind Opponent Temporary
 
 Talonflame @ Life Orb
 Ability: Gale Wings
@@ -17679,6 +17691,8 @@ Gender: Male
 Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Yellow
+Starting Status: Swamp Player Temporary
 
 Excadrill @ Focus Sash
 Ability: Mold Breaker
@@ -17721,6 +17735,8 @@ Gender: Male
 Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Yellow
+Starting Status: Stealth Rock Player
 
 Gigalith @ Leftovers
 Ability: Sand Stream
@@ -17763,6 +17779,8 @@ Gender: Male
 Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Green
+Starting Status: Sticky Web Player
 
 Golisopod @ Focus Sash
 Level: 8
@@ -17803,6 +17821,8 @@ Gender: Female
 Music: Female
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Purple
+Starting Status: Toxic Spikes Player L1
 
 Amoonguss @ Rocky Helmet
 Ability: Regenerator
@@ -17856,6 +17876,8 @@ Gender: Female
 Music: Female
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Blue
+Starting Status: Misty Terrain Temporary
 
 Froslass @ Focus Sash
 Ability: Cursed Body
@@ -17897,6 +17919,8 @@ Gender: Female
 Music: Female
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+Mugshot: Pink
+Starting Status: Magic Room Temporary
 
 Obstagoon @ Flame Orb
 Ability: Guts
