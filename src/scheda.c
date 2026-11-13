@@ -31,6 +31,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "leggende.h"
+#include "rivale.h"
 #include "sfondo.h"
 
 #define COLONNE   8
@@ -199,11 +200,17 @@ static void Scheda(void)
     Numero(riga, COMPOUND_STRING("Staff "), QuantoStaff());
     Riga(FIN_CORPO, 96, 32, sChiaro, riga);
 
-    // I TIPI: accesi quelli aperti, spenti quelli che un Elite tiene chiusi
-    Riga(FIN_CORPO, 0, 52, sSpento, COMPOUND_STRING("Tipi aperti"));
+    // IL RIVALE: a che punto e' lui
+    Riga(FIN_CORPO, 0, 48, sSpento, COMPOUND_STRING("Rivale"));
+    DescriviRivale(riga);
+    Riga(FIN_CORPO, 48, 48, sChiaro, riga);
+
+    // I TIPI: accesi quelli aperti, spenti quelli che un Elite tiene chiusi.
+    // Sei colonne in carattere piccolo: con quello normale uscivano dal
+    // riquadro in basso.
     for (i = 0; i < 18; i++)
-        Riga(FIN_CORPO, (i % 4) * 56, 68 + (i / 4) * 12,
-             TipoSbloccato(i) ? sChiaro : sSpento, sNomiTipo[i]);
+        AddTextPrinterParameterized3(FIN_CORPO, FONT_SMALL, (i % 6) * 37, 68 + (i / 6) * 12,
+                                     TipoSbloccato(i) ? sChiaro : sSpento, TEXT_SKIP_DRAW, sNomiTipo[i]);
     CopyWindowToVram(FIN_CORPO, COPYWIN_FULL);
 }
 

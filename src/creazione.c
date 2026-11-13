@@ -158,6 +158,15 @@ static const u16 sRiferimenti[N_TIPI][4] = {
     {SPECIES_SLAKING,   SPECIES_SNORLAX,  SPECIES_BLISSEY,  SPECIES_ZANGOOSE},
 };
 
+// I quattro Pokemon noti di un tipo (indice 0..17): il rivale ci fa la squadra.
+u32 RiferimentoDelTipo(u32 tipo, u32 i)
+{
+    if (tipo >= N_TIPI)
+        tipo = 0;
+    return sRiferimenti[tipo][i % 4];
+}
+
+
 // I nomi dei tipi che ha il gioco sono in inglese. Questi sono i nostri.
 static const u8 sNomiTipi[N_TIPI][12] = {
     _("FUOCO"), _("ACQUA"), _("ELETTRO"), _("SPETTRO"), _("ACCIAIO"), _("FOLLETTO"),

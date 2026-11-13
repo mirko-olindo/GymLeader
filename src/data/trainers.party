@@ -18418,3 +18418,29 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Team
 - Ice Beam
 - Rest
+
+=== TRAINER_RIVALE_M ===
+Name: ETTORE
+Class: Rival
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Smart Switching
+Mugshot: Blue
+
+Zigzagoon
+Level: 5
+
+=== TRAINER_RIVALE_F ===
+Name: ELENA
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Smart Switching
+Mugshot: Pink
+
+Zigzagoon
+Level: 5

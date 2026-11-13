@@ -216,6 +216,7 @@ Palestra_EventScript_InFila::
 @ La fila e' sempre di cinque: cinque sfide e la giornata e' finita.
 Palestra_EventScript_PreparaCoda::
 	clearflag FLAG_BACHECA_FATTA
+	clearflag FLAG_RIVALE_OGGI
 	clearflag FLAG_SFIDANTE_0
 	clearflag FLAG_SFIDANTE_1
 	clearflag FLAG_SFIDANTE_2
@@ -307,6 +308,52 @@ Palestra_EventScript_GiornataNormale::
 	waitmovement 0
 	return
 
+@ --- IL RIVALE: entra dalla porta del Campione (mai insieme) ---
+Palestra_EventScript_Rivale::
+	specialvar VAR_0x8008, OggiRivale
+	goto_if_eq VAR_0x8008, 0, Palestra_EventScript_RivaleNo
+	msgbox Palestra_Text_RivaleBussa, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_CAMPIONE_VIA
+	addobject 14
+	applymovement 14, Palestra_Mov_CampioneSale
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Palestra_Mov_GuardaCampione
+	waitmovement 0
+	msgbox Palestra_Text_Rivale1, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_0x8008, 2, Palestra_EventScript_RivaleF
+	cleartrainerflag TRAINER_RIVALE_M
+	trainerbattle_no_intro TRAINER_RIVALE_M, Palestra_Text_RivaleBattuto
+	goto Palestra_EventScript_RivaleDopo
+Palestra_EventScript_RivaleF::
+	cleartrainerflag TRAINER_RIVALE_F
+	trainerbattle_no_intro TRAINER_RIVALE_F, Palestra_Text_RivaleBattuto
+Palestra_EventScript_RivaleDopo::
+	specialvar VAR_RESULT, EsitoRivale
+	goto_if_eq VAR_RESULT, 1, Palestra_EventScript_RivaleVinto
+	msgbox Palestra_Text_RivalePerso, MSGBOX_DEFAULT
+	goto Palestra_EventScript_RivaleVia
+Palestra_EventScript_RivaleVinto::
+	call Palestra_EventScript_EsultaComune
+	msgbox Palestra_Text_RivaleVinto, MSGBOX_DEFAULT
+Palestra_EventScript_RivaleVia::
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	applymovement 14, Palestra_Mov_CampioneEsce
+	waitmovement 0
+	removeobject 14
+	setflag FLAG_CAMPIONE_VIA
+Palestra_EventScript_RivaleNo::
+	return
+
+Palestra_EventScript_EsultaComune::
+	applymovement 15, Palestra_Mov_EsultaComune
+	applymovement 16, Palestra_Mov_EsultaComune
+	applymovement 17, Palestra_Mov_EsultaComune
+	waitmovement 0
+	return
+
 @ --- IL CAMPIONE: l'ultima porta della corsa ---
 @ Sette giornate alla Lega senza cadere, e alla fine della settima
 @ bussa lui. Batterlo vince la corsa; perdere la chiude, come ogni
@@ -317,6 +364,7 @@ Palestra_EventScript_Campione::
 	call Common_EventScript_OutOfCenterPartyHeal
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
 	clearflag FLAG_CAMPIONE_VIA
+	setvar VAR_OBJ_GFX_ID_D, OBJ_EVENT_GFX_WALLACE
 @ la sala trema, e tutti si girano verso la porta
 	applymovement 15, Palestra_Mov_GuardaPorta
 	applymovement 16, Palestra_Mov_GuardaPorta
@@ -811,6 +859,26 @@ Palestra_Text_CuraChiesta:
 Palestra_Text_InFila:
 	.string "Aspetto il mio turno.$"
 
+Palestra_Text_RivaleBussa:
+	.string "Qualcuno entra senza fare la fila.$"
+
+Palestra_Text_Rivale1:
+	.string "Sono {STR_VAR_1}, capopalestra\n"
+	.string "{STR_VAR_2}. Abbiamo aperto insieme.\p"
+	.string "La mia fama e' {STR_VAR_3}.\n"
+	.string "Vediamo chi vale di piu'!$"
+
+Palestra_Text_RivaleBattuto:
+	.string "Stavolta hai vinto tu.$"
+
+Palestra_Text_RivaleVinto:
+	.string "{STR_VAR_1} se ne va a testa bassa.\n"
+	.string "La sua fama scende a {STR_VAR_3}.$"
+
+Palestra_Text_RivalePerso:
+	.string "{STR_VAR_1}: Te l'avevo detto.\n"
+	.string "La mia fama sale a {STR_VAR_3}!$"
+
 Palestra_Text_Tifoso:
 	.string "Sono venuto apposta per vederti\n"
 	.string "lottare. Non deludermi!$"
@@ -837,6 +905,24 @@ Palestra_Mov_GuardaCampione:
 
 Palestra_Mov_GuardaPorta:
 	face_down
+	step_end
+
+Palestra_Mov_CampioneEsce:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+Palestra_Mov_EsultaComune:
+	jump_in_place_down
+	jump_in_place_down
 	step_end
 
 

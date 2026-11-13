@@ -922,6 +922,10 @@
 #define TRAINER_CAPO_6                         909
 #define TRAINER_CAPO_7                         910
 #define TRAINER_CAPO_8                         911
+// Il rivale: un capopalestra nuovo come te (src/rivale.c). Due schede, una
+// per sesso: e' il contrario del tuo personaggio.
+#define TRAINER_RIVALE_M                       912
+#define TRAINER_RIVALE_F                       913
 #define CAPO_PRIMO                             904
 #define CAPO_ULTIMO                            911
 
@@ -1028,7 +1032,7 @@
 //
 // Non da' nessun errore in compilazione: e' solo aritmetica che sfora.
 
-#define TRAINERS_COUNT_EMERALD     912
+#define TRAINERS_COUNT_EMERALD     914
 #define MAX_TRAINERS_COUNT_EMERALD 960   // 896 servono, 64 di margine
 
 #if IS_FRLG

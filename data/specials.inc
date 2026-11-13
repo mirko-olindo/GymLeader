@@ -689,6 +689,8 @@ gSpecials::
 	def_special GuardianiBattuti
 	def_special LottaLeggenda, waitstate=1
 	def_special EsitoLeggenda
+	def_special OggiRivale
+	def_special EsitoRivale
 	def_special SistemaLaSquadra, waitstate=1
 	def_special ArmaLaPortaDiCasa
 

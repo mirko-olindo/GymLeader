@@ -104,11 +104,11 @@
 #define VAR_LEGG_PASSO 0x4052 // le leggende: quante volte e' gia' scappato
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
-#define VAR_UNUSED_0x4055 0x4055 // Unused Var
-#define VAR_UNUSED_0x4056 0x4056 // Unused Var
+#define VAR_RIVALE_TIPO 0x4055 // il rivale: il tipo della sua palestra (1..18)
+#define VAR_FAMA_RIVALE 0x4056 // il rivale: la sua fama
 #define VAR_PETALBURG_CITY_STATE                         0x4057
 #define VAR_SLATEPORT_CITY_STATE                         0x4058
-#define VAR_UNUSED_0x4059 0x4059 // Unused Var
+#define VAR_RIVALE_GIORNO 0x4059 // il rivale: ultimo giorno in cui la sua fama e cresciuta
 #define VAR_RUSTBORO_CITY_STATE                          0x405A
 #define VAR_UNUSED_0x405B 0x405B // Unused Var
 #define VAR_UNUSED_0x405C 0x405C // Unused Var

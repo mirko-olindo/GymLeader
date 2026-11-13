@@ -3,6 +3,7 @@
 
 bool32 CreazioneInCorso(void);
 void AzzeraCreazione(void);
+u32 RiferimentoDelTipo(u32 tipo, u32 i);
 void CB2_CreazioneCapopalestra(void);
 void CB2_NewGameAppenaCreato(void);
 

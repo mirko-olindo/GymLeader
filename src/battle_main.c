@@ -12,6 +12,7 @@
 #include "battle_hold_effects.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "rivale.h"
 #include "passivi.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
@@ -2283,6 +2284,20 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 
     if (trainerNum == TRAINER_SECRET_BASE)
         return 0;
+    // IL RIVALE: la squadra non sta nella scheda, dipende dal suo tipo (che
+    // dipende dal tuo) e dalla sua fama. Vedi src/rivale.c.
+    if (TrainerERivale(trainerNum))
+    {
+        u16 specie[PARTY_SIZE];
+        s32 bonus;
+        u32 i, quanti = SquadraRivale(specie, &bonus);
+
+        ZeroPartyMons(party);
+        for (i = 0; i < quanti; i++)
+            CreateMon(&party[i], specie[i], 5, Random32(), OTID_STRUCT_RANDOM_NO_SHINY);
+        ScalaSquadraSfidante(party, quanti, bonus, trainerNum);
+        return quanti;
+    }
     if (GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         struct Trainer tempTrainer;

@@ -71,6 +71,8 @@ PalestraVolante_EventScript_Ricevi::
 @ giornata (allenamento, spedizione, voce) la fila oggi non c'e'.
 	call Palestra_EventScript_Bacheca
 	goto_if_eq VAR_RESULT, 1, PalestraVolante_EventScript_InPausa
+@ IL RIVALE: certi giorni entra prima della fila
+	call Palestra_EventScript_Rivale
 	msgbox Palestra_Text_ApriPorta, MSGBOX_DEFAULT
 	call PalestraVolante_EventScript_Fila
 	goto_if_ne VAR_FASE, 1, PalestraVolante_EventScript_InPausa
