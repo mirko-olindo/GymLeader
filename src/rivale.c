@@ -54,6 +54,12 @@ static u32 Tipo(void)
     return t;
 }
 
+// il nome di un tipo, da VAR_TIPO (1..18): serve anche al menu Start
+const u8 *NomeTipoPalestra(u32 tipo)
+{
+    return sNomiTipo[(tipo >= 1 && tipo <= 18) ? tipo - 1 : 0];
+}
+
 bool32 TrainerERivale(u32 trainerNum)
 {
     return trainerNum == TRAINER_RIVALE_M || trainerNum == TRAINER_RIVALE_F;

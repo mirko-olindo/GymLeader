@@ -38,6 +38,7 @@
 #include "sound.h"
 #include "start_menu.h"
 #include "scheda.h"
+#include "rivale.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
@@ -157,6 +158,21 @@ static const struct WindowTemplate sWindowTemplate_SafariBalls = {
     .paletteNum = 15,
     .baseBlock = 0x8
 };
+
+// LA TARGA DELLA PALESTRA: in alto a sinistra mentre il menu e' aperto,
+// tipo, giorno, fama e rispetto. Prende il posto della finestra delle Safari
+// Ball (che qui non servono mai), quindi stesse tessere.
+static const struct WindowTemplate sWindowTemplate_Palestra = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 12,
+    .height = 6,
+    .paletteNum = 15,
+    .baseBlock = 0x8
+};
+EWRAM_DATA static u8 sPalestraWindowId = 0;
+EWRAM_DATA static bool8 sPalestraAperta = FALSE;
 
 static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
 {
@@ -479,8 +495,43 @@ static void ShowPyramidFloorWindow(void)
     CopyWindowToVram(sBattlePyramidFloorWindowId, COPYWIN_GFX);
 }
 
+static void ShowPalestraWindow(void)
+{
+    u8 riga[32];
+
+    sPalestraWindowId = AddWindow(&sWindowTemplate_Palestra);
+    if (sPalestraWindowId == WINDOW_NONE)
+        return;
+    sPalestraAperta = TRUE;
+    PutWindowTilemap(sPalestraWindowId);
+    DrawStdWindowFrame(sPalestraWindowId, FALSE);
+    FillWindowPixelBuffer(sPalestraWindowId, PIXEL_FILL(1));
+    StringCopy(riga, COMPOUND_STRING("PALESTRA "));
+    StringAppend(riga, NomeTipoPalestra(VarGet(VAR_TIPO)));
+    AddTextPrinterParameterized(sPalestraWindowId, FONT_NORMAL, riga, 0, 1, TEXT_SKIP_DRAW, NULL);
+    StringCopy(riga, COMPOUND_STRING("Giorno "));
+    ConvertIntToDecimalStringN(gStringVar1, VarGet(VAR_GIORNO), STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(riga, gStringVar1);
+    AddTextPrinterParameterized(sPalestraWindowId, FONT_NORMAL, riga, 0, 17, TEXT_SKIP_DRAW, NULL);
+    StringCopy(riga, COMPOUND_STRING("Fama "));
+    ConvertIntToDecimalStringN(gStringVar1, VarGet(VAR_FAMA), STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(riga, gStringVar1);
+    StringAppend(riga, COMPOUND_STRING("  Risp. "));
+    ConvertIntToDecimalStringN(gStringVar1, VarGet(VAR_RISPETTO), STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(riga, gStringVar1);
+    AddTextPrinterParameterized(sPalestraWindowId, FONT_SMALL, riga, 0, 33, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sPalestraWindowId, COPYWIN_GFX);
+}
+
 static void RemoveExtraStartMenuWindows(void)
 {
+    if (sPalestraAperta)
+    {
+        ClearStdWindowAndFrameToTransparent(sPalestraWindowId, FALSE);
+        CopyWindowToVram(sPalestraWindowId, COPYWIN_GFX);
+        RemoveWindow(sPalestraWindowId);
+        sPalestraAperta = FALSE;
+    }
     if (GetSafariZoneFlag())
     {
         ClearStdWindowAndFrameToTransparent(sSafariBallsWindowId, FALSE);
@@ -549,6 +600,8 @@ static bool32 InitStartMenuStep(void)
             ShowSafariBallsWindow();
         if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             ShowPyramidFloorWindow();
+        else if (!GetSafariZoneFlag() && VarGet(VAR_TIPO) != 0)
+            ShowPalestraWindow();
         sInitStartMenuData[0]++;
         break;
     case 4:
@@ -772,7 +825,8 @@ static bool8 StartMenuPlayerNameCallback(void)
 
 static bool8 StartMenuSaveCallback(void)
 {
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+    // anche la targa della palestra: la finestra del salvataggio va proprio li'
+    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || sPalestraAperta)
         RemoveExtraStartMenuWindows();
 
     gMenuCallback = SaveStartCallback; // Display save menu

@@ -13,5 +13,6 @@ u16 EsitoRivale(void);
 u32 SquadraRivale(u16 *specie, s32 *bonus);
 void DescriviRivale(u8 *dest);
 bool32 TrainerERivale(u32 trainerNum);
+const u8 *NomeTipoPalestra(u32 tipo);
 
 #endif // GUARD_RIVALE_H

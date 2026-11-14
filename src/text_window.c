@@ -1,4 +1,8 @@
 #include "global.h"
+#include "event_data.h"
+#include "palette.h"
+#include "constants/rgb.h"
+#include "tinte_box.h"
 #include "text.h"
 #include "text_window.h"
 #include "window.h"
@@ -59,6 +63,24 @@ static const u16 sTextWindowPalettes[][16] =
     INCGFX_U16("graphics/text_window/text_pal3.pal", ".gbapal"),
     INCGFX_U16("graphics/text_window/text_pal4.pal", ".gbapal")
 };
+
+// IL COLORE DELLA PALESTRA. Il box dei dialoghi e la cornice dei menu (la
+// numero 1, quella di partenza) hanno la fascia del colore del tuo tipo: gli
+// indici 10-15 della tavolozza li riscrive sTinteBox (monta_box.py). Gli
+// indici 1-9 sono del testo e restano com'erano.
+static EWRAM_DATA u16 sTavolozzaTinta[16] = {0};
+
+static const u16 *ColoreDellaPalestra(const u16 *base)
+{
+    u32 tipo = VarGet(VAR_TIPO), i;
+
+    if (tipo >= ARRAY_COUNT(sTinteBox))
+        tipo = 0;
+    CpuCopy16(base, sTavolozzaTinta, sizeof(sTavolozzaTinta));
+    for (i = 0; i < 6; i++)
+        sTavolozzaTinta[10 + i] = sTinteBox[tipo][i];
+    return sTavolozzaTinta;
+}
 
 static const struct TilesPal sWindowFrames[WINDOW_FRAMES_COUNT] =
 {
@@ -122,7 +144,8 @@ void LoadUserWindowBorderGfx_(u8 windowId, u16 destOffset, u8 palOffset)
 void LoadWindowGfx(u8 windowId, u8 frameId, u16 destOffset, u8 palOffset)
 {
     LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), sWindowFrames[frameId].tiles, 0x120, destOffset);
-    LoadPalette(sWindowFrames[frameId].pal, palOffset, PLTT_SIZE_4BPP);
+    LoadPalette(frameId == 0 ? ColoreDellaPalestra(sWindowFrames[0].pal) : sWindowFrames[frameId].pal,
+                palOffset, PLTT_SIZE_4BPP);
 }
 
 void LoadUserWindowBorderGfx(u8 windowId, u16 destOffset, u8 palOffset)
@@ -204,14 +227,17 @@ const u16 *GetTextWindowPalette(u8 id)
 
 const u16 *GetOverworldTextboxPalettePtr(void)
 {
-    return gMessageBox_Pal;
+    return ColoreDellaPalestra(gMessageBox_Pal);
 }
 
 // Effectively LoadUserWindowBorderGfx but specifying the bg directly instead of a window from that bg
 void LoadUserWindowBorderGfxOnBg(u8 bg, u16 destOffset, u8 palOffset)
 {
     LoadBgTiles(bg, sWindowFrames[gSaveBlock2Ptr->optionsWindowFrameType].tiles, 0x120, destOffset);
-    LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, palOffset, PLTT_SIZE_4BPP);
+    LoadPalette(gSaveBlock2Ptr->optionsWindowFrameType == 0
+                ? ColoreDellaPalestra(sWindowFrames[0].pal)
+                : GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal,
+                palOffset, PLTT_SIZE_4BPP);
 }
 
 void LoadDexNavWindowGfx(u8 windowId, u16 destOffset, u8 palOffset)
