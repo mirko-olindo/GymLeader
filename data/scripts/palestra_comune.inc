@@ -217,6 +217,7 @@ Palestra_EventScript_InFila::
 Palestra_EventScript_PreparaCoda::
 	clearflag FLAG_BACHECA_FATTA
 	clearflag FLAG_RIVALE_OGGI
+	clearflag FLAG_SORPRESA_OGGI
 	clearflag FLAG_SFIDANTE_0
 	clearflag FLAG_SFIDANTE_1
 	clearflag FLAG_SFIDANTE_2
@@ -240,6 +241,10 @@ Palestra_EventScript_Tifoso::
 @ --- il registro: a che punto sei ---
 Palestra_EventScript_Registro::
 	lockall
+@ chi insiste col registro trova una pagina in piu'
+	addvar VAR_TEMP_7, 1
+	goto_if_unset FLAG_REGISTRO_SEGRETO, Palestra_EventScript_RegistroForse
+Palestra_EventScript_RegistroNormale::
 	buffernumberstring 0, VAR_GIORNO
 	buffernumberstring 1, VAR_FAMA
 	buffernumberstring 2, VAR_RISPETTO
@@ -306,6 +311,109 @@ Palestra_EventScript_GiornataNormale::
 @ quando ci si SALE: restandoci fermi sopra non succede niente.
 	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
 	waitmovement 0
+	return
+
+Palestra_EventScript_RegistroForse::
+	goto_if_lt VAR_TEMP_7, 10, Palestra_EventScript_RegistroNormale
+	setflag FLAG_REGISTRO_SEGRETO
+	msgbox Palestra_Text_RegistroSegreto, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 3
+	releaseall
+	end
+
+@ --- LE SORPRESE: cosa sono sta in design/segreti.md ---
+Palestra_EventScript_Sorpresa::
+	specialvar VAR_0x8008, SorpresaDelGiorno
+	goto_if_eq VAR_0x8008, 1, Palestra_EventScript_SorpresaNatale
+	goto_if_eq VAR_0x8008, 2, Palestra_EventScript_SorpresaCapodanno
+	goto_if_eq VAR_0x8008, 3, Palestra_EventScript_SorpresaHalloween
+	goto_if_eq VAR_0x8008, 4, Palestra_EventScript_SorpresaVenerdi
+	goto_if_eq VAR_0x8008, 5, Palestra_EventScript_SorpresaLuccica
+	goto_if_eq VAR_0x8008, 6, Palestra_EventScript_SorpresaSpecchio
+	goto_if_eq VAR_0x8008, 7, Palestra_EventScript_SorpresaAutore
+	return
+
+Palestra_EventScript_SorpresaNatale::
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Palestra_Text_Natale, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+	setvar VAR_PREMIO, 3
+	call Palestra_EventScript_Premio
+	return
+
+Palestra_EventScript_SorpresaCapodanno::
+	playfanfare MUS_LEVEL_UP
+	msgbox Palestra_Text_Capodanno, MSGBOX_DEFAULT
+	waitfanfare
+	addvar VAR_FAMA, 25
+	addvar VAR_RISPETTO, 5
+	closemessage
+	return
+
+Palestra_EventScript_SorpresaHalloween::
+	msgbox Palestra_Text_Halloween, MSGBOX_DEFAULT
+	closemessage
+	special RegaloDiHalloween
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Palestra_Text_PresoCromatico, MSGBOX_DEFAULT
+	call Palestra_EventScript_ForseSquadraPiena
+	return
+
+Palestra_EventScript_SorpresaVenerdi::
+	msgbox Palestra_Text_Venerdi17, MSGBOX_DEFAULT
+	closemessage
+	return
+
+Palestra_EventScript_SorpresaLuccica::
+	playse SE_SHINY
+	msgbox Palestra_Text_Luccica, MSGBOX_DEFAULT
+	closemessage
+	return
+
+Palestra_EventScript_SorpresaAutore::
+	msgbox Palestra_Text_Autore, MSGBOX_DEFAULT
+	closemessage
+	special RegaloDellAutore
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Palestra_Text_PresoCromatico, MSGBOX_DEFAULT
+	call Palestra_EventScript_ForseSquadraPiena
+	return
+
+@ LO SPECCHIO: entra qualcuno identico a te, con la tua squadra
+Palestra_EventScript_SorpresaSpecchio::
+	msgbox Palestra_Text_SpecchioBussa, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_CAMPIONE_VIA
+	addobject 14
+	applymovement 14, Palestra_Mov_CampioneSale
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Palestra_Mov_GuardaCampione
+	waitmovement 0
+	msgbox Palestra_Text_Specchio1, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_0x8009, 2, Palestra_EventScript_SpecchioF
+	cleartrainerflag TRAINER_SPECCHIO_M
+	trainerbattle_no_intro TRAINER_SPECCHIO_M, Palestra_Text_SpecchioBattuto
+	goto Palestra_EventScript_SpecchioDopo
+Palestra_EventScript_SpecchioF::
+	cleartrainerflag TRAINER_SPECCHIO_F
+	trainerbattle_no_intro TRAINER_SPECCHIO_F, Palestra_Text_SpecchioBattuto
+Palestra_EventScript_SpecchioDopo::
+	specialvar VAR_RESULT, EsitoSpecchio
+	goto_if_eq VAR_RESULT, 1, Palestra_EventScript_SpecchioVinto
+	msgbox Palestra_Text_SpecchioPerso, MSGBOX_DEFAULT
+	goto Palestra_EventScript_SpecchioVia
+Palestra_EventScript_SpecchioVinto::
+	call Palestra_EventScript_EsultaComune
+	msgbox Palestra_Text_SpecchioVinto, MSGBOX_DEFAULT
+Palestra_EventScript_SpecchioVia::
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	applymovement 14, Palestra_Mov_CampioneEsce
+	waitmovement 0
+	removeobject 14
+	setflag FLAG_CAMPIONE_VIA
 	return
 
 @ --- IL RIVALE: entra dalla porta del Campione (mai insieme) ---
@@ -878,6 +986,59 @@ Palestra_Text_RivaleVinto:
 Palestra_Text_RivalePerso:
 	.string "{STR_VAR_1}: Te l'avevo detto.\n"
 	.string "La mia fama sale a {STR_VAR_3}!$"
+
+Palestra_Text_RegistroSegreto:
+	.string "In fondo al registro c'e' una pagina\n"
+	.string "scritta a mano.\p"
+	.string "Se stai leggendo questo, hai\n"
+	.string "insistito parecchio. Bravo.\p"
+	.string "Ecco un regalo da chi ha fatto\n"
+	.string "questa palestra. - M.$"
+
+Palestra_Text_Natale:
+	.string "Sulla postazione c'e' un pacco con\n"
+	.string "un fiocco rosso. Buon Natale!$"
+
+Palestra_Text_Capodanno:
+	.string "Fuori fanno festa per l'anno nuovo.\n"
+	.string "Tutta la citta' parla di te!$"
+
+Palestra_Text_Halloween:
+	.string "Una zucca e' apparsa davanti alla\n"
+	.string "porta. Dentro si muove qualcosa...$"
+
+Palestra_Text_Venerdi17:
+	.string "Venerdi' 17. Si e' rotto lo specchio\n"
+	.string "del bagno e piove dal soffitto.\p"
+	.string "Oggi gli sfidanti sono piu' forti,\n"
+	.string "ma i premi valgono di piu'.$"
+
+Palestra_Text_Luccica:
+	.string "C'e' una luce strana, stamattina.\n"
+	.string "Tutto sembra brillare...$"
+
+Palestra_Text_Autore:
+	.string "Una lettera senza francobollo:\p"
+	.string "Lo sapevo che saresti stato tu.\n"
+	.string "Tienilo, ha le corna come me.$"
+
+Palestra_Text_SpecchioBussa:
+	.string "Qualcuno entra. Ha la tua faccia.$"
+
+Palestra_Text_Specchio1:
+	.string "Io sono te, da un'altra palestra.\n"
+	.string "Stessa squadra. Vediamo chi vince.$"
+
+Palestra_Text_SpecchioBattuto:
+	.string "Allora sei tu quello vero.$"
+
+Palestra_Text_SpecchioVinto:
+	.string "Il tuo doppio svanisce. La notizia\n"
+	.string "fa il giro della citta'!$"
+
+Palestra_Text_SpecchioPerso:
+	.string "Il tuo doppio sorride e se ne va.\n"
+	.string "Forse il vero era lui...$"
 
 Palestra_Text_Tifoso:
 	.string "Sono venuto apposta per vederti\n"

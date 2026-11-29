@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sorprese.h"
 #include "overworld.h"
 #include "creazione.h"
 #include "palestre.h"
@@ -2010,6 +2011,8 @@ void CB2_NuovaPartitaConCreazione(void)
 void CB2_NewGameAppenaCreato(void)
 {
     sCreazioneAperta = FALSE;
+    // il nome e' scelto: certi nomi aprono qualcosa (src/sorprese.c)
+    NomiSegreti();
     if (MODO_COLLAUDO) DebugPrintf("TAPPA 5: mondo. squadra=%d borsa=%d exp=%d",
                                    FlagGet(FLAG_SYS_POKEMON_GET),
                                    FlagGet(FLAG_SYS_POKEDEX_GET),

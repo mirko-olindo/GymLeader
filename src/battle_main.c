@@ -1,4 +1,5 @@
 #include "global.h"
+#include "text_window.h"
 #include "torneo.h"
 #include "nomi_elite.h"
 #include "config/palestra.h"
@@ -13,6 +14,7 @@
 #include "battle_interface.h"
 #include "battle_main.h"
 #include "rivale.h"
+#include "sorprese.h"
 #include "passivi.h"
 #include "battle_message.h"
 #include "battle_pyramid.h"
@@ -2286,6 +2288,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         return 0;
     // IL RIVALE: la squadra non sta nella scheda, dipende dal suo tipo (che
     // dipende dal tuo) e dalla sua fama. Vedi src/rivale.c.
+    // LO SPECCHIO: la tua squadra, identica
+    if (TrainerESpecchio(trainerNum))
+    {
+        ZeroPartyMons(party);
+        return SquadraSpecchio(party);
+    }
     if (TrainerERivale(trainerNum))
     {
         u16 specie[PARTY_SIZE];
@@ -2295,7 +2303,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         ZeroPartyMons(party);
         for (i = 0; i < quanti; i++)
             CreateMon(&party[i], specie[i], 5, Random32(), OTID_STRUCT_RANDOM_NO_SHINY);
-        ScalaSquadraSfidante(party, quanti, bonus, trainerNum);
+        ScalaSquadraSfidante(party, quanti, bonus + LivelliInPiuOggi(), trainerNum);
         return quanti;
     }
     if (GetTrainerStructFromId(trainerNum)->overrideTrainer)
@@ -2333,6 +2341,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 
         if (FlagGet(FLAG_TORNEO))
             bonus = BONUS_TORNEO;
+        // le giornate speciali e la modalita' sfida (src/sorprese.c)
+        bonus += LivelliInPiuOggi();
 
         ScalaSquadraSfidante(party, retVal, bonus, trainerNum);
     }
@@ -2515,7 +2525,7 @@ void CB2_InitEndLinkBattle(void)
         gBattle_BG3_Y = 0;
 
         InitBattleBgsVideo();
-        LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
+        CaricaTavolozzaLotta(2);
         LoadBattleMenuWindowGfx();
         ResetSpriteData();
         ResetTasks();

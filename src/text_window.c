@@ -225,6 +225,27 @@ const u16 *GetTextWindowPalette(u8 id)
     return (const u16 *)(sTextWindowPalettes) + id;
 }
 
+// E IL BOX DELLA LOTTA: in Smeraldo ha le strisce arancio (indici 12-14 della
+// prima tavolozza). Diventano del colore della tua palestra.
+void CaricaTavolozzaLotta(u32 quante)
+{
+    static EWRAM_DATA u16 sLotta[32] = {0};
+    u32 tipo = VarGet(VAR_TIPO);
+
+    if (tipo >= ARRAY_COUNT(sTinteBox))
+        tipo = 0;
+    if (quante > 2)
+        quante = 2;
+    CpuCopy16(gBattleTextboxPalette, sLotta, sizeof(sLotta));
+    if (tipo != 0)
+    {
+        sLotta[12] = sTinteBox[tipo][0];   // la fascia scura
+        sLotta[13] = sTinteBox[tipo][2];   // la fascia
+        sLotta[14] = sTinteBox[tipo][4];   // il contorno
+    }
+    LoadPalette(sLotta, BG_PLTT_ID(0), quante * PLTT_SIZE_4BPP);
+}
+
 const u16 *GetOverworldTextboxPalettePtr(void)
 {
     return ColoreDellaPalestra(gMessageBox_Pal);

@@ -691,6 +691,10 @@ gSpecials::
 	def_special EsitoLeggenda
 	def_special OggiRivale
 	def_special EsitoRivale
+	def_special SorpresaDelGiorno
+	def_special EsitoSpecchio
+	def_special RegaloDiHalloween
+	def_special RegaloDellAutore
 	def_special SistemaLaSquadra, waitstate=1
 	def_special ArmaLaPortaDiCasa
 

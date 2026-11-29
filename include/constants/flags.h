@@ -1230,14 +1230,14 @@
 #define FLAG_PUBBLICO_2 0x4A1 // in palestra: alzata = quello spettatore non c'e'
 #define FLAG_SEGUACE_VIA 0x4A2 // alzata = il primo della squadra non ti segue (in palestra)
 #define FLAG_RIVALE_OGGI 0x4A3 // il rivale: oggi e gia passato
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
+#define FLAG_SORPRESA_OGGI 0x4A4 // le sorprese (src/sorprese.c)
+#define FLAG_GIORNO_LUCCICANTE 0x4A5 // le sorprese (src/sorprese.c)
+#define FLAG_GIORNO_STORTO 0x4A6 // le sorprese (src/sorprese.c)
+#define FLAG_MODO_SFIDA 0x4A7 // le sorprese (src/sorprese.c)
+#define FLAG_MODO_AUTORE 0x4A8 // le sorprese (src/sorprese.c)
+#define FLAG_MODO_SHINY 0x4A9 // le sorprese (src/sorprese.c)
+#define FLAG_AUTORE_REGALO 0x4AA // le sorprese (src/sorprese.c)
+#define FLAG_REGISTRO_SEGRETO 0x4AB // le sorprese: il registro ha gia parlato
 #define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
 #define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
 #define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag

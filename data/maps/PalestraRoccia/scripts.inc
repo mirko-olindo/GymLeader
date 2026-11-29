@@ -73,6 +73,8 @@ PalestraRoccia_EventScript_Ricevi::
 	goto_if_eq VAR_RESULT, 1, PalestraRoccia_EventScript_InPausa
 @ IL RIVALE: certi giorni entra prima della fila
 	call Palestra_EventScript_Rivale
+@ e ogni tanto qualcosa che non ti aspetti (src/sorprese.c)
+	call Palestra_EventScript_Sorpresa
 	msgbox Palestra_Text_ApriPorta, MSGBOX_DEFAULT
 	call PalestraRoccia_EventScript_Fila
 	goto_if_ne VAR_FASE, 1, PalestraRoccia_EventScript_InPausa

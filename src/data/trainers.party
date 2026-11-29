@@ -17411,40 +17411,37 @@ Pic: Mirmo
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability
 Mugshot: Green
-Starting Status: Grassy Terrain
+Starting Status: Grassy Terrain Temporary
 
 Venusaur @ Black Sludge
 Level: 8
 Shiny: Yes
 Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Sludge Bomb
 - Giga Drain
-- Sleep Powder
+- Leech Seed
 - Protect
 
-Shaymin-Sky @ Life Orb
+Shaymin-Sky
 Level: 8
 Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Air Slash
 - Energy Ball
-- Earth Power
+- Growth
 - Protect
 
 Serperior @ Leftovers
-Ability: Contrary
+Ability: Overgrow
 Level: 9
 Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
-- Leaf Storm
-- Dragon Pulse
-- Glare
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Leaf Blade
+- Slam
+- Leer
 - Protect
 
 Abomasnow @ Abomasite
@@ -17452,9 +17449,8 @@ Ability: Snow Warning
 Level: 9
 Shiny: Yes
 Quiet Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 4 Atk
-- Blizzard
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Icy Wind
 - Giga Drain
 - Ice Shard
 - Protect
@@ -17466,7 +17462,7 @@ Pic: Odilla
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Pink
 Starting Status: Trick Room Temporary
 
@@ -17560,7 +17556,7 @@ Pic: Drago
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Blue
 Starting Status: Sea Of Fire Player Temporary
 
@@ -17602,7 +17598,7 @@ Pic: Tito
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Yellow
 Starting Status: Rainbow Opponent Temporary
 
@@ -17646,7 +17642,7 @@ Pic: Alda
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Blue
 Starting Status: Tailwind Opponent Temporary
 
@@ -17689,7 +17685,7 @@ Pic: Gero
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Yellow
 Starting Status: Swamp Player Temporary
 
@@ -17733,7 +17729,7 @@ Pic: Pietro
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Yellow
 Starting Status: Stealth Rock Player
 
@@ -17777,7 +17773,7 @@ Pic: Nino
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Green
 Starting Status: Sticky Web Player
 
@@ -17819,7 +17815,7 @@ Pic: Toffi
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Purple
 Starting Status: Toxic Spikes Player L1
 
@@ -17874,7 +17870,7 @@ Pic: Gela
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Blue
 Starting Status: Misty Terrain Temporary
 
@@ -17917,7 +17913,7 @@ Pic: Norma
 Gender: Female
 Music: Female
 Double Battle: Yes
-AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Omniscient / Weigh Ability Prediction / Smart Switching
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
 Mugshot: Pink
 Starting Status: Magic Room Temporary
 
@@ -18440,6 +18436,32 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Smart Switching
 Mugshot: Pink
+
+Zigzagoon
+Level: 5
+
+=== TRAINER_SPECCHIO_M ===
+Name: ???
+Class: Rival
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+Mugshot: Purple
+
+Zigzagoon
+Level: 5
+
+=== TRAINER_SPECCHIO_F ===
+Name: ???
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability / HP Aware
+Mugshot: Purple
 
 Zigzagoon
 Level: 5

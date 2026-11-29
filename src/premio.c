@@ -50,6 +50,7 @@
 #include "nomi_elite.h"
 #include "leggende.h"
 #include "sfondo.h"
+#include "sorprese.h"
 #include "trainer.h"
 
 #define SCELTE        3          // quanti Pokemon si offrono
@@ -337,6 +338,7 @@ static void Sorteggia(void)
 
     if (sP->modo == PREMIO_MODO_RARO)
         extra = 80;
+    extra += TettoInPiuOggi();
     // LA VOCE: tre leggende, ognuna col suo posto e la sua prova. Non si
     // pescano qui: le sceglie leggende.c, che sa chi ti ritiene degno e
     // cosa manca al registro.
@@ -393,7 +395,7 @@ static void Sorteggia(void)
             sP->specie[i] = Pesca(urna, nUrna, i);
         if (sP->specie[i] == SPECIES_NONE)
             sP->specie[i] = SPECIES_BULBASAUR;
-        sP->cromatico[i] = (Random() % PROB_CROMATICO) == 0;
+        sP->cromatico[i] = (Random() % PROB_CROMATICO) == 0 || PremioSempreCromatico();
     }
     // dopo l'asso, il primo e' cromatico di sicuro: e' il premio raro
     if (sP->modo == PREMIO_MODO_RARO)

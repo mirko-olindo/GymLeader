@@ -926,6 +926,9 @@
 // per sesso: e' il contrario del tuo personaggio.
 #define TRAINER_RIVALE_M                       912
 #define TRAINER_RIVALE_F                       913
+// Lo specchio: una sorpresa (src/sorprese.c)
+#define TRAINER_SPECCHIO_M                     914
+#define TRAINER_SPECCHIO_F                     915
 #define CAPO_PRIMO                             904
 #define CAPO_ULTIMO                            911
 
@@ -1032,7 +1035,7 @@
 //
 // Non da' nessun errore in compilazione: e' solo aritmetica che sfora.
 
-#define TRAINERS_COUNT_EMERALD     914
+#define TRAINERS_COUNT_EMERALD     916
 #define MAX_TRAINERS_COUNT_EMERALD 960   // 896 servono, 64 di margine
 
 #if IS_FRLG
