@@ -695,6 +695,11 @@ gSpecials::
 	def_special EsitoSpecchio
 	def_special RegaloDiHalloween
 	def_special RegaloDellAutore
+	def_special ProvaRivale
+	def_special ProvaFama
+	def_special ProvaTipi
+	def_special ProvaElite
+	def_special ProvaSorpresa
 	def_special SistemaLaSquadra, waitstate=1
 	def_special ArmaLaPortaDiCasa
 

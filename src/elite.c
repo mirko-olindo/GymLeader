@@ -16,6 +16,7 @@
 #include "string_util.h"
 #include "text.h"
 #include "atti.h"
+extern u8 gEliteForzato;
 
 // Una flag per tipo. La tabella invece di FLAG_TIPO_00 + i: gli indirizzi
 // oggi sono consecutivi, ma nessuno lo garantisce dopo il prossimo strumento
@@ -72,6 +73,13 @@ u16 SorteggiaElite(void)
 
     // prima Mirmo, se e' ancora chiuso e non e' lui che ti ha appena battuto
     scelto = TIPI_DA_APRIRE;
+    // il menu di prova puo' imporne uno (src/prova.c)
+    if (gEliteForzato != 0)
+    {
+        scelto = gEliteForzato - 1;
+        gEliteForzato = 0;
+        goto scelto_fatto;
+    }
     for (i = 0; i < ARRAY_COUNT(sOrdineFisso); i++)
     {
         if (!FlagGet(sFlagTipo[sOrdineFisso[i]]) && perso != sOrdineFisso[i] + 1)
@@ -92,6 +100,7 @@ u16 SorteggiaElite(void)
             altri = quanti;     // e' rimasto solo lui: tocca a lui
         scelto = chiusi[Random() % altri];
     }
+scelto_fatto:
     // il prossimo dopo il riposo e' gia' un altro: il ricordo si cancella
     VarSet(VAR_ELITE_PERSO, 0);
     if (MODO_COLLAUDO) DebugPrintf("ELITE: oggi il tipo %d (allenatore %d)", scelto, PRIMO_ELITE_IN_FILA + scelto);

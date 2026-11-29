@@ -35,6 +35,7 @@
 #include "save.h"
 #include "scanline_effect.h"
 #include "script.h"
+#include "config/palestra.h"
 #include "sound.h"
 #include "start_menu.h"
 #include "scheda.h"
@@ -72,6 +73,7 @@ enum
     MENU_ACTION_DEBUG,
     MENU_ACTION_DEXNAV,
     MENU_ACTION_PALESTRA,
+    MENU_ACTION_PROVA,
 };
 
 // Save status
@@ -115,6 +117,7 @@ static bool8 StartMenuBattlePyramidBagCallback(void);
 static bool8 StartMenuDebugCallback(void);
 static bool8 StartMenuDexNavCallback(void);
 static bool8 StartMenuPalestraCallback(void);
+static bool8 StartMenuProvaCallback(void);
 
 // Menu callbacks
 static bool8 SaveStartCallback(void);
@@ -226,6 +229,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_DEBUG]           = {sText_MenuDebug,   {.u8_void = StartMenuDebugCallback}},
     [MENU_ACTION_DEXNAV]          = {gText_MenuDexNav,  {.u8_void = StartMenuDexNavCallback}},
     [MENU_ACTION_PALESTRA]        = {COMPOUND_STRING("PALESTRA"), {.u8_void = StartMenuPalestraCallback}},
+    [MENU_ACTION_PROVA]           = {COMPOUND_STRING("PROVA"), {.u8_void = StartMenuProvaCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -362,13 +366,20 @@ static void BuildNormalStartMenu(void)
 
     // la scheda del capopalestra e il registro delle leggende
     AddStartMenuAction(MENU_ACTION_PALESTRA);
+#if MODO_PROVA
+    // il menu di prova: sparisce con MODO_PROVA a FALSE
+    AddStartMenuAction(MENU_ACTION_PROVA);
+#endif
 
     AddStartMenuAction(MENU_ACTION_BAG);
 
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
 
+#if !MODO_PROVA
+    // nella versione di prova al suo posto c'e' PROVA: le voci sono al massimo nove
     AddStartMenuAction(MENU_ACTION_PLAYER);
+#endif
     AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
     AddStartMenuAction(MENU_ACTION_EXIT);
@@ -862,6 +873,16 @@ static bool8 StartMenuPalestraCallback(void)
         return TRUE;
     }
     return FALSE;
+}
+
+extern const u8 Prova_EventScript_Menu[];
+
+static bool8 StartMenuProvaCallback(void)
+{
+    RemoveExtraStartMenuWindows();
+    HideStartMenu();
+    ScriptContext_SetupScript(Prova_EventScript_Menu);
+    return TRUE;
 }
 
 static bool8 StartMenuExitCallback(void)

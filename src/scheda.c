@@ -179,8 +179,9 @@ static void Piede(void)
 static void Scheda(void)
 {
     static const u8 *const sAtti[] = {
-        COMPOUND_STRING("I - il capopalestra"), COMPOUND_STRING("I - il capopalestra"),
-        COMPOUND_STRING("II - il titolo"), COMPOUND_STRING("III - la Lega"),
+        // corti: "I - il capopalestra" usciva dal riquadro a destra
+        COMPOUND_STRING("I"), COMPOUND_STRING("I"),
+        COMPOUND_STRING("II, il titolo"), COMPOUND_STRING("III, la Lega"),
     };
     u8 riga[48];
     u32 i, atto = AttoCorrente();

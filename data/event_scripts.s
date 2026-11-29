@@ -1765,3 +1765,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PalestraVeleno/scripts.inc"
 	.include "data/maps/PalestraGhiaccio/scripts.inc"
 	.include "data/maps/PalestraNormale/scripts.inc"
+	.include "data/scripts/prova.inc"

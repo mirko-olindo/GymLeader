@@ -17471,7 +17471,6 @@ Ability: Magic Bounce
 Level: 8
 Quiet Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-EVs: 252 HP / 252 SpA / 4 Def
 - Trick Room
 - Dazzling Gleam
 - Psychic
@@ -17482,7 +17481,6 @@ Ability: Magic Guard
 Level: 8
 Quiet Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-EVs: 252 HP / 252 SpA / 4 Def
 - Trick Room
 - Psychic
 - Focus Blast
@@ -17492,7 +17490,6 @@ Gardevoir @ Choice Specs
 Level: 9
 Quiet Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-EVs: 252 HP / 252 SpA / 4 SpD
 - Psychic
 - Moonblast
 - Mystical Fire
@@ -17513,7 +17510,6 @@ Ability: Unburden
 Level: 8
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Spe / 4 SpD
 - Tailwind
 - Shadow Ball
 - Will-O-Wisp
@@ -17523,7 +17519,6 @@ Umbreon @ Leftovers
 Level: 8
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpD / 4 SpA
 - Calm Mind
 - Dark Pulse
 - Reflect
@@ -17533,7 +17528,6 @@ Greninja @ Expert Belt
 Level: 9
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
 - Water Shuriken
 - Dark Pulse
 - Ice Beam
@@ -17543,7 +17537,6 @@ Decidueye @ Focus Sash
 Level: 8
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Spirit Shackle
 - Leaf Blade
 - Sucker Punch
@@ -17565,7 +17558,6 @@ Ability: Mold Breaker
 Level: 8
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Dragon Claw
 - Iron Head
 - Rock Slide
@@ -17575,7 +17567,6 @@ Goodra @ Assault Vest
 Level: 8
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 4 SpD
 - Muddy Water
 - Dragon Pulse
 - Flamethrower
@@ -17585,7 +17576,6 @@ Dragapult @ Focus Sash
 Level: 9
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
 - Shadow Ball
 - Dragon Pulse
 - Thunderbolt
@@ -17607,7 +17597,6 @@ Ability: Guts
 Level: 8
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
 - Mach Punch
 - Drain Punch
 - Knock Off
@@ -17618,7 +17607,6 @@ Ability: Inner Focus
 Level: 8
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Close Combat
 - Bullet Punch
 - Extreme Speed
@@ -17629,7 +17617,6 @@ Ability: Defiant
 Level: 9
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - No Retreat
 - Close Combat
 - Rock Slide
@@ -17651,7 +17638,6 @@ Ability: Gale Wings
 Level: 8
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Brave Bird
 - Flare Blitz
 - Tailwind
@@ -17661,7 +17647,6 @@ Corviknight @ Leftovers
 Level: 8
 Impish Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpD
 - Brave Bird
 - Iron Head
 - Roost
@@ -17672,7 +17657,6 @@ Ability: Serene Grace
 Level: 9
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 4 SpD
 - Air Slash
 - Dazzling Gleam
 - Follow Me
@@ -17694,7 +17678,6 @@ Ability: Mold Breaker
 Level: 8
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - High Horsepower
 - Iron Head
 - Rock Slide
@@ -17705,7 +17688,6 @@ Ability: Stamina
 Level: 8
 Brave Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
 - High Horsepower
 - Body Press
 - Heavy Slam
@@ -17716,7 +17698,6 @@ Ability: Rough Skin
 Level: 9
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Dragon Claw
 - Stomping Tantrum
 - Rock Slide
@@ -17738,7 +17719,6 @@ Ability: Sand Stream
 Level: 8
 Sassy Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-EVs: 252 HP / 252 SpD / 4 Atk
 - Rock Slide
 - Body Press
 - Wide Guard
@@ -17749,7 +17729,6 @@ Ability: Flame Body
 Level: 8
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 4 SpD
 - Heat Wave
 - Rock Slide
 - Body Press
@@ -17760,7 +17739,6 @@ Ability: Sand Stream
 Level: 9
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
 - Rock Slide
 - Crunch
 - Stomping Tantrum
@@ -17781,7 +17759,6 @@ Golisopod @ Focus Sash
 Level: 8
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 HP / 4 SpD
 - First Impression
 - Liquidation
 - Sucker Punch
@@ -17792,7 +17769,6 @@ Ability: Technician
 Level: 8
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 HP / 4 SpD
 - Bullet Punch
 - Dual Wingbeat
 - U-turn
@@ -17802,7 +17778,6 @@ Volcarona @ Leftovers
 Level: 9
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
 - Quiver Dance
 - Heat Wave
 - Bug Buzz
@@ -17824,7 +17799,6 @@ Ability: Regenerator
 Level: 8
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-EVs: 252 HP / 252 SpD / 4 Def
 - Spore
 - Rage Powder
 - Pollen Puff
@@ -17835,7 +17809,6 @@ Ability: Corrosion
 Level: 8
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
 - Sludge Bomb
 - Flamethrower
 - Toxic
@@ -17846,7 +17819,6 @@ Ability: Adaptability
 Level: 8
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 4 SpD
 - Sludge Bomb
 - Dragon Pulse
 - Hydro Pump
@@ -17857,7 +17829,6 @@ Ability: Regenerator
 Level: 9
 Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpD
 - Scald
 - Baneful Bunker
 - Haze
@@ -17879,7 +17850,6 @@ Ability: Cursed Body
 Level: 8
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 4 HP
 - Icy Wind
 - Shadow Ball
 - Destiny Bond
@@ -17889,7 +17859,6 @@ Weavile @ Life Orb
 Level: 8
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Icicle Crash
 - Knock Off
 - Ice Shard
@@ -17900,7 +17869,6 @@ Ability: Thermal Exchange
 Level: 9
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Icicle Spear
 - Dragon Claw
 - Ice Shard
@@ -17922,7 +17890,6 @@ Ability: Guts
 Level: 8
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 4 HP
 - Facade
 - Knock Off
 - Close Combat
@@ -17933,7 +17900,6 @@ Ability: Fluffy
 Level: 8
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
 - Drain Punch
 - Double-Edge
 - Darkest Lariat
@@ -17944,7 +17910,6 @@ Ability: Thick Fat
 Level: 9
 Brave Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-EVs: 252 HP / 252 Atk / 4 Def
 - Body Slam
 - Heavy Slam
 - High Horsepower
@@ -17955,7 +17920,6 @@ Ability: Guts
 Level: 9
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
 - Facade
 - Close Combat
 - Crunch

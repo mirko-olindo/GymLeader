@@ -26,6 +26,8 @@
 #include "rivale.h"
 #include "sorprese.h"
 
+extern u8 gSorpresaForzata;
+
 #define SPECCHIO_DAL       6     // non prima di questo giorno
 #define SPECCHIO_UNO_SU    15
 #define LUCCICANTE_UNO_SU  30
@@ -67,6 +69,25 @@ u16 SorpresaDelGiorno(void)
     // le giornate speciali di ieri finiscono stamattina
     FlagClear(FLAG_GIORNO_LUCCICANTE);
     FlagClear(FLAG_GIORNO_STORTO);
+
+    // il menu di prova ne ha chiesta una (src/prova.c)
+    if (gSorpresaForzata != SORPRESA_NIENTE)
+    {
+        u32 s = gSorpresaForzata;
+
+        gSorpresaForzata = SORPRESA_NIENTE;
+        if (s == SORPRESA_LUCCICANTE)
+            FlagSet(FLAG_GIORNO_LUCCICANTE);
+        if (s == SORPRESA_VENERDI17)
+            FlagSet(FLAG_GIORNO_STORTO);
+        if (s == SORPRESA_SPECCHIO)
+        {
+            VarSet(VAR_OBJ_GFX_ID_D, ERagazza() ? OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+                                                : OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL);
+            gSpecialVar_0x8009 = ERagazza() ? 2 : 1;
+        }
+        return s;
+    }
 
     // chi ha scelto il nome dell'autore trova un pacco il primo giorno utile
     if (FlagGet(FLAG_MODO_AUTORE) && !FlagGet(FLAG_AUTORE_REGALO))
