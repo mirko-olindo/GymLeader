@@ -37,6 +37,13 @@ u8 MeteoDellArena(void)
         return WEATHER_FOG_HORIZONTAL;
     if (SonoInMappa(MAP_PALESTRA_ACCIAIO))
         return WEATHER_SANDSTORM;
+    // gli altri: solo dove un clima aiuta davvero il tipo
+    if (SonoInMappa(MAP_PALESTRA_ERBA))
+        return WEATHER_DROUGHT;
+    if (SonoInMappa(MAP_PALESTRA_GHIACCIO))
+        return WEATHER_SNOW;
+    if (SonoInMappa(MAP_PALESTRA_ROCCIA) || SonoInMappa(MAP_PALESTRA_TERRA))
+        return WEATHER_SANDSTORM;
     // Spettro: nessun effetto, di proposito.
     return GetCurrentWeather();
 }

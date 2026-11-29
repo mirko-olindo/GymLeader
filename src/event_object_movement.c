@@ -3375,10 +3375,10 @@ static u8 LoadSpritePaletteIfTagExists(const struct SpritePalette *spritePalette
 
 // La divisa del capopalestra: una per corpo e per tipo.
 // Red e Leaf condividono la palette, quindi le basi sono tre.
-static const u16 *const sDivise[3][6] = {
-    {gObjectEventPal_DivisaBrendanFuoco, gObjectEventPal_DivisaBrendanAcqua, gObjectEventPal_DivisaBrendanElettro, gObjectEventPal_DivisaBrendanSpettro, gObjectEventPal_DivisaBrendanAcciaio, gObjectEventPal_DivisaBrendanFolletto},
-    {gObjectEventPal_DivisaMayFuoco, gObjectEventPal_DivisaMayAcqua, gObjectEventPal_DivisaMayElettro, gObjectEventPal_DivisaMaySpettro, gObjectEventPal_DivisaMayAcciaio, gObjectEventPal_DivisaMayFolletto},
-    {gObjectEventPal_DivisaRedLeafFuoco, gObjectEventPal_DivisaRedLeafAcqua, gObjectEventPal_DivisaRedLeafElettro, gObjectEventPal_DivisaRedLeafSpettro, gObjectEventPal_DivisaRedLeafAcciaio, gObjectEventPal_DivisaRedLeafFolletto},
+static const u16 *const sDivise[3][18] = {
+    {gObjectEventPal_DivisaBrendanFuoco, gObjectEventPal_DivisaBrendanAcqua, gObjectEventPal_DivisaBrendanElettro, gObjectEventPal_DivisaBrendanSpettro, gObjectEventPal_DivisaBrendanAcciaio, gObjectEventPal_DivisaBrendanFolletto, gObjectEventPal_DivisaBrendanErba, gObjectEventPal_DivisaBrendanPsico, gObjectEventPal_DivisaBrendanBuio, gObjectEventPal_DivisaBrendanDrago, gObjectEventPal_DivisaBrendanLotta, gObjectEventPal_DivisaBrendanVolante, gObjectEventPal_DivisaBrendanTerra, gObjectEventPal_DivisaBrendanRoccia, gObjectEventPal_DivisaBrendanColeottero, gObjectEventPal_DivisaBrendanVeleno, gObjectEventPal_DivisaBrendanGhiaccio, gObjectEventPal_DivisaBrendanNormale},
+    {gObjectEventPal_DivisaMayFuoco, gObjectEventPal_DivisaMayAcqua, gObjectEventPal_DivisaMayElettro, gObjectEventPal_DivisaMaySpettro, gObjectEventPal_DivisaMayAcciaio, gObjectEventPal_DivisaMayFolletto, gObjectEventPal_DivisaMayErba, gObjectEventPal_DivisaMayPsico, gObjectEventPal_DivisaMayBuio, gObjectEventPal_DivisaMayDrago, gObjectEventPal_DivisaMayLotta, gObjectEventPal_DivisaMayVolante, gObjectEventPal_DivisaMayTerra, gObjectEventPal_DivisaMayRoccia, gObjectEventPal_DivisaMayColeottero, gObjectEventPal_DivisaMayVeleno, gObjectEventPal_DivisaMayGhiaccio, gObjectEventPal_DivisaMayNormale},
+    {gObjectEventPal_DivisaRedLeafFuoco, gObjectEventPal_DivisaRedLeafAcqua, gObjectEventPal_DivisaRedLeafElettro, gObjectEventPal_DivisaRedLeafSpettro, gObjectEventPal_DivisaRedLeafAcciaio, gObjectEventPal_DivisaRedLeafFolletto, gObjectEventPal_DivisaRedLeafErba, gObjectEventPal_DivisaRedLeafPsico, gObjectEventPal_DivisaRedLeafBuio, gObjectEventPal_DivisaRedLeafDrago, gObjectEventPal_DivisaRedLeafLotta, gObjectEventPal_DivisaRedLeafVolante, gObjectEventPal_DivisaRedLeafTerra, gObjectEventPal_DivisaRedLeafRoccia, gObjectEventPal_DivisaRedLeafColeottero, gObjectEventPal_DivisaRedLeafVeleno, gObjectEventPal_DivisaRedLeafGhiaccio, gObjectEventPal_DivisaRedLeafNormale},
 };
 
 
@@ -3411,7 +3411,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
         u32 aspetto = VarGet(VAR_ASPETTO);   // 0 = non scelto, poi 1..4
         u32 tipo = VarGet(VAR_TIPO);         // 0 = non scelto, poi 1..6
 
-        if (aspetto >= 1 && aspetto <= 4 && tipo >= 1 && tipo <= 6)
+        if (aspetto >= 1 && aspetto <= 4 && tipo >= 1 && tipo <= 18)
         {
             // Brendan 0, May 1, Red e Leaf 2 (stessa palette)
             u32 base = (aspetto == 1) ? 0 : (aspetto == 2) ? 1 : 2;
