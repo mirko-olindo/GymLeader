@@ -522,7 +522,7 @@
 #define FLAG_PARCO_8 0x1DF // al Parco: alzata = NINO non c'e'
 #define FLAG_PARCO_9 0x1E0 // al Parco: alzata = TOFFI non c'e'
 #define FLAG_PARCO_10 0x1E1 // al Parco: alzata = GELA non c'e'
-#define FLAG_PARCO_11 0x1E2 // al Parco: alzata = NORMA non c'e'
+#define FLAG_PARCO_11 0x1E2 // al Parco: alzata = PEPO non c'e'
 #define FLAG_PARCO_12 0x1E3 // al Parco: alzata = PETRA non c'e'
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4

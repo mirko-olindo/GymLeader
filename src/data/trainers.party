@@ -17907,14 +17907,14 @@ EVs: 252 Atk / 252 Spe / 4 HP
 - Protect
 
 === TRAINER_SFIDANTE_41 ===
-Name: NORMA
+Name: PEPO
 Class: Senza Titolo
-Pic: Norma
-Gender: Female
-Music: Female
+Pic: Pepo
+Gender: Male
+Music: Male
 Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / Weigh Ability Prediction / Smart Switching
-Mugshot: Pink
+Mugshot: Yellow
 Starting Status: Magic Room Temporary
 
 Obstagoon @ Flame Orb
@@ -17948,6 +17948,17 @@ EVs: 252 HP / 252 Atk / 4 Def
 - Body Slam
 - Heavy Slam
 - High Horsepower
+- Protect
+
+Ursaring @ Flame Orb
+Ability: Guts
+Level: 9
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Facade
+- Close Combat
+- Crunch
 - Protect
 
 === TRAINER_CAPO_1 ===

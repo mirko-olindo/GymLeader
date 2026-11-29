@@ -243,7 +243,7 @@ Coda_EventScript_Faccia0_39::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PITTRICE
 	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_Faccia0_40::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MAESTRA
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_BLACK_BELT
 	goto Coda_EventScript_FatteFacce0
 Coda_EventScript_Faccia0_41::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ROXANNE
@@ -442,7 +442,7 @@ Coda_EventScript_Faccia1_39::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_PITTRICE
 	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_Faccia1_40::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_MAESTRA
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_BLACK_BELT
 	goto Coda_EventScript_FatteFacce1
 Coda_EventScript_Faccia1_41::
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_ROXANNE
@@ -641,7 +641,7 @@ Coda_EventScript_Faccia2_39::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_PITTRICE
 	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_Faccia2_40::
-	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_MAESTRA
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_BLACK_BELT
 	goto Coda_EventScript_FatteFacce2
 Coda_EventScript_Faccia2_41::
 	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_ROXANNE
@@ -840,7 +840,7 @@ Coda_EventScript_Faccia3_39::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_PITTRICE
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_Faccia3_40::
-	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_MAESTRA
+	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_BLACK_BELT
 	goto Coda_EventScript_FatteFacce3
 Coda_EventScript_Faccia3_41::
 	setvar VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_ROXANNE
@@ -1039,7 +1039,7 @@ Coda_EventScript_Faccia4_39::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_PITTRICE
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_40::
-	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_MAESTRA
+	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_BLACK_BELT
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_Faccia4_41::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_ROXANNE
@@ -3290,10 +3290,10 @@ Coda_Text_Sconfitta39:
 	.string "Brrr. Qui fa freddo\nadesso.$"
 
 Coda_Text_Sfida40:
-	.string "Niente trucchi, niente scene.\pSolo io, te, e chi dei due\nha lavorato meglio.$"
+	.string "Mi chiamo PEPO. Tre ore di pesi\nal giorno, tutti i giorni.\pLa tua palestra e' bella. Vediamo\nse i tuoi Pokemon sono allenati!$"
 
 Coda_Text_Sconfitta40:
-	.string "Lavoro pulito.\nMe lo ricordero'.$"
+	.string "Muscoli a posto, testa da rifare.\nTorno ad allenarmi.$"
 
 Coda_Text_Sfida41:
 	.string "Insegno a dei ragazzini.\nAdesso vengo a imparare io.$"

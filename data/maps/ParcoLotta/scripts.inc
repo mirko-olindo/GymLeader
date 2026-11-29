@@ -668,13 +668,13 @@ ParcoLotta_Text_Simbolo10:
 	.string "Ti guarda come se ti riconoscesse.$"
 
 ParcoLotta_Text_Dice11:
-	.string "Tipo Normale. Nessuno ci fa caso\nfinche' non gli tocca.$"
+	.string "Tipo Normale, muscoli eccezionali.\nAncora una serie, poi parliamo.$"
 
 ParcoLotta_Text_Sfida11:
-	.string "Adesso ci fai caso, pero'.$"
+	.string "Un altro giro? Mi sono appena\nscaldato!$"
 
 ParcoLotta_Text_Simbolo11:
-	.string "Il OBSTAGOON di NORMA.\p"
+	.string "Il OBSTAGOON di PEPO.\p"
 	.string "Ti guarda come se ti riconoscesse.$"
 
 ParcoLotta_Text_Dice12:

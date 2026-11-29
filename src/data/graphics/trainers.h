@@ -70,6 +70,8 @@ const u32 gTrainerFrontPic_Gela[] = INCGFX_U32("graphics/trainers/front_pics/gel
 const u16 gTrainerPalette_Gela[] = INCGFX_U16("graphics/trainers/front_pics/gela.png", ".gbapal");
 const u32 gTrainerFrontPic_Norma[] = INCGFX_U32("graphics/trainers/front_pics/norma.png", ".4bpp.smol");
 const u16 gTrainerPalette_Norma[] = INCGFX_U16("graphics/trainers/front_pics/norma.png", ".gbapal");
+const u32 gTrainerFrontPic_Pepo[] = INCGFX_U32("graphics/trainers/front_pics/pepo.png", ".4bpp.smol");
+const u16 gTrainerPalette_Pepo[] = INCGFX_U16("graphics/trainers/front_pics/pepo.png", ".gbapal");
 // MIRMO, la seconda Elite. Stessa storia: si sovrascrive il png.
 const u32 gTrainerFrontPic_Mirmo[] = INCGFX_U32("graphics/trainers/front_pics/mirmo.png", ".4bpp.smol");
 const u16 gTrainerPalette_Mirmo[] = INCGFX_U16("graphics/trainers/front_pics/mirmo.png", ".gbapal");
@@ -1296,6 +1298,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_NORMA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Norma, gTrainerPalette_Norma),
+    },
+    [TRAINER_PIC_PEPO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Pepo, gTrainerPalette_Pepo),
     },
     [TRAINER_PIC_MIRMO] =
     {

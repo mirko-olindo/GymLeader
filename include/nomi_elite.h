@@ -37,7 +37,7 @@ static const u8 sNomiElite[QUANTI_ELITE][12] = {
     _("NINO"),   // Coleottero
     _("TOFFI"),   // Veleno
     _("GELA"),   // Ghiaccio
-    _("NORMA"),   // Normale
+    _("PEPO"),   // Normale
 };
 
 #endif // GUARD_NOMI_ELITE_H
