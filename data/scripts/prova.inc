@@ -3,7 +3,7 @@
 
 Prova_EventScript_Menu::
 	lockall
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Prova_Text_Rivale, Prova_Text_Fama, Prova_Text_Tipi, Prova_Text_Livelli, Prova_Text_Elite, Prova_Text_Sorpresa, Prova_Text_Voce, Prova_Text_Esci
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Prova_Text_Rivale, Prova_Text_Fama, Prova_Text_Tipi, Prova_Text_Livelli, Prova_Text_Elite, Prova_Text_Sorpresa, Prova_Text_Voce, Prova_Text_Interr, Prova_Text_Esci
 	switch VAR_RESULT
 	case 0, Prova_EventScript_Rivale
 	case 1, Prova_EventScript_Fama
@@ -12,6 +12,7 @@ Prova_EventScript_Menu::
 	case 4, Prova_EventScript_Elite
 	case 5, Prova_EventScript_Sorpresa
 	case 6, Prova_EventScript_Voce
+	case 7, Prova_EventScript_Interr
 Prova_EventScript_Fine::
 	releaseall
 	end
@@ -57,6 +58,15 @@ Prova_EventScript_Sorpresa::
 	msgbox Prova_Text_Siediti, MSGBOX_DEFAULT
 	goto Prova_EventScript_Fine
 
+Prova_EventScript_Interr::
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Prova_Text_I1, Prova_Text_I2, Prova_Text_I3
+	goto_if_ge VAR_RESULT, 3, Prova_EventScript_Fine
+	copyvar VAR_0x8004, VAR_RESULT
+	addvar VAR_0x8004, 1
+	special ProvaInterruzione
+	msgbox Prova_Text_DopoLotta, MSGBOX_DEFAULT
+	goto Prova_EventScript_Fine
+
 Prova_EventScript_Voce::
 	releaseall
 	lockall
@@ -76,6 +86,17 @@ Prova_Text_Sorpresa:
 	.string "Sorpresa a scelta$"
 Prova_Text_Voce:
 	.string "Spedizione subito$"
+Prova_Text_Interr:
+	.string "Interruzione a scelta$"
+Prova_Text_I1:
+	.string "Avvistamento$"
+Prova_Text_I2:
+	.string "Giornalista$"
+Prova_Text_I3:
+	.string "Autografo$"
+Prova_Text_DopoLotta:
+	.string "Fatto. Arriva dopo la prossima\n"
+	.string "lotta.$"
 Prova_Text_Esci:
 	.string "Esci$"
 Prova_Text_E0:

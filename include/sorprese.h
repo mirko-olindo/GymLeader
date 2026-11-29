@@ -14,7 +14,16 @@ enum {
     SORPRESA_AUTORE,
 };
 
+enum {
+    INTERRUZIONE_NIENTE,
+    INTERRUZIONE_AVVISTAMENTO,
+    INTERRUZIONE_GIORNALISTA,
+    INTERRUZIONE_AUTOGRAFO,
+};
+
 u16 SorpresaDelGiorno(void);
+u16 QualeInterruzione(void);
+void PreparaAvvistamento(void);
 u16 EsitoSpecchio(void);
 void NomiSegreti(void);
 void RegaloDiHalloween(void);

@@ -700,6 +700,9 @@ gSpecials::
 	def_special ProvaTipi
 	def_special ProvaElite
 	def_special ProvaSorpresa
+	def_special ProvaInterruzione
+	def_special QualeInterruzione
+	def_special PreparaAvvistamento
 	def_special SistemaLaSquadra, waitstate=1
 	def_special ArmaLaPortaDiCasa
 

@@ -1746,6 +1746,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SalaTorneo/scripts.inc"
 	.include "data/scripts/voci.inc"
 	.include "data/scripts/leggende.inc"
+	.include "data/scripts/prova.inc"
 	.include "data/scripts/palestra_comune.inc"
 	.include "data/maps/PalestraFuoco/scripts.inc"
 	.include "data/maps/PalestraAcqua/scripts.inc"
@@ -1765,4 +1766,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PalestraVeleno/scripts.inc"
 	.include "data/maps/PalestraGhiaccio/scripts.inc"
 	.include "data/maps/PalestraNormale/scripts.inc"
-	.include "data/scripts/prova.inc"

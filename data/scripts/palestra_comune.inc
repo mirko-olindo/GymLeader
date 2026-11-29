@@ -218,6 +218,7 @@ Palestra_EventScript_PreparaCoda::
 	clearflag FLAG_BACHECA_FATTA
 	clearflag FLAG_RIVALE_OGGI
 	clearflag FLAG_SORPRESA_OGGI
+	clearflag FLAG_INTERRUZIONE_OGGI
 	clearflag FLAG_SFIDANTE_0
 	clearflag FLAG_SFIDANTE_1
 	clearflag FLAG_SFIDANTE_2
@@ -320,6 +321,55 @@ Palestra_EventScript_RegistroForse::
 	giveitem ITEM_RARE_CANDY, 3
 	releaseall
 	end
+
+@ --- LE INTERRUZIONI: il funzionario arriva con una notizia ---
+@ VAR_0x8008: 1 avvistamento, 2 giornalista, 3 autografo
+Palestra_EventScript_Interruzione::
+	goto_if_eq VAR_0x8008, 1, Palestra_EventScript_Avvistamento
+	goto_if_eq VAR_0x8008, 2, Palestra_EventScript_Giornalista
+	msgbox Palestra_Text_Autografo, MSGBOX_DEFAULT
+	addvar VAR_FAMA, 5
+	closemessage
+	return
+
+Palestra_EventScript_Avvistamento::
+	special PreparaAvvistamento
+	msgbox Palestra_Text_Avvistamento, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_AvvistamentoNo
+	msgbox Palestra_Text_SiParteSubito, MSGBOX_DEFAULT
+	closemessage
+@ la giornata finisce qui: chi era in fila torna domani
+	addvar VAR_GIORNO, 1
+	call Palestra_EventScript_PreparaCoda
+	call Coda_EventScript_Prepara
+	call Coda_EventScript_RifaiFacce
+	setvar VAR_FASE, 0
+	special PartiPerLaLeggenda
+	waitstate
+	end
+Palestra_EventScript_AvvistamentoNo::
+	msgbox Palestra_Text_AvvistamentoNo, MSGBOX_DEFAULT
+	closemessage
+	return
+
+Palestra_EventScript_Giornalista::
+	msgbox Palestra_Text_Giornalista, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_GiornalistaUmile
+	addvar VAR_FAMA, 15
+	goto_if_lt VAR_RISPETTO, 5, Palestra_EventScript_GiornalistaZero
+	subvar VAR_RISPETTO, 5
+	goto Palestra_EventScript_GiornalistaSpaccone
+Palestra_EventScript_GiornalistaZero::
+	setvar VAR_RISPETTO, 0
+Palestra_EventScript_GiornalistaSpaccone::
+	msgbox Palestra_Text_GiornalistaSi, MSGBOX_DEFAULT
+	closemessage
+	return
+Palestra_EventScript_GiornalistaUmile::
+	addvar VAR_RISPETTO, 5
+	msgbox Palestra_Text_GiornalistaNo, MSGBOX_DEFAULT
+	closemessage
+	return
 
 @ --- LE SORPRESE: cosa sono sta in design/segreti.md ---
 Palestra_EventScript_Sorpresa::
@@ -1039,6 +1089,36 @@ Palestra_Text_SpecchioVinto:
 Palestra_Text_SpecchioPerso:
 	.string "Il tuo doppio sorride e se ne va.\n"
 	.string "Forse il vero era lui...$"
+
+Palestra_Text_Autografo:
+	.string "C'e' un bambino alla porta: vuole\n"
+	.string "il tuo autografo! La fama sale.$"
+
+Palestra_Text_Avvistamento:
+	.string "Notizia urgente! Hanno visto\n"
+	.string "{STR_VAR_1}. Il posto: {STR_VAR_2}.\p"
+	.string "Se parte adesso lo trova ancora.\n"
+	.string "Chiudiamo la palestra e andiamo?$"
+
+Palestra_Text_SiParteSubito:
+	.string "Gli sfidanti torneranno domani.\n"
+	.string "Si parte subito!$"
+
+Palestra_Text_AvvistamentoNo:
+	.string "Come vuole. Il lavoro prima di\n"
+	.string "tutto. Avanti il prossimo!$"
+
+Palestra_Text_Giornalista:
+	.string "C'e' un giornalista. Chiede: e'\n"
+	.string "lei il migliore capopalestra di Hoenn?$"
+
+Palestra_Text_GiornalistaSi:
+	.string "Domani sei in prima pagina. La\n"
+	.string "fama sale, ma i colleghi storcono il naso.$"
+
+Palestra_Text_GiornalistaNo:
+	.string "Una risposta umile. La Lega apprezza:\n"
+	.string "il rispetto sale.$"
 
 Palestra_Text_Tifoso:
 	.string "Sono venuto apposta per vederti\n"

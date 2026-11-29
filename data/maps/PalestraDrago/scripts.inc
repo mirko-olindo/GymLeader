@@ -124,6 +124,8 @@ PalestraDrago_EventScript_Fila0Uscito::
 	setflag FLAG_SFIDANTE_0
 	call PalestraDrago_EventScript_Avanza0
 	call Palestra_EventScript_Infermiera
+@ ogni tanto qualcuno interrompe (mai dopo l'ultimo)
+	call PalestraDrago_EventScript_Interruzione
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
 PalestraDrago_EventScript_Fila0Fine::
@@ -162,6 +164,8 @@ PalestraDrago_EventScript_Fila1Uscito::
 	setflag FLAG_SFIDANTE_1
 	call PalestraDrago_EventScript_Avanza1
 	call Palestra_EventScript_Infermiera
+@ ogni tanto qualcuno interrompe (mai dopo l'ultimo)
+	call PalestraDrago_EventScript_Interruzione
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
 PalestraDrago_EventScript_Fila1Fine::
@@ -200,6 +204,8 @@ PalestraDrago_EventScript_Fila2Uscito::
 	setflag FLAG_SFIDANTE_2
 	call PalestraDrago_EventScript_Avanza2
 	call Palestra_EventScript_Infermiera
+@ ogni tanto qualcuno interrompe (mai dopo l'ultimo)
+	call PalestraDrago_EventScript_Interruzione
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
 PalestraDrago_EventScript_Fila2Fine::
@@ -238,6 +244,8 @@ PalestraDrago_EventScript_Fila3Uscito::
 	setflag FLAG_SFIDANTE_3
 	call PalestraDrago_EventScript_Avanza3
 	call Palestra_EventScript_Infermiera
+@ ogni tanto qualcuno interrompe (mai dopo l'ultimo)
+	call PalestraDrago_EventScript_Interruzione
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
 PalestraDrago_EventScript_Fila3Fine::
@@ -276,10 +284,39 @@ PalestraDrago_EventScript_Fila4Uscito::
 	setflag FLAG_SFIDANTE_4
 	call PalestraDrago_EventScript_Avanza4
 	call Palestra_EventScript_Infermiera
+@ ogni tanto qualcuno interrompe (mai dopo l'ultimo)
 @ e ora: si continua o ci si ferma un attimo?
 	call Palestra_EventScript_Pausa
 PalestraDrago_EventScript_Fila4Fine::
 	return
+
+PalestraDrago_EventScript_Interruzione:
+	specialvar VAR_0x8008, QualeInterruzione
+	goto_if_eq VAR_0x8008, 0, PalestraDrago_EventScript_InterruzioneNo
+	applymovement 6, PalestraDrago_Mov_FunzionarioCorre
+	waitmovement 0
+	applymovement LOCALID_PLAYER, PalestraDrago_Mov_GuardaFunzionario
+	waitmovement 0
+	call Palestra_EventScript_Interruzione
+	applymovement 6, PalestraDrago_Mov_FunzionarioTorna
+	waitmovement 0
+	applymovement LOCALID_PLAYER, PalestraDrago_Mov_GuardaSfidante
+	waitmovement 0
+PalestraDrago_EventScript_InterruzioneNo:
+	return
+
+PalestraDrago_Mov_FunzionarioCorre:
+	emote_exclamation_mark
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	face_right
+	step_end
 
 PalestraDrago_Mov_FunzionarioVieni:
 	walk_down

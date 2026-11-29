@@ -25,8 +25,10 @@
 #include "text.h"
 #include "rivale.h"
 #include "sorprese.h"
+#include "leggende.h"
 
 extern u8 gSorpresaForzata;
+extern u8 gInterruzioneForzata;
 
 #define SPECCHIO_DAL       6     // non prima di questo giorno
 #define SPECCHIO_UNO_SU    15
@@ -213,4 +215,46 @@ u32 TettoInPiuOggi(void)
     if (FlagGet(FLAG_GIORNO_STORTO))
         n += 80;
     return n;
+}
+
+// --- le interruzioni -----------------------------------------------------------
+// Fra una lotta e l'altra, ogni tanto, il funzionario corre alla postazione.
+// Una volta al giorno al massimo, mai alla Lega, mai prima del giorno 4.
+#define INTERRUZIONE_DAL    4
+#define INTERRUZIONE_UNO_SU 7
+
+u16 QualeInterruzione(void)
+{
+    u32 r;
+
+    if (gInterruzioneForzata != INTERRUZIONE_NIENTE)
+    {
+        r = gInterruzioneForzata;
+        gInterruzioneForzata = INTERRUZIONE_NIENTE;
+        FlagSet(FLAG_INTERRUZIONE_OGGI);
+        return r;
+    }
+    if (FlagGet(FLAG_INTERRUZIONE_OGGI) || AttoCorrente() == ATTO_LEGA
+     || VarGet(VAR_GIORNO) < INTERRUZIONE_DAL)
+        return INTERRUZIONE_NIENTE;
+    if ((Random() % INTERRUZIONE_UNO_SU) != 0)
+        return INTERRUZIONE_NIENTE;
+    FlagSet(FLAG_INTERRUZIONE_OGGI);
+    r = Random() % 10;
+    if (r < 4)
+        return INTERRUZIONE_AVVISTAMENTO;
+    if (r < 7)
+        return INTERRUZIONE_GIORNALISTA;
+    return INTERRUZIONE_AUTOGRAFO;
+}
+
+// Un solo avvistamento, scelto come le voci: chi ti ritiene degno, e prima
+// chi manca al registro. Riempie STR_VAR_1 (chi) e STR_VAR_2 (dove).
+void PreparaAvvistamento(void)
+{
+    u16 specie = SPECIES_NONE;
+
+    if (SorteggiaVoci(&specie, 1) == 0)
+        specie = SPECIES_RAIKOU;
+    ScegliVoce(specie);
 }

@@ -14,6 +14,7 @@
 
 EWRAM_DATA u8 gEliteForzato = 0;      // 1+indice, 0 nessuno (lo legge elite.c)
 EWRAM_DATA u8 gSorpresaForzata = 0;   // SORPRESA_*, 0 nessuna (sorprese.c)
+EWRAM_DATA u8 gInterruzioneForzata = 0;   // INTERRUZIONE_*, dopo la prossima lotta
 
 static const u16 sFlagTipi[] = {
     FLAG_TIPO_00, FLAG_TIPO_01, FLAG_TIPO_02, FLAG_TIPO_03, FLAG_TIPO_04, FLAG_TIPO_05,
@@ -53,6 +54,13 @@ void ProvaElite(void)
     gEliteForzato = gSpecialVar_0x8004 + 1;
     VarSet(VAR_ELITE_PAUSA, 0);
     VarSet(VAR_ELITE_PERSO, 0);
+}
+
+// VAR_0x8004: quale interruzione (INTERRUZIONE_*)
+void ProvaInterruzione(void)
+{
+    gInterruzioneForzata = gSpecialVar_0x8004;
+    FlagClear(FLAG_INTERRUZIONE_OGGI);
 }
 
 // VAR_0x8004: quale sorpresa (SORPRESA_*)
