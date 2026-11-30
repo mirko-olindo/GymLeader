@@ -3,6 +3,8 @@
 
 // la partita giocata da sola e fotografata (src/fotografo.c)
 bool32 FotografoAcceso(void);
+u32 FotografoScena(void);
 u16 FotografoTasti(void);
+void FotografoAnomalia(const char *fmt, const void *dove);
 
 #endif // GUARD_FOTOGRAFO_H

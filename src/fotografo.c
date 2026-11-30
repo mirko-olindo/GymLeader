@@ -15,6 +15,7 @@
 #include "global.h"
 #include "gpu_regs.h"
 #include "main.h"
+#include "overworld.h"
 #include "fotografo.h"
 
 bool32 SchermataNomeAperta(void);
@@ -119,6 +120,12 @@ bool32 FotografoAcceso(void)
     return gFotografo != 0;
 }
 
+// Quale situazione: 1 partita nuova, 2 giorno avanzato (vedi overworld.c).
+u32 FotografoScena(void)
+{
+    return gFotografo;
+}
+
 // Ogni fotogramma, da ReadKeys: restituisce i tasti da premere.
 u16 FotografoTasti(void)
 {
@@ -143,7 +150,9 @@ u16 FotografoTasti(void)
     // riepilogo).
     if (f % 10 == 0)
         tasti |= A_BUTTON;
-    if (f < 1200 && f % 97 == 0)
+    // Start solo prima di arrivare nel mondo (titolo, menu): in palestra
+    // apriva il menu e il pilota finiva nel Pokedex
+    if (gMain.callback2 != CB2_Overworld && f < 1200 && f % 97 == 0)
         tasti |= START_BUTTON;
     if (f % 131 == 0)
         tasti |= B_BUTTON;
@@ -161,4 +170,24 @@ scatto:
         }
     }
     return tasti;
+}
+
+// Un'anomalia recuperabile: il testo del controllo (senza i valori) e
+// l'indirizzo di chi l'ha chiamato, che arm-none-eabi-addr2line traduce.
+void FotografoAnomalia(const char *fmt, const void *dove)
+{
+    char riga[200], *p = riga;
+    const char *e = "@A ";
+    u32 a = (u32)dove, k;
+
+    while (*e) *p++ = *e++;
+    for (k = 0; k < 8; k++)
+        *p++ = sHex[(a >> (28 - 4 * k)) & 15];
+    *p++ = ' ';
+    for (k = 0; fmt[k] != '\0' && k < 150; k++)
+        *p++ = fmt[k];
+    *p = '\0';
+    if (sFotogrammi < 2)
+        REG_DEBUG_ENABLE = 0xC0DE;
+    Scrivi(riga);
 }

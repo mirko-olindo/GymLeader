@@ -1971,6 +1971,26 @@ void CB2_NuovaPartitaConCreazione(void)
         // il fotografo parte come un giocatore vero: due Pokemon, non uno
         if (FotografoAcceso())
             ScriptGiveMon(SPECIES_PONYTA, 5, ITEM_NONE);
+        // scena 2: a meta' corsa, per vedere rivale, pubblico, voce, traguardi
+        if (FotografoScena() == 2)
+        {
+            u32 i, liv = 30;
+
+            for (i = 0; i < CalculatePlayerPartyCount(); i++)
+            {
+                u32 specie = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+                u32 exp = gExperienceTables[gSpeciesInfo[specie].growthRate][liv];
+
+                SetMonData(&gPlayerParty[i], MON_DATA_EXP, &exp);
+                CalculateMonStats(&gPlayerParty[i]);
+            }
+            ScriptGiveMon(SPECIES_ARCANINE, 30, ITEM_NONE);
+            VarSet(VAR_GIORNO, 8);
+            VarSet(VAR_FAMA, 160);
+            VarSet(VAR_RISPETTO, 90);
+            VarSet(VAR_VITTORIE, 9);
+            VarSet(VAR_ELITE_BATTUTI, 1);
+        }
         if (COLLAUDO_TORNEO)
         {
             // dritti al torneo: serve a provarlo senza giocare venti giornate

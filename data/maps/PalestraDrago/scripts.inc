@@ -556,6 +556,12 @@ PalestraDrago_Mov_GuardaPorta2:
 PalestraDrago_EventScript_Benvenuto:
 	setvar VAR_TEMP_4, 1
 	goto_if_ne VAR_FASE, 0, PalestraDrago_EventScript_BenvenutoNo
+@ gia' sulla postazione (salvataggio caricato, ritorno da una
+@ spedizione): li' il trigger non scatta, perche' non ci si SALE
+	setvar VAR_0x8004, 8
+	setvar VAR_0x8005, 3
+	specialvar VAR_RESULT, GiocatoreQui
+	goto_if_eq VAR_RESULT, TRUE, PalestraDrago_EventScript_BenvenutoSulPosto
 	setvar VAR_0x8004, 8
 	setvar VAR_0x8005, 14
 	specialvar VAR_RESULT, GiocatoreQui
@@ -566,6 +572,13 @@ PalestraDrago_EventScript_Benvenuto:
 	closemessage
 	applymovement LOCALID_PLAYER, PalestraDrago_Mov_AllaPostazione
 	waitmovement 0
+	releaseall
+	goto PalestraDrago_EventScript_Ricevi
+PalestraDrago_EventScript_BenvenutoSulPosto::
+	lockall
+	msgbox Palestra_Text_ApriamoQui, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PalestraDrago_EventScript_BenvenutoDopo
+	closemessage
 	releaseall
 	goto PalestraDrago_EventScript_Ricevi
 PalestraDrago_EventScript_BenvenutoDopo::

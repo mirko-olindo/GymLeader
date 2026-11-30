@@ -278,6 +278,10 @@ Palestra_EventScript_PausaSalva::
 Palestra_EventScript_PausaSenzaSalvare::
 	msgbox Palestra_Text_QuandoVuoi, MSGBOX_DEFAULT
 	closemessage
+@ ci si alza: tornando sulla postazione la fila riparte (il
+@ trigger scatta quando ci si SALE, non restandoci sopra)
+	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
+	waitmovement 0
 @ La fila resta dov'e': quando riprendi posto ricomincia da qui.
 	setvar VAR_FASE, 0
 	setvar VAR_RESULT, 0
@@ -1165,6 +1169,10 @@ Palestra_Text_SpecchioPerso:
 Palestra_Text_Apriamo:
 	.string "La palestra e' chiusa. Apriamo?\n"
 	.string "(Ti porto alla tua postazione)$"
+
+Palestra_Text_ApriamoQui:
+	.string "Sei alla postazione. Apriamo\n"
+	.string "la palestra?$"
 
 Palestra_Text_ApriDopo:
 	.string "Quando vuoi aprire, vai alla\n"

@@ -1,6 +1,7 @@
 #include <alloca.h>
 #include <stdarg.h>
 #include "global.h"
+#include "fotografo.h"
 #include "bg.h"
 #include "main.h"
 #include "malloc.h"
@@ -444,6 +445,14 @@ static void CrashScreen(enum Mode mode, const void *return1, const void *return0
 void AssertfCrashScreen(const void *return1, const char *fmt, ...)
 {
     va_list va;
+
+    // col fotografo acceso un'anomalia recuperabile si scrive e si va avanti:
+    // a fine partita c'e' l'elenco di tutte (src/fotografo.c)
+    if (FotografoAcceso())
+    {
+        FotografoAnomalia(fmt, return1);
+        return;
+    }
     va_start(va, fmt);
     CrashScreen(MODE_ASSERTF, return1, __builtin_return_address(0), fmt, va);
     va_end(va);
