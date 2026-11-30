@@ -45,8 +45,13 @@
 #include "trainer.h"
 #include "trainer_pokemon_sprites.h"
 #include "window.h"
+#include "fotografo.h"
+#include "data.h"
+#include "nomi_elite.h"
+#include "constants/opponents.h"
 
 enum {
+    PASSO_PROLOGO,
     PASSO_SALUTO,
     PASSO_AVATAR,
     PASSO_NOME,
@@ -101,6 +106,8 @@ struct Creazione
     u8 pagina;              // a che punto del discorso siamo
     u8 evoluto[(NUM_SPECIES + 7) / 8];   // chi e' gia' un'evoluzione
     bool8 avviata;          // distingue l'avvio dal ritorno dal nome
+    u16 tempo;              // il prologo: fotogrammi dall'inizio
+    u16 asso;               // il prologo: lo sprite del Pokemon dell'Elite
 };
 
 // La struttura NON sta nell'heap: la schermata del nome puo' rimescolarlo, e
@@ -420,6 +427,189 @@ static const u8 sSaluto[PAGINE_SALUTO][2][40] = {
     {_("Prima pero' dobbiamo registrarla."), _("Cominciamo.")},
 };
 
+// IL PROLOGO — prima del funzionario, la posta in gioco.
+//
+// Una regione, otto palestre, e dodici Elite che un giorno busseranno alla
+// tua porta: ognuno entra in scena col suo asso, quello che megaevolve. Poi
+// il titolo. Tutto a tempo; A salta.
+#define CARTELLO      110       // fotogrammi di un cartello di testo
+#define PASSAGGIO      58       // fotogrammi di un Elite
+#define ENTRA          14
+#define ESCE           12
+
+static const u8 sTipoElite[QUANTI_ELITE][12] = {
+    _("ERBA"), _("PSICO"), _("BUIO"), _("DRAGO"), _("LOTTA"), _("VOLANTE"),
+    _("TERRA"), _("ROCCIA"), _("COLEOTTERO"), _("VELENO"), _("GHIACCIO"), _("NORMALE"),
+};
+static const u16 sRitrattoElite[QUANTI_ELITE] = {
+    TRAINER_PIC_MIRMO, TRAINER_PIC_ODILLA, TRAINER_PIC_JUSTINA, TRAINER_PIC_DRAGO,
+    TRAINER_PIC_TITO, TRAINER_PIC_ALDA, TRAINER_PIC_GERO, TRAINER_PIC_PIETRO,
+    TRAINER_PIC_NINO, TRAINER_PIC_TOFFI, TRAINER_PIC_GELA, TRAINER_PIC_PEPO,
+};
+static const u16 sAssoElite[QUANTI_ELITE] = {
+    SPECIES_ABOMASNOW_MEGA, SPECIES_GARDEVOIR_MEGA, SPECIES_GRENINJA,   // Justina: niente Mega
+    SPECIES_SALAMENCE_MEGA, SPECIES_LUCARIO_MEGA, SPECIES_PIDGEOT_MEGA,
+    SPECIES_GARCHOMP_MEGA, SPECIES_TYRANITAR_MEGA, SPECIES_SCIZOR_MEGA,
+    SPECIES_GENGAR_MEGA, SPECIES_GLALIE_MEGA, SPECIES_KANGASKHAN_MEGA,
+};
+static const u8 *const sCartelliPrima[][2] = {
+    { COMPOUND_STRING("HOENN."), COMPOUND_STRING("Otto palestre. Una Lega.") },
+    { COMPOUND_STRING("Sopra tutti, dodici ELITE."), COMPOUND_STRING("Non hanno mai perso.") },
+};
+static const u8 *const sCartelliDopo[][2] = {
+    { COMPOUND_STRING("Ognuno, un giorno,"), COMPOUND_STRING("bussera' alla tua porta.") },
+    { COMPOUND_STRING("Da oggi, la porta e' la tua."), COMPOUND_STRING("{A_BUTTON} comincia") },
+};
+#define PRIMA_ELITE   (ARRAY_COUNT(sCartelliPrima) * CARTELLO)
+#define FINE_ELITE    (PRIMA_ELITE + QUANTI_ELITE * PASSAGGIO)
+#define FINE_PROLOGO  (FINE_ELITE + ARRAY_COUNT(sCartelliDopo) * CARTELLO)
+
+// LA TARGA del titolo, la stessa della schermata iniziale (monta_titolo.py):
+// 128x32, due sprite da 64x32 affiancati.
+#define TAG_TARGA 0x7A11
+static const u32 sTarga_Gfx[] = INCGFX_U32("graphics/title_screen/emerald_version.png", ".4bpp", "-mwidth 8 -mheight 4");
+static const u16 sTarga_Pal[] = INCGFX_U16("graphics/title_screen/emerald_version.png", ".gbapal");
+static const struct SpriteSheet sFogliaTarga = { sTarga_Gfx, 128 * 32 / 2, TAG_TARGA };
+static const struct SpritePalette sPaletteTarga = { sTarga_Pal, TAG_TARGA };
+static const struct OamData sOamTarga = {
+    .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 0,
+};
+static const struct SpriteTemplate sModelloTarga = {
+    .tileTag = TAG_TARGA, .paletteTag = TAG_TARGA, .oam = &sOamTarga,
+    .anims = gDummySpriteAnimTable, .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+static EWRAM_DATA u8 sTarga[2] = {0};
+
+static void MettiTarga(void)
+{
+    u32 i;
+
+    LoadSpriteSheet(&sFogliaTarga);
+    LoadSpritePalette(&sPaletteTarga);
+    for (i = 0; i < 2; i++)
+    {
+        sTarga[i] = CreateSprite(&sModelloTarga, 88 + i * 64, 76, 0);
+        if (sTarga[i] < MAX_SPRITES)
+            gSprites[sTarga[i]].oam.tileNum += i * 32;
+    }
+}
+
+static void TogliTarga(void)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+        if (sTarga[i] < MAX_SPRITES)
+            DestroySprite(&gSprites[sTarga[i]]);
+    sTarga[0] = sTarga[1] = SPRITE_NONE;
+    FreeSpriteTilesByTag(TAG_TARGA);
+    FreeSpritePaletteByTag(TAG_TARGA);
+}
+
+static void TogliAsso(void)
+{
+    if (VALIDO(sC->asso))
+        FreeAndDestroyMonPicSprite(sC->asso);
+    sC->asso = NESSUNO;
+}
+
+static void Cartello(const u8 *sopra, const u8 *sotto)
+{
+    PuliscoSprite();
+    TogliAsso();
+    Scrivi(FIN_TITOLO, sopra, TRUE);
+    Scrivi(FIN_NOME, sotto, TRUE);
+}
+
+// Un fotogramma del prologo. Restituisce TRUE quando e' finito.
+static bool32 Prologo(void)
+{
+    u32 t = sC->tempo++;
+
+    if (t < PRIMA_ELITE)
+    {
+        if (t % CARTELLO == 0)
+            Cartello(sCartelliPrima[t / CARTELLO][0], sCartelliPrima[t / CARTELLO][1]);
+        return FALSE;
+    }
+    if (t < FINE_ELITE)
+    {
+        u32 e = (t - PRIMA_ELITE) / PASSAGGIO, f = (t - PRIMA_ELITE) % PASSAGGIO;
+        s32 dx = 0;
+
+        if (f == 0)
+        {
+            u16 pic = sRitrattoElite[e];
+            u8 riga[40];
+
+            PuliscoSprite();
+            TogliAsso();
+            // l'etichetta della tavolozza DEVE essere la specie: e' quella con cui
+            // CreateMonPicSprite la carica. Con un'altra lo sprite usciva nero.
+            sC->asso = CreateMonPicSprite(sAssoElite[e], FALSE, 0, TRUE, 280, 72, 10, sAssoElite[e]);
+            sC->grande = CreateTrainerPicSprite(pic, TRUE, -40, 72, 8, TARGA_ALLENATORE(pic));
+            StringCopy(riga, COMPOUND_STRING("ELITE "));
+            StringAppend(riga, sNomiElite[e]);
+            Scrivi(FIN_TITOLO, riga, TRUE);
+            StringCopy(riga, sTipoElite[e]);
+            StringAppend(riga, COMPOUND_STRING("  -  "));
+            if (e != ELITE_BUIO)        // Justina non megaevolve: ha la regia
+                StringAppend(riga, COMPOUND_STRING("MEGA "));
+            StringAppend(riga, GetSpeciesName(sAssoElite[e]));
+            Scrivi(FIN_NOME, riga, TRUE);
+            PlaySE(SE_M_RAZOR_WIND);
+        }
+        // entra da fuori, resta, esce dall'altra parte
+        if (f < ENTRA)
+            dx = (ENTRA - f) * 10;
+        else if (f >= PASSAGGIO - ESCE)
+            dx = -(s32)(f - (PASSAGGIO - ESCE)) * 14;
+        if (VALIDO(sC->grande))
+            gSprites[sC->grande].x = 76 - dx;
+        if (VALIDO(sC->asso))
+            gSprites[sC->asso].x = 168 + dx;
+        return FALSE;
+    }
+    if (t >= FINE_PROLOGO - 1)
+    {
+        sC->tempo = FINE_PROLOGO - 1;   // sul titolo si resta: A comincia
+        return FALSE;
+    }
+    if (t < FINE_PROLOGO)
+    {
+        u32 k = (t - FINE_ELITE) / CARTELLO;
+
+        if ((t - FINE_ELITE) % CARTELLO == 0)
+        {
+            Cartello(sCartelliDopo[k][0], sCartelliDopo[k][1]);
+            // il titolo arriva con un lampo
+            if (k == ARRAY_COUNT(sCartelliDopo) - 1)
+            {
+                MettiTarga();
+                PlaySE(SE_THUNDER);
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITE);
+            }
+        }
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static void FinePrologo(void)
+{
+    TogliTarga();
+    PuliscoSprite();
+    TogliAsso();
+    FadeOutBGM(4);
+    // lo sfondo dell'ufficio torna per il funzionario
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
+    sC->passo = PASSO_SALUTO;
+    sC->pagina = 0;
+    MostraPasso();
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+}
+
 static void DisegnaSaluto(void)
 {
     PuliscoSprite();
@@ -558,6 +748,10 @@ static void Task_Creazione(u8 taskId)
 
     switch (sC->passo)
     {
+    case PASSO_PROLOGO:
+        if (JOY_NEW(A_BUTTON | START_BUTTON) || Prologo())
+            FinePrologo();
+        break;
     case PASSO_SALUTO:
         if (JOY_NEW(A_BUTTON))
         {
@@ -734,7 +928,7 @@ void AzzeraCreazione(void)
     if (MODO_COLLAUDO) DebugPrintf("AZZERO lo stato della creazione (da %08X)",
                                    (u32)__builtin_return_address(0));
     memset(sDati.evoluto, 0, sizeof(sDati.evoluto));
-    sDati.passo = PASSO_SALUTO;
+    sDati.passo = PASSO_PROLOGO;
     sDati.avviata = FALSE;
 }
 
@@ -778,7 +972,8 @@ void CB2_CreazioneCapopalestra(void)
     }
     else
     {
-        sC->passo = PASSO_SALUTO;
+        // il prologo solo per chi non sta collaudando: al pilota non serve
+        sC->passo = (MODO_COLLAUDO || FotografoAcceso()) ? PASSO_SALUTO : PASSO_PROLOGO;
         if (MODO_COLLAUDO)
             sC->avatar = COLLAUDO_AVATAR;
     }
@@ -786,6 +981,8 @@ void CB2_CreazioneCapopalestra(void)
     if (MODO_COLLAUDO) DebugPrintf("TAPPA 3: creazione, passo %d", sC->passo);
     // gli sprite sono stati azzerati poco fa: si riparte da zero
     sC->grande = NESSUNO;
+    sC->asso = NESSUNO;
+    sTarga[0] = sTarga[1] = SPRITE_NONE;
     sC->riquadro = SPRITE_NONE;
     for (i = 0; i < PER_PAGINA; i++)
     {
@@ -815,4 +1012,12 @@ void CB2_CreazioneCapopalestra(void)
     // BG1 NON si accende qui: lo accende MostraVedutaCitta quando ha
     // qualcosa da mostrare. Acceso e vuoto mostrava VRAM sporca.
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
+    // il prologo si recita sul nero, con la musica della sfida
+    if (sC->passo == PASSO_PROLOGO)
+    {
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
+        gPlttBufferUnfaded[0] = RGB(1, 1, 3);
+        gPlttBufferFaded[0] = RGB(1, 1, 3);
+        PlayBGM(MUS_VS_ELITE_FOUR);
+    }
 }

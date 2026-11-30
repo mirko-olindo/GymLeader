@@ -231,7 +231,12 @@ static void Scheda(void)
     DescriviRivale(riga);
     Riga(FIN_CORPO, 48, 42, sChiaro, riga);
 
-    Riga(FIN_CORPO, 0, 64, sSpento, COMPOUND_STRING("{L_BUTTON}{R_BUTTON}: i tipi, poi il registro"));
+    // a cosa servono, detto una volta per tutte: la fama si spende, il
+    // rispetto alza la qualita'
+    AddTextPrinterParameterized3(FIN_CORPO, FONT_SMALL, 0, 60, sSpento, TEXT_SKIP_DRAW,
+        COMPOUND_STRING("FAMA: la spendi in bacheca, sblocca i traguardi"));
+    AddTextPrinterParameterized3(FIN_CORPO, FONT_SMALL, 0, 72, sSpento, TEXT_SKIP_DRAW,
+        COMPOUND_STRING("RISPETTO: premi piu' forti, attira le leggende"));
     CopyWindowToVram(FIN_CORPO, COPYWIN_FULL);
 }
 

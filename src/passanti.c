@@ -171,7 +171,8 @@ void MischiaPassanti(void)
 {
     u32 i;
 
-    if (AttoCorrente() == ATTO_LEGA)
+    // alla Lega no; e il primo giorno nemmeno: si comincia con facce note
+    if (AttoCorrente() == ATTO_LEGA || VarGet(VAR_GIORNO) < 2)
         return;
     for (i = 0; i < POSTI; i++)
         if (VarGet(sPostiInFila[i]) < QUANTI_SFIDANTI && (gPassantiForzati || (Random() % 100) < PROB_PASSANTE))

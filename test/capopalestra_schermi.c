@@ -148,6 +148,16 @@ TEST("Schermo: creazione")
     AzzeraCreazione();
     SetMainCallback2(CB2_CreazioneCapopalestra);
     Gira(60, 0);
+    Fotografa("prologo_1_hoenn");
+    Gira(200, 0);
+    Fotografa("prologo_2_mirmo");
+    Gira(58, 0);
+    Fotografa("prologo_2b_odilla");
+    Gira(232, 0);
+    Fotografa("prologo_3_tito");
+    Gira(540, 0);
+    Fotografa("prologo_4_titolo");
+    Gira(60, A_BUTTON);
     Fotografa("creazione_saluto");
     Gira(40, A_BUTTON);
     Gira(40, A_BUTTON);

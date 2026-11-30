@@ -1240,7 +1240,7 @@
 #define FLAG_REGISTRO_SEGRETO 0x4AB // le sorprese: il registro ha gia parlato
 #define FLAG_INTERRUZIONE_OGGI 0x4AC // oggi qualcuno ha gia interrotto la giornata
 #define FLAG_MATTINA_FATTA 0x4AD // la mattina (traguardi, obiettivo) e gia passata oggi
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
+#define FLAG_BACHECA_SPIEGATA 0x4AE // la bacheca e gia stata spiegata
 #define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
 #define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
 #define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag

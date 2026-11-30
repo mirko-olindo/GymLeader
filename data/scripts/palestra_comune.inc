@@ -678,11 +678,18 @@ Palestra_EventScript_BastaTutto::
 @ Restituisce in VAR_RESULT 1 se la carta ha chiuso la giornata.
 Palestra_EventScript_Bacheca::
 	goto_if_set FLAG_BACHECA_FATTA, Palestra_EventScript_BachecaNo
+@ I PRIMI GIORNI SI IMPARA IL MESTIERE: la bacheca arriva il terzo,
+@ e la prima volta il funzionario spiega a cosa serve.
+	goto_if_lt VAR_GIORNO, 3, Palestra_EventScript_BachecaNo
 @ a giornata cominciata non si cambia programma
 	goto_if_set FLAG_SFIDANTE_0, Palestra_EventScript_BachecaNo
 @ alla Lega (atto III) non si sceglie: bussano e basta
 	specialvar VAR_RESULT, AttoCorrente
 	goto_if_eq VAR_RESULT, 3, Palestra_EventScript_BachecaNo
+	goto_if_set FLAG_BACHECA_SPIEGATA, Palestra_EventScript_BachecaGiaSpiegata
+	setflag FLAG_BACHECA_SPIEGATA
+	msgbox Palestra_Text_BachecaNovita, MSGBOX_DEFAULT
+Palestra_EventScript_BachecaGiaSpiegata::
 	msgbox Palestra_Text_Bacheca, MSGBOX_DEFAULT
 	closemessage
 	special ApriBacheca
@@ -1222,6 +1229,14 @@ Palestra_Text_RicominciamoSubito:
 Palestra_Text_RicominciaDopo:
 	.string "Quando vuoi ricominciare, torna\n"
 	.string "alla postazione davanti al registro.$"
+
+Palestra_Text_BachecaNovita:
+	.string "Da oggi c'e' la BACHECA.\p"
+	.string "Ogni mattina scegli che giornata\n"
+	.string "fare: piena, porte chiuse, una\l"
+	.string "spedizione...\p"
+	.string "Alcune costano fama. Quella piena\n"
+	.string "e' gratis: nel dubbio, quella.$"
 
 Palestra_Text_Autografo:
 	.string "C'e' un bambino alla porta: vuole\n"
