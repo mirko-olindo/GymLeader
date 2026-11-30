@@ -18,6 +18,8 @@
 #include "creazione.h"
 #include "premio.h"
 #include "scheda.h"
+#include "title_screen.h"
+#include "main_menu.h"
 #include "constants/species.h"
 
 static const char sHex[] = "0123456789abcdef";
@@ -149,19 +151,46 @@ TEST("Schermo: creazione")
     SetMainCallback2(CB2_CreazioneCapopalestra);
     Gira(60, 0);
     Fotografa("prologo_1_hoenn");
-    Gira(200, 0);
-    Fotografa("prologo_2_mirmo");
-    Gira(58, 0);
-    Fotografa("prologo_2b_odilla");
-    Gira(232, 0);
-    Fotografa("prologo_3_tito");
-    Gira(540, 0);
-    Fotografa("prologo_4_titolo");
+    Gira(250, 0);
+    Fotografa("prologo_2_porta");
+    Gira(150, 0);
+    Fotografa("prologo_3_titolo");
     Gira(60, A_BUTTON);
     Fotografa("creazione_saluto");
     Gira(40, A_BUTTON);
     Gira(40, A_BUTTON);
     Gira(40, A_BUTTON);
     Fotografa("creazione_dopo");
+    Fine();
+}
+
+TEST("Schermo: titolo")
+{
+    KNOWN_LEAKING;
+    SetMainCallback2(CB2_InitTitleScreen);
+    Gira(150, 0);
+    Fotografa("avvio_titolo");
+    Gira(6, 0); Fotografa("avvio_titolo_b");
+    Gira(6, 0); Fotografa("avvio_titolo_c");
+    Gira(6, 0); Fotografa("avvio_titolo_d");
+    Gira(6, 0); Fotografa("avvio_titolo_e");
+    Fine();
+}
+
+TEST("Schermo: menu iniziale")
+{
+    KNOWN_LEAKING;
+    SetMainCallback2(CB2_InitMainMenu);
+    Gira(90, 0);
+    Fotografa("avvio_menu");
+    Fine();
+}
+
+TEST("Schermo: trailer")
+{
+    KNOWN_LEAKING;
+    AvviaTrailer();
+    Gira(600, 0);
+    Fotografa("avvio_trailer");
     Fine();
 }

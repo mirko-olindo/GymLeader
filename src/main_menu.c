@@ -262,20 +262,20 @@ static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue t
 static const u8 gJPText_No1MSubCircuit[] = _("1Mサブきばんが ささっていません！");
 static const u8 gText_BatteryRunDry[] = _("The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.");
 
-static const u8 gText_MainMenuNewGame[] = _("NEW GAME");
-static const u8 gText_MainMenuContinue[] = _("CONTINUE");
-static const u8 gText_MainMenuOption[] = _("OPTION");
-static const u8 gText_MainMenuMysteryGift[] = _("MYSTERY GIFT");
-static const u8 gText_MainMenuMysteryGift2[] = _("MYSTERY GIFT");
-static const u8 gText_MainMenuMysteryEvents[] = _("MYSTERY EVENTS");
+static const u8 gText_MainMenuNewGame[] = _("NUOVA PARTITA");
+static const u8 gText_MainMenuContinue[] = _("CONTINUA");
+static const u8 gText_MainMenuOption[] = _("OPZIONI");
+static const u8 gText_MainMenuMysteryGift[] = _("DONO SEGRETO");
+static const u8 gText_MainMenuMysteryGift2[] = _("DONO SEGRETO");
+static const u8 gText_MainMenuMysteryEvents[] = _("EVENTI SEGRETI");
 static const u8 gText_WirelessNotConnected[] = _("The Wireless Adapter is not\nconnected.");
 static const u8 gText_MysteryGiftCantUse[] = _("MYSTERY GIFT can't be used while\nthe Wireless Adapter is attached.");
 static const u8 gText_MysteryEventsCantUse[] = _("MYSTERY EVENTS can't be used while\nthe Wireless Adapter is attached.");
 
-static const u8 gText_ContinueMenuPlayer[] = _("PLAYER");
-static const u8 gText_ContinueMenuTime[] = _("TIME");
+static const u8 gText_ContinueMenuPlayer[] = _("NOME");
+static const u8 gText_ContinueMenuTime[] = _("TEMPO");
 static const u8 gText_ContinueMenuPokedex[] = _("POKéDEX");
-static const u8 gText_ContinueMenuBadges[] = _("BADGES");
+static const u8 gText_ContinueMenuBadges[] = _("MEDAGLIE");
 
 #define MENU_LEFT 2
 #define MENU_TOP_WIN0 1
@@ -597,6 +597,9 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     ResetPaletteFade();
     LoadPalette(sMainMenuBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    // il fondo blu notte della targa del titolo, non l'azzurro di Smeraldo
+    gPlttBufferUnfaded[0] = RGB(4, 5, 9);
+    gPlttBufferFaded[0] = RGB(4, 5, 9);
     ScanlineEffect_Stop();
     ResetTasks();
     ResetSpriteData();

@@ -46,6 +46,8 @@
 #include "trainer_pokemon_sprites.h"
 #include "window.h"
 #include "fotografo.h"
+#include "m4a.h"
+#include "title_screen.h"
 #include "data.h"
 #include "nomi_elite.h"
 #include "constants/opponents.h"
@@ -522,10 +524,21 @@ static void Cartello(const u8 *sopra, const u8 *sotto)
     Scrivi(FIN_NOME, sotto, TRUE);
 }
 
+// DUE MODI. Come TRAILER (dal titolo, se non tocchi niente) fa tutto: la
+// sfilata dei dodici e il titolo, poi torna al titolo. Per una NUOVA PARTITA
+// la sfilata l'hai gia' vista: restano i cartelli, poi il funzionario.
+static EWRAM_DATA bool8 sTrailer = FALSE;
+#define TITOLO_TRAILER  150     // quanto resta il titolo, nel trailer
+
 // Un fotogramma del prologo. Restituisce TRUE quando e' finito.
 static bool32 Prologo(void)
 {
-    u32 t = sC->tempo++;
+    u32 t;
+
+    // nuova partita: dai cartelli si salta direttamente al dopo-sfilata
+    if (!sTrailer && sC->tempo == PRIMA_ELITE)
+        sC->tempo = FINE_ELITE;
+    t = sC->tempo++;
 
     if (t < PRIMA_ELITE)
     {
@@ -571,7 +584,9 @@ static bool32 Prologo(void)
             gSprites[sC->asso].x = 168 + dx;
         return FALSE;
     }
-    if (t >= FINE_PROLOGO - 1)
+    if (sTrailer && t >= FINE_PROLOGO - CARTELLO + TITOLO_TRAILER)
+        return TRUE;
+    if (!sTrailer && t >= FINE_PROLOGO - 1)
     {
         sC->tempo = FINE_PROLOGO - 1;   // sul titolo si resta: A comincia
         return FALSE;
@@ -596,8 +611,33 @@ static bool32 Prologo(void)
     return TRUE;
 }
 
+static void CB2_DalTrailerAlTitolo(void)
+{
+    CB2_Creazione();
+    if (!gPaletteFade.active)
+    {
+        // la musica degli Elite si ferma: il titolo riattacca la sua
+        m4aMPlayStop(&gMPlayInfo_BGM);
+        sTrailer = FALSE;
+        SetMainCallback2(CB2_InitTitleScreen);
+    }
+}
+
+// Dal titolo, dopo un po' che nessuno tocca niente.
+void AvviaTrailer(void)
+{
+    sTrailer = TRUE;
+    CB2_CreazioneCapopalestra();
+}
+
 static void FinePrologo(void)
 {
+    if (sTrailer)
+    {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        SetMainCallback2(CB2_DalTrailerAlTitolo);
+        return;
+    }
     TogliTarga();
     PuliscoSprite();
     TogliAsso();
@@ -929,6 +969,7 @@ void AzzeraCreazione(void)
                                    (u32)__builtin_return_address(0));
     memset(sDati.evoluto, 0, sizeof(sDati.evoluto));
     sDati.passo = PASSO_PROLOGO;
+    sTrailer = FALSE;       // una partita nuova non e' mai il trailer
     sDati.avviata = FALSE;
 }
 
@@ -965,7 +1006,11 @@ void CB2_CreazioneCapopalestra(void)
     // tornando dalla schermata del nome la struttura risulta azzerata, e
     // fidarsene faceva ricominciare tutto da capo in cerchio, fino al crash.
     memset(sC, 0, sizeof(*sC));
-    if (VarGet(VAR_ASPETTO) != 0)
+    if (sTrailer)
+    {
+        sC->passo = PASSO_PROLOGO;
+    }
+    else if (VarGet(VAR_ASPETTO) != 0)
     {
         sC->avatar = CorpoDaAspetto(VarGet(VAR_ASPETTO));
         sC->passo = PASSO_TIPO;      // la faccia e il nome sono gia' scelti
@@ -1015,6 +1060,8 @@ void CB2_CreazioneCapopalestra(void)
     // il prologo si recita sul nero, con la musica della sfida
     if (sC->passo == PASSO_PROLOGO)
     {
+        // nel trailer i tasti li ascolta il prologo stesso: niente pagina
+        // del funzionario, niente fondo dell'ufficio
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_OBJ_ON);
         gPlttBufferUnfaded[0] = RGB(1, 1, 3);
         gPlttBufferFaded[0] = RGB(1, 1, 3);

@@ -27,6 +27,40 @@
 #include "graphics.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "creazione.h"
+
+// LA TARGA sul titolo: "IL CAPOPALESTRA" su una riga, sopra la scritta
+// "GYM Leader" dell'immagine d'apertura (monta_titolo.py). 128x16, quattro
+// sprite da 32x16.
+#define TAG_TARGA_TITOLO 0x7A20
+#define TRAILER_DOPO     (60 * 20)      // fermo sul titolo: parte il trailer
+static const u32 sTargaTitolo_Gfx[] = INCGFX_U32("graphics/title_screen/targa_lunga.png", ".4bpp", "-mwidth 4 -mheight 2");
+static const u16 sTargaTitolo_Pal[] = INCGFX_U16("graphics/title_screen/targa_lunga.png", ".gbapal");
+static const struct SpriteSheet sFogliaTargaTitolo = { sTargaTitolo_Gfx, 128 * 16 / 2, TAG_TARGA_TITOLO };
+static const struct SpritePalette sPaletteTargaTitolo = { sTargaTitolo_Pal, TAG_TARGA_TITOLO };
+static const struct OamData sOamTargaTitolo = {
+    .shape = SPRITE_SHAPE(32x16), .size = SPRITE_SIZE(32x16), .priority = 0,
+};
+static const struct SpriteTemplate sModelloTargaTitolo = {
+    .tileTag = TAG_TARGA_TITOLO, .paletteTag = TAG_TARGA_TITOLO, .oam = &sOamTargaTitolo,
+    .anims = gDummySpriteAnimTable, .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+
+static void MettiTargaTitolo(void)
+{
+    u32 i;
+
+    LoadSpriteSheet(&sFogliaTargaTitolo);
+    LoadSpritePalette(&sPaletteTargaTitolo);
+    for (i = 0; i < 4; i++)
+    {
+        u8 id = CreateSprite(&sModelloTargaTitolo, 120 - 48 + i * 32, 63, 0);
+
+        if (id < MAX_SPRITES)
+            gSprites[id].oam.tileNum += i * 8;
+    }
+}
 
 enum {
     TAG_VERSION = 1000,
@@ -51,6 +85,7 @@ static void Task_TitleScreenPhase1(u8);
 static void Task_TitleScreenPhase2(u8);
 static void Task_TitleScreenPhase3(u8);
 static void CB2_GoToMainMenu(void);
+static void CB2_VersoIlTrailer(void);
 static void CB2_GoToClearSaveDataScreen(void);
 static void CB2_GoToResetRtcScreen(void);
 static void CB2_GoToBerryFixScreen(void);
@@ -645,6 +680,7 @@ void CB2_InitTitleScreen(void)
         u8 taskId = CreateTask(Task_TitleScreenPhase3, 0);
 
         CreatePressStartBanner(START_BANNER_X, 108);
+        MettiTargaTitolo();
         gTasks[taskId].tCounter = 0;
         gTasks[taskId].tBg1Y = 0;
         gMain.state = 3;
@@ -883,12 +919,27 @@ static void Task_TitleScreenPhase3(u8 taskId)
         // e' un colore vero che si mette a lampeggiare per conto suo.
         UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
 #endif
+#if APERTURA_NOSTRA
+        // fermo sul titolo: parte il trailer degli Elite, poi si torna qui
+        if (gTasks[taskId].tCounter >= TRAILER_DOPO)
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            SetMainCallback2(CB2_VersoIlTrailer);
+            return;
+        }
+#endif
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
             SetMainCallback2(CB2_GoToCopyrightScreen);
         }
     }
+}
+
+static void CB2_VersoIlTrailer(void)
+{
+    if (!UpdatePaletteFade())
+        AvviaTrailer();
 }
 
 static void CB2_GoToMainMenu(void)
