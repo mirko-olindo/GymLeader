@@ -116,8 +116,8 @@
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_ULTIMA_FESTA 0x405F // le sorprese: l ultima festa celebrata (anno e giorno)
 #define VAR_ROUTE101_STATE                               0x4060
-#define VAR_UNUSED_0x4061 0x4061 // Unused Var
-#define VAR_UNUSED_0x4062 0x4062 // Unused Var
+#define VAR_ELITE_BATTUTI 0x4061 // quanti Elite hai battuto in questa corsa
+#define VAR_TRAGUARDI 0x4062 // i traguardi gia ritirati (bit)
 #define VAR_ROUTE104_STATE                               0x4063
 #define VAR_UNUSED_0x4064 0x4064 // Unused Var
 #define VAR_UNUSED_0x4065 0x4065 // Unused Var

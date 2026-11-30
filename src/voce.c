@@ -100,13 +100,9 @@ static void Disegna(void)
     u32 i, specie = sV->specie[sV->cursore];
 
     FillWindowPixelBuffer(FIN_TITOLO, PIXEL_FILL(TEXT_COLOR_WHITE));
-    StringCopy(riga, COMPOUND_STRING("LA VOCE  "));
-    StringAppend(riga, COMPOUND_STRING("{A_BUTTON} parti   Registro "));
-    ConvertIntToDecimalStringN(gStringVar2, QuanteRegistrate(), STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringAppend(riga, gStringVar2);
-    StringAppend(riga, COMPOUND_STRING("/"));
-    ConvertIntToDecimalStringN(gStringVar2, QuanteLeggendeInTutto(), STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringAppend(riga, gStringVar2);
+    // in alto: DOVE si va, e i tasti
+    StringCopy(riga, LuogoDellaLeggenda(IndiceDellaVoce(specie)));
+    StringAppend(riga, COMPOUND_STRING("   {DPAD_LEFTRIGHT} altre {A_BUTTON} parti"));
     Scrivi(FIN_TITOLO, 0, riga);
 
     FillWindowPixelBuffer(FIN_SOTTO, PIXEL_FILL(TEXT_COLOR_WHITE));
@@ -117,8 +113,8 @@ static void Disegna(void)
     if (LeggendaRegistrata(specie))
         StringAppend(riga, COMPOUND_STRING("  (gia' tuo)"));
     Scrivi(FIN_SOTTO, 0, riga);
-    TitoloDellaVoce(specie, riga);
-    Scrivi(FIN_SOTTO, 1, riga);
+    // sotto: chi, e cosa ti tocca fare la'
+    Scrivi(FIN_SOTTO, 1, ProvaInBreve(specie));
     CopyWindowToVram(FIN_TITOLO, COPYWIN_FULL);
     CopyWindowToVram(FIN_SOTTO, COPYWIN_FULL);
 

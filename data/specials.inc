@@ -704,6 +704,9 @@ gSpecials::
 	def_special FacceDeiPassanti
 	def_special DescriviPassante
 	def_special ProvaPassanti
+	def_special TraguardoDelGiorno
+	def_special ObiettivoDelGiorno
+	def_special GiocatoreQui
 	def_special QualeInterruzione
 	def_special PreparaAvvistamento
 	def_special SistemaLaSquadra, waitstate=1

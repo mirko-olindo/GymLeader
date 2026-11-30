@@ -32,6 +32,7 @@
 #include "constants/songs.h"
 #include "leggende.h"
 #include "rivale.h"
+#include "traguardi.h"
 #include "sfondo.h"
 
 #define COLONNE   8
@@ -69,8 +70,11 @@ static const struct WindowTemplate sFinestreScheda[] = {
     DUMMY_WIN_TEMPLATE,
 };
 
-static const u8 sChiaro[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
-static const u8 sSpento[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_TRANSPARENT };
+// pannelli scuri del colore della palestra, testo bianco: leggibile sopra
+// qualunque sfondo (vedi la nota in premio.c)
+#define PANNELLO 14
+static const u8 sChiaro[] = { PANNELLO, TEXT_COLOR_WHITE, 10 };
+static const u8 sSpento[] = { PANNELLO, TEXT_COLOR_DARK_GRAY, PANNELLO };
 
 // lo stesso ordine di sTipiScelti in creazione.c: i primi sei sono aperti
 static const u8 sNomiTipo[18][12] = {
@@ -130,7 +134,7 @@ static void Testa(void)
 {
     u8 riga[48];
 
-    FillWindowPixelBuffer(FIN_TESTA, PIXEL_FILL(0));
+    FillWindowPixelBuffer(FIN_TESTA, PIXEL_FILL(PANNELLO));
     if (sS->pagina == 0)
     {
         StringCopy(riga, COMPOUND_STRING("PALESTRA "));
@@ -153,7 +157,13 @@ static void Piede(void)
     u8 riga[48];
     u32 i;
 
-    FillWindowPixelBuffer(FIN_PIEDE, PIXEL_FILL(0));
+    FillWindowPixelBuffer(FIN_PIEDE, PIXEL_FILL(PANNELLO));
+    if (sS->pagina == 0)
+    {
+        // l'obiettivo, coi numeri: dove porta tutto questo (src/traguardi.c)
+        ScriviObiettivo(riga);
+        Riga(FIN_PIEDE, 0, 0, sChiaro, riga);
+    }
     if (sS->pagina > 0)
     {
         i = (sS->pagina - 1) * PER_PAGINA + sS->cursore;
@@ -186,7 +196,7 @@ static void Scheda(void)
     u8 riga[48];
     u32 i, atto = AttoCorrente();
 
-    FillWindowPixelBuffer(FIN_CORPO, PIXEL_FILL(0));
+    FillWindowPixelBuffer(FIN_CORPO, PIXEL_FILL(PANNELLO));
     Numero(riga, COMPOUND_STRING("Giorno "), VarGet(VAR_GIORNO));
     Riga(FIN_CORPO, 0, 0, sChiaro, riga);
     StringCopy(riga, COMPOUND_STRING("Atto "));
@@ -238,7 +248,7 @@ static void Registro(void)
     u32 k, ombra = IndexOfSpritePaletteTag(TAG_OMBRA);
     s16 x, y;
 
-    FillWindowPixelBuffer(FIN_CORPO, PIXEL_FILL(0));
+    FillWindowPixelBuffer(FIN_CORPO, PIXEL_FILL(PANNELLO));
     CopyWindowToVram(FIN_CORPO, COPYWIN_FULL);
     for (k = 0; k < PER_PAGINA; k++)
     {

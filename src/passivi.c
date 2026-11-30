@@ -42,11 +42,11 @@ static const u16 sRitratti[QUANTI_PASSIVI] = {
     TRAINER_PIC_GENTLEMAN, TRAINER_PIC_RUNNING_TRIATHLETE_F,
 };
 static const u8 sDescrizioni[QUANTI_PASSIVI][40] = {
-    _("I tuoi colpi fanno un decimo in piu'."),
-    _("Incassi un decimo in meno."),
-    _("Ti curi del venti per cento dei danni."),
-    _("Colpisci a segno molto piu' spesso."),
-    _("I tuoi Pokemon sono piu' svelti."),
+    _("I tuoi attacchi fanno +10% danni."),
+    _("Gli attacchi che subisci: -10% danni."),
+    _("Recuperi PS: il 20% dei danni fatti."),
+    _("Piu' brutti colpi (colpi critici)."),
+    _("I tuoi Pokemon sono piu' veloci."),
 };
 
 bool32 HaPassivo(u32 quale)

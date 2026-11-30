@@ -5,6 +5,7 @@ PalestraAcciaio_MapScripts::
 
 PalestraAcciaio_OnFrame:
 	map_script_2 VAR_GIORNO, 0, PalestraAcciaio_EventScript_Apertura
+	map_script_2 VAR_TEMP_4, 0, PalestraAcciaio_EventScript_Benvenuto
 	.2byte 0
 
 PalestraAcciaio_OnTransition:
@@ -67,6 +68,8 @@ PalestraAcciaio_EventScript_Ricevi::
 @ 1 = giornata in corso. La pausa lo rimette a 0, e la fila si
 @ ferma da sola invece di scorrere fino in fondo.
 	setvar VAR_FASE, 1
+@ LA MATTINA: traguardi, torneo, obiettivo (src/traguardi.c)
+	call Palestra_EventScript_Mattina
 @ LA BACHECA: la mattina, prima del primo. Se la carta chiude la
 @ giornata (allenamento, spedizione, voce) la fila oggi non c'e'.
 	call Palestra_EventScript_Bacheca
@@ -544,6 +547,42 @@ PalestraAcciaio_Mov_Esulta2:
 	step_end
 
 PalestraAcciaio_Mov_GuardaPorta2:
+	face_down
+	step_end
+
+PalestraAcciaio_EventScript_Benvenuto:
+	setvar VAR_TEMP_4, 1
+	goto_if_ne VAR_FASE, 0, PalestraAcciaio_EventScript_BenvenutoNo
+	setvar VAR_0x8004, 8
+	setvar VAR_0x8005, 14
+	specialvar VAR_RESULT, GiocatoreQui
+	goto_if_eq VAR_RESULT, FALSE, PalestraAcciaio_EventScript_BenvenutoNo
+	lockall
+	msgbox Palestra_Text_Apriamo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PalestraAcciaio_EventScript_BenvenutoDopo
+	closemessage
+	applymovement LOCALID_PLAYER, PalestraAcciaio_Mov_AllaPostazione
+	waitmovement 0
+	releaseall
+	goto PalestraAcciaio_EventScript_Ricevi
+PalestraAcciaio_EventScript_BenvenutoDopo::
+	msgbox Palestra_Text_ApriDopo, MSGBOX_DEFAULT
+	releaseall
+PalestraAcciaio_EventScript_BenvenutoNo::
+	end
+
+PalestraAcciaio_Mov_AllaPostazione:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	face_down
 	step_end
 

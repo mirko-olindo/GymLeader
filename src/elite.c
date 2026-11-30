@@ -16,6 +16,7 @@
 #include "string_util.h"
 #include "text.h"
 #include "atti.h"
+#include "traguardi.h"
 extern u8 gEliteForzato;
 
 // Una flag per tipo. La tabella invece di FLAG_TIPO_00 + i: gli indirizzi
@@ -134,6 +135,9 @@ void EliteTiHaBattuto(u32 quale)
 u16 SbloccaTipoElite(void)
 {
     u32 chi = VarGet(VAR_0x8000), quale;
+
+    // conta per i traguardi: torneo e spedizioni (src/traguardi.c)
+    EliteBattutoInCorsa();
 
     if (chi < PRIMO_ELITE_IN_FILA || chi >= PRIMO_ELITE_IN_FILA + TIPI_DA_APRIRE)
     {

@@ -322,6 +322,55 @@ Palestra_EventScript_RegistroForse::
 	releaseall
 	end
 
+@ --- LA MATTINA: traguardi e obiettivo (src/traguardi.c) ---
+Palestra_EventScript_Mattina::
+	goto_if_set FLAG_BACHECA_FATTA, Palestra_EventScript_MattinaFine
+@ il torneo: prima bisognava parlare col funzionario per saperlo
+	specialvar VAR_RESULT, TempoDelTorneo
+	goto_if_eq VAR_RESULT, FALSE, Palestra_EventScript_MattinaPremi
+	setvar VAR_TORNEO, 1
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox Palestra_Text_TorneoPronto, MSGBOX_DEFAULT
+	waitfanfare
+Palestra_EventScript_MattinaPremi::
+	specialvar VAR_0x8008, TraguardoDelGiorno
+	goto_if_eq VAR_0x8008, 1, Palestra_EventScript_TraguardoFama1
+	goto_if_eq VAR_0x8008, 2, Palestra_EventScript_TraguardoFama2
+	goto_if_eq VAR_0x8008, 3, Palestra_EventScript_TraguardoLeggenda
+	goto_if_eq VAR_0x8008, 4, Palestra_EventScript_TraguardoLeggenda
+Palestra_EventScript_MattinaObiettivo::
+	special ObiettivoDelGiorno
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+Palestra_EventScript_MattinaFine::
+	return
+
+Palestra_EventScript_TraguardoFama1::
+	msgbox Palestra_Text_Fama1, MSGBOX_DEFAULT
+	giveitem ITEM_LEFTOVERS
+	giveitem ITEM_RARE_CANDY, 3
+	goto Palestra_EventScript_MattinaObiettivo
+Palestra_EventScript_TraguardoFama2::
+	msgbox Palestra_Text_Fama2, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PREMIO, 3
+	call Palestra_EventScript_Premio
+	goto Palestra_EventScript_MattinaObiettivo
+Palestra_EventScript_TraguardoLeggenda::
+	msgbox Palestra_Text_TraguardoLeggenda, MSGBOX_DEFAULT
+@ un premio, non una domanda: si parte (e niente fila oggi)
+	special PreparaAvvistamento
+	msgbox Palestra_Text_AvvistamentoPremio, MSGBOX_DEFAULT
+	closemessage
+	addvar VAR_GIORNO, 1
+	call Palestra_EventScript_PreparaCoda
+	call Coda_EventScript_Prepara
+	call Coda_EventScript_RifaiFacce
+	setvar VAR_FASE, 0
+	special PartiPerLaLeggenda
+	waitstate
+	end
+
 @ --- LE INTERRUZIONI: il funzionario arriva con una notizia ---
 @ VAR_0x8008: 1 avvistamento, 2 giornalista, 3 autografo
 Palestra_EventScript_Interruzione::
@@ -880,8 +929,9 @@ Palestra_Text_CartaVoce:
 Palestra_Text_SiParte:
 	.string "{STR_VAR_1}, dicono.\n"
 	.string "Il posto: {STR_VAR_2}.\p"
-	.string "Oggi la palestra resta chiusa.\n"
-	.string "Si parte!$"
+	.string "{STR_VAR_3}\p"
+	.string "Se perdi o scappi, torni qui\n"
+	.string "curato. Oggi palestra chiusa: si parte!$"
 
 Palestra_Text_Staff0:
 	.string "Colpisci per primo e colpisci forte.\nIl resto e' chiacchiera.$"
@@ -1090,6 +1140,39 @@ Palestra_Text_SpecchioPerso:
 	.string "Il tuo doppio sorride e se ne va.\n"
 	.string "Forse il vero era lui...$"
 
+Palestra_Text_Apriamo:
+	.string "La palestra e' chiusa. Apriamo?\n"
+	.string "(Ti porto alla tua postazione)$"
+
+Palestra_Text_ApriDopo:
+	.string "Quando vuoi aprire, vai alla\n"
+	.string "postazione davanti al registro.$"
+
+Palestra_Text_TorneoPronto:
+	.string "Traguardo! 10 vittorie e 2 Elite.\p"
+	.string "La Lega ti invita al TORNEO.\n"
+	.string "Parla col funzionario per partire.$"
+
+Palestra_Text_Fama1:
+	.string "Traguardo! Fama 50: il tuo nome\n"
+	.string "gira. Un tifoso ti manda dei regali.$"
+
+Palestra_Text_Fama2:
+	.string "Traguardo! Fama 150: la Lega ti\n"
+	.string "manda un Pokemon raro da scegliere.$"
+
+Palestra_Text_TraguardoLeggenda:
+	.string "Traguardo! Hai battuto 2 Elite,\n"
+	.string "o sei famosissimo: si muove una\l"
+	.string "leggenda.$"
+
+Palestra_Text_AvvistamentoPremio:
+	.string "L'hanno visto: {STR_VAR_1}.\n"
+	.string "Il posto: {STR_VAR_2}.\p"
+	.string "{STR_VAR_3}\p"
+	.string "Oggi la palestra resta chiusa.\n"
+	.string "Si parte subito!$"
+
 Palestra_Text_Autografo:
 	.string "C'e' un bambino alla porta: vuole\n"
 	.string "il tuo autografo! La fama sale.$"
@@ -1101,6 +1184,7 @@ Palestra_Text_Avvistamento:
 	.string "Chiudiamo la palestra e andiamo?$"
 
 Palestra_Text_SiParteSubito:
+	.string "{STR_VAR_3}\p"
 	.string "Gli sfidanti torneranno domani.\n"
 	.string "Si parte subito!$"
 

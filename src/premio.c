@@ -143,7 +143,15 @@ static const struct WindowTemplate sFinestre[] = {
                      .width = 28, .height = 2, .paletteNum = 15, .baseBlock = 289 },
     DUMMY_WIN_TEMPLATE,
 };
-static const u8 sColori[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
+// LEGGIBILITA'. Prima il testo bianco stava su fondo trasparente, cioe' sopra
+// lo sfondo disegnato: dove il disegno era chiaro spariva. E la finestra al
+// centro aveva fondo bianco e testo bianco. Adesso: le fasce sono pannelli
+// scuri del colore della palestra (indice 14 della tavolozza del box, vedi
+// monta_box.py) con testo bianco; la finestra al centro e' bianca con testo
+// scuro, come i box di Pokemon.
+#define PANNELLO 14
+static const u8 sSuScuro[] = { PANNELLO, TEXT_COLOR_WHITE, 10 };
+static const u8 sSuBianco[] = { TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 
 static const u32 sRiquadro_Gfx[] = INCGFX_U32("graphics/capopalestra/riquadro.png", ".4bpp");
 static const u16 sRiquadro_Pal[] = INCGFX_U16("graphics/capopalestra/riquadro.png", ".gbapal");
@@ -436,7 +444,7 @@ static void Sorteggia(void)
 // ------------------------------------------------------------------ disegni --
 static void Riga(u8 fin, u32 x, u32 y, const u8 *testo)
 {
-    AddTextPrinterParameterized3(fin, FONT_NORMAL, x, y, sColori,
+    AddTextPrinterParameterized3(fin, FONT_NORMAL, x, y, fin == FIN_MODALE ? sSuBianco : sSuScuro,
                                  TEXT_SKIP_DRAW, testo);
 }
 
@@ -469,9 +477,9 @@ static void SoloModale(bool32 modale)
         PutWindowTilemap(FIN_TITOLO);
         PutWindowTilemap(FIN_NOME);
         PutWindowTilemap(FIN_AIUTO);
-        FillWindowPixelBuffer(FIN_TITOLO, PIXEL_FILL(0));
-        FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(0));
-        FillWindowPixelBuffer(FIN_AIUTO, PIXEL_FILL(0));
+        FillWindowPixelBuffer(FIN_TITOLO, PIXEL_FILL(PANNELLO));
+        FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(PANNELLO));
+        FillWindowPixelBuffer(FIN_AIUTO, PIXEL_FILL(PANNELLO));
     }
 }
 
@@ -972,17 +980,19 @@ static void DisegnaPassivo(void)
     if (VALIDO(sP->ritratto))
         gSprites[sP->ritratto].oam.priority = 0;
 
-    StringCopy(riga, COMPOUND_STRING("Vuole lavorare con te:  "));
+    // CHIARO: chi e', cosa fa in numeri, per quanto vale, e i tasti.
+    // Prima c'erano solo nome e una frase vaga, e nessun tasto.
+    StringCopy(riga, NomePassivo(chi));
+    StringAppend(riga, COMPOUND_STRING("   "));
     ConvertIntToDecimalStringN(gStringVar2, sP->cursore + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
     StringAppend(riga, gStringVar2);
     StringAppend(riga, COMPOUND_STRING("/"));
     ConvertIntToDecimalStringN(gStringVar2, sP->quantiOfferti, STR_CONV_MODE_LEFT_ALIGN, 1);
     StringAppend(riga, gStringVar2);
     RigaCentrata(FIN_TITOLO, 28 * 8, 1, riga);
-    // il nome sopra, cosa fa sotto: due righe nella fascia del nome
-    StringCopy(riga, NomePassivo(chi));
-    RigaCentrata(FIN_NOME, 28 * 8, 1, riga);
-    RigaCentrata(FIN_AIUTO, 28 * 8, 1, DescrizionePassivo(chi));
+    RigaCentrata(FIN_NOME, 28 * 8, 1, DescrizionePassivo(chi));
+    RigaCentrata(FIN_AIUTO, 28 * 8, 1,
+                 COMPOUND_STRING("Per questa corsa. {DPAD_LEFTRIGHT} altri {A_BUTTON} assumi"));
     ChiudiDisegno(FALSE);
 }
 

@@ -26,6 +26,7 @@
 #include "nomi_elite.h"
 #include "atti.h"
 #include "torneo.h"
+#include "traguardi.h"
 #include "leggende.h"
 
 static const u8 sNomiCapi[CAPIPALESTRA][12] = {
@@ -54,18 +55,11 @@ static const u16 sLeggendari[18] = {
 // arrivare, e ti lascia il tempo di prepararti.
 u16 TempoDelTorneo(void)
 {
-    u32 i, massimo = 0;
-
+    // Non piu' il livello 40, che non si vedeva arrivare: 10 vittorie e 2
+    // Elite battuti, scritti ogni mattina come obiettivo (src/traguardi.c).
     if (VarGet(VAR_TORNEO) != TORNEO_NIENTE)
         return FALSE;
-    for (i = 0; i < CalculatePlayerPartyCount(); i++)
-    {
-        u32 liv = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL, NULL);
-
-        if (liv > massimo)
-            massimo = liv;
-    }
-    return massimo >= LIVELLO_TORNEO;
+    return InvitoAlTorneo();
 }
 
 // --- il tabellone -----------------------------------------------------------

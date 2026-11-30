@@ -29,6 +29,7 @@ struct Leggenda
 // per la schermata della voce (premio.c)
 u32 SorteggiaVoci(u16 *specie, u32 quante);
 void ScegliVoce(u32 specie);
+const u8 *ProvaInBreve(u32 specie);
 void TitoloDellaVoce(u32 specie, u8 *dest);
 u32 LivelloDellaVoce(u32 specie);
 bool32 LeggendaRegistrata(u32 specie);
@@ -37,6 +38,7 @@ u32 QuanteLeggendeInTutto(void);
 u32 SpecieDellaLeggenda(u32 i);
 bool32 LeggendaNumeroPresa(u32 i);
 const u8 *LuogoDellaLeggenda(u32 i);
+u32 IndiceDellaVoce(u32 specie);
 
 // il registro resta fra una corsa e l'altra (torneo.c)
 #define BYTE_REGISTRO 16

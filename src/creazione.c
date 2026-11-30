@@ -250,7 +250,14 @@ static const struct WindowTemplate sFinestre[] = {
     DUMMY_WIN_TEMPLATE,
 };
 
-static const u8 sColori[] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
+// LEGGIBILITA'. Prima il testo bianco stava su fondo trasparente, cioe' sopra
+// lo sfondo disegnato: dove il disegno era chiaro spariva. E la finestra al
+// centro aveva fondo bianco e testo bianco. Adesso: le fasce sono pannelli
+// scuri del colore della palestra (indice 14 della tavolozza del box, vedi
+// monta_box.py) con testo bianco; la finestra al centro e' bianca con testo
+// scuro, come i box di Pokemon.
+#define PANNELLO 14
+static const u8 sSuScuro[] = { PANNELLO, TEXT_COLOR_WHITE, 10 };
 
 // IL CURSORE: un riquadro dorato che CIRCONDA l'icona puntata.
 //
@@ -293,8 +300,8 @@ static void Scrivi(u8 fin, const u8 *testo, bool8 centrato)
 {
     u32 x = centrato ? GetStringCenterAlignXOffset(FONT_NORMAL, testo, 28 * 8) : 0;
 
-    FillWindowPixelBuffer(fin, PIXEL_FILL(0));
-    AddTextPrinterParameterized3(fin, FONT_NORMAL, x, 1, sColori, TEXT_SKIP_DRAW, testo);
+    FillWindowPixelBuffer(fin, PIXEL_FILL(PANNELLO));
+    AddTextPrinterParameterized3(fin, FONT_NORMAL, x, 1, sSuScuro, TEXT_SKIP_DRAW, testo);
     CopyWindowToVram(fin, COPYWIN_GFX);
 }
 
@@ -525,7 +532,7 @@ static void DisegnaSquadra(void)
     StringExpandPlaceholders(gStringVar4,
         COMPOUND_STRING("presi {STR_VAR_1}/2   {DPAD_UPDOWN}{DPAD_LEFTRIGHT} scorri   {A_BUTTON} scegli"));
     Scrivi(FIN_AIUTO, gStringVar4, TRUE);
-    FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(0));
+    FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(PANNELLO));
     CopyWindowToVram(FIN_NOME, COPYWIN_GFX);
 }
 

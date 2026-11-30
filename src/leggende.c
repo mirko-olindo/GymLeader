@@ -107,6 +107,13 @@ bool32 LeggendaNumeroPresa(u32 i)
     return i < QUANTE_LEGGENDE && FlagGet(sLeggende[i].flag);
 }
 
+u32 IndiceDellaVoce(u32 specie)
+{
+    s32 i = Cerca(specie);
+
+    return i < 0 ? 0 : i;
+}
+
 const u8 *LuogoDellaLeggenda(u32 i)
 {
     return sLuoghi[sLeggende[i < QUANTE_LEGGENDE ? i : 0].luogo].nome;
@@ -156,6 +163,21 @@ u32 SorteggiaVoci(u16 *specie, u32 quante)
     return presi;
 }
 
+// LE PROVE SPIEGATE. Prima la voce diceva "GUARDIANI" e basta, e sul posto
+// non si capiva cosa fare.
+static const u8 *const sSpiegazioni[] = {
+    [PROVA_SCONTRO]      = COMPOUND_STRING("Cercalo sulla mappa e parlagli:\nci lotti. Se vinci, viene con te."),
+    [PROVA_GUARDIANI]    = COMPOUND_STRING("Lo proteggono due Pokemon: prima\nbatti loro, poi lui."),
+    [PROVA_INSEGUIMENTO] = COMPOUND_STRING("Scappa due volte: seguilo dove si\nnasconde. La terza volta lotta."),
+    [PROVA_COPPIA]       = COMPOUND_STRING("Sono in due: si lotta in doppio.\nSe vinci, viene con te."),
+};
+static const u8 *const sInBreve[] = {
+    [PROVA_SCONTRO]      = COMPOUND_STRING("Prova: lo trovi e ci lotti"),
+    [PROVA_GUARDIANI]    = COMPOUND_STRING("Prova: prima 2 guardiani, poi lui"),
+    [PROVA_INSEGUIMENTO] = COMPOUND_STRING("Prova: scappa 2 volte, inseguilo"),
+    [PROVA_COPPIA]       = COMPOUND_STRING("Prova: sono in due, lotta doppia"),
+};
+
 void ScegliVoce(u32 specie)
 {
     s32 i = Cerca(specie);
@@ -167,6 +189,16 @@ void ScegliVoce(u32 specie)
     VarSet(VAR_LEGG_PASSO, 0);
     StringCopy(gStringVar1, GetSpeciesName(specie));
     StringCopy(gStringVar2, sLuoghi[sLeggende[v & 0xFF].luogo].nome);
+    // e cosa ti aspetta la', in parole semplici (lo dice il funzionario)
+    StringCopy(gStringVar3, sSpiegazioni[sLeggende[v & 0xFF].prova]);
+}
+
+// Una riga per la mappa della voce: la prova, detta corta.
+const u8 *ProvaInBreve(u32 specie)
+{
+    s32 i = Cerca(specie);
+
+    return sInBreve[sLeggende[i < 0 ? 0 : i].prova];
 }
 
 // "TORRE DEI CIELI - COPPIA": dove e cosa ti aspetta.
