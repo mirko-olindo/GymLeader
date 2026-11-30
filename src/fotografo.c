@@ -15,6 +15,9 @@
 #include "global.h"
 #include "gpu_regs.h"
 #include "main.h"
+#include "battle_main.h"
+#include "battle.h"
+#include "battle_controllers.h"
 #include "overworld.h"
 #include "fotografo.h"
 
@@ -126,6 +129,18 @@ u32 FotografoScena(void)
     return gFotografo;
 }
 
+void HandleInputChooseMove(enum BattlerId battler);
+
+static bool32 NelMenuMosse(void)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        if (gBattlerControllerFuncs[i] == HandleInputChooseMove)
+            return TRUE;
+    return FALSE;
+}
+
 // Ogni fotogramma, da ReadKeys: restituisce i tasti da premere.
 u16 FotografoTasti(void)
 {
@@ -148,6 +163,19 @@ u16 FotografoTasti(void)
     // A ogni 10 fotogrammi; Start ogni tanto per titolo e menu all'inizio;
     // B di rado, per uscire dai menu dove A porta per sbaglio (squadra,
     // riepilogo).
+    // In lotta ma in un altro menu. Se e' la squadra dopo un KO bisogna
+    // scegliere: giu' e A (sul primo in piedi, poi "in campo"). Se ci si e'
+    // finiti per sbaglio (borsa), ogni tanto B fa uscire.
+    if (gMain.inBattle && gMain.callback2 != BattleMainCB2)
+    {
+        if (f % 40 == 20)
+            tasti |= B_BUTTON;
+        else if (f % 10 == 4)
+            tasti |= DPAD_DOWN;
+        else if (f % 10 == 0)
+            tasti |= A_BUTTON;
+        goto scatto;
+    }
     if (f % 10 == 0)
         tasti |= A_BUTTON;
     // Start solo prima di arrivare nel mondo (titolo, menu): in palestra
@@ -156,7 +184,21 @@ u16 FotografoTasti(void)
         tasti |= START_BUTTON;
     if (f % 131 == 0)
         tasti |= B_BUTTON;
-    // in lotta sceglie l'IA anche per te (IsAiVsAiBattle): qui solo i testi
+    // In lotta preme come un giocatore: A attacca, e ogni tanto le frecce
+    // cambiano mossa (con solo A si restava su una mossa senza PP). Non si
+    // usa la modalita' IA contro IA del motore: nelle lotte singole, dopo un
+    // KO, salta in memoria che non e' codice. I danni li regola passivi.c.
+    // Prima di A, cursore in alto a sinistra: "Lotta", poi la prima mossa.
+    // Con le frecce a caso finiva su "Fuga" e chiedeva di arrendersi in eterno.
+    // (una freccia per fotogramma: insieme il menu ne prende una sola)
+    if (gMain.inBattle && f % 10 == 3)
+        tasti |= DPAD_UP;
+    if (gMain.inBattle && f % 10 == 6)
+        tasti |= DPAD_LEFT;
+    // nel menu delle mosse, una volta su tre la seconda: la prima puo' essere
+    // bloccata (Provocazione). Solo li': nel menu d'azione destra e' la Borsa.
+    if (gMain.inBattle && f % 10 == 8 && (f / 10) % 3 == 0 && NelMenuMosse())
+        tasti |= DPAD_RIGHT;
 scatto:
     // le lotte si fotografano di rado: le foto servono ai momenti fra una
     // lotta e l'altra (mattina, bacheca, premi, pausa)
@@ -172,11 +214,12 @@ scatto:
     return tasti;
 }
 
-// Un'anomalia recuperabile: il testo del controllo (senza i valori) e
-// l'indirizzo di chi l'ha chiamato, che arm-none-eabi-addr2line traduce.
-void FotografoAnomalia(const char *fmt, const void *dove)
+// Un'anomalia: file, riga e chi ha chiamato. Poi si esce: il recupero dopo
+// un controllo fallito non e' affidabile, e una partita impazzita scriveva
+// trenta gigabyte di "Illegal opcode".
+void FotografoAnomalia(const char *file, int riga, const void *dove)
 {
-    char riga[200], *p = riga;
+    char testo[200], *p = testo;
     const char *e = "@A ";
     u32 a = (u32)dove, k;
 
@@ -184,10 +227,15 @@ void FotografoAnomalia(const char *fmt, const void *dove)
     for (k = 0; k < 8; k++)
         *p++ = sHex[(a >> (28 - 4 * k)) & 15];
     *p++ = ' ';
-    for (k = 0; fmt[k] != '\0' && k < 150; k++)
-        *p++ = fmt[k];
+    for (k = 0; file[k] != '\0' && k < 120; k++)
+        *p++ = file[k];
+    *p++ = ':';
+    p = Numero(p, riga);
     *p = '\0';
-    if (sFotogrammi < 2)
-        REG_DEBUG_ENABLE = 0xC0DE;
-    Scrivi(riga);
+    REG_DEBUG_ENABLE = 0xC0DE;
+    Scrivi(testo);
+    {
+        register u32 codice asm("r0") = 1;
+        asm volatile("swi 0x3" :: "r" (codice));
+    }
 }

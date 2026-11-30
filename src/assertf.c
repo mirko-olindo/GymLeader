@@ -450,7 +450,10 @@ void AssertfCrashScreen(const void *return1, const char *fmt, ...)
     // a fine partita c'e' l'elenco di tutte (src/fotografo.c)
     if (FotografoAcceso())
     {
-        FotografoAnomalia(fmt, return1);
+        // i primi due argomenti sono sempre file e riga (_ASSERTF_COND/FMT)
+        va_start(va, fmt);
+        FotografoAnomalia(va_arg(va, const char *), va_arg(va, int), return1);
+        va_end(va);
         return;
     }
     va_start(va, fmt);

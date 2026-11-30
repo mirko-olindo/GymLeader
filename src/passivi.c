@@ -21,6 +21,7 @@
 #include "constants/battle_string_ids.h"
 #include "event_data.h"
 #include "passivi.h"
+#include "fotografo.h"
 #include "pokemon.h"
 #include "text.h"
 #include "constants/trainers.h"
@@ -89,6 +90,11 @@ u32 uq4_12_BonusCapopalestra(u32 battlerAtk, u32 battlerDef)
         fattore = uq4_12_multiply(fattore, UQ_4_12(1.1));
     if (HaPassivo(PASSIVO_CORAZZA) && GetBattlerSide(battlerDef) == B_SIDE_PLAYER)
         fattore = uq4_12_multiply(fattore, UQ_4_12(0.9));
+    // IL FOTOGRAFO (src/fotografo.c) vince sempre e in fretta: le sue foto
+    // servono a quello che c'e' fra una lotta e l'altra, e il cambio dopo un
+    // KO in IA contro IA manda il motore fuori strada
+    if (FotografoAcceso())
+        fattore = GetBattlerSide(battlerDef) == B_SIDE_PLAYER ? 0 : UQ_4_12(3.0);
     return fattore;
 }
 

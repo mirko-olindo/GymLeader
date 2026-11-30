@@ -1,5 +1,4 @@
 #include "global.h"
-#include "fotografo.h"
 #include "battle.h"
 #include "battle_ai_main.h"
 #include "battle_ai_util.h"
@@ -59,8 +58,7 @@ static void AnimateMonAfterKnockout(enum BattlerId battler);
 
 bool32 IsAiVsAiBattle(void)
 {
-    // il fotografo fa combattere anche la tua squadra all'IA (src/fotografo.c)
-    return FotografoAcceso() || (B_FLAG_AI_VS_AI_BATTLE && FlagGet(B_FLAG_AI_VS_AI_BATTLE));
+    return (B_FLAG_AI_VS_AI_BATTLE && FlagGet(B_FLAG_AI_VS_AI_BATTLE));
 }
 
 bool32 BattlerIsPlayer(enum BattlerId battlerId)
