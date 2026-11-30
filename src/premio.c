@@ -1149,9 +1149,9 @@ static const struct Carta sCarte[QUANTE_CARTE] = {
                             COMPOUND_STRING("Spedizione per un leggendario."), ITEM_MYSTIC_TICKET, 30 },
 };
 
-#define RIGA_CARTA(i)  (22 + (i) * 28)
-#define RIGA_COSA      102
-#define RIGA_TASTI     116
+#define RIGA_CARTA(i)  (20 + (i) * 26)
+#define RIGA_COSA      96
+#define RIGA_TASTI     110   // dentro il riquadro: a 116 il bordo la tagliava
 
 static void RaccogliCarte(void)
 {
@@ -1226,17 +1226,21 @@ static void DisegnaBacheca(void)
         Riga(FIN_MODALE, X_FRECCIA, RIGA_CARTA(i),
              i == sP->cursore ? COMPOUND_STRING("{RIGHT_ARROW}") : COMPOUND_STRING(" "));
         Riga(FIN_MODALE, X_NOME, RIGA_CARTA(i), c->nome);
+        // il costo SOTTO il nome, piccolo: a destra si accavallava coi nomi
+        // lunghi ("GIORNATA PIENAgratis")
         if (c->costo == 0)
         {
             StringCopy(riga, COMPOUND_STRING("gratis"));
         }
         else
         {
-            StringCopy(riga, COMPOUND_STRING("-"));
+            StringCopy(riga, COMPOUND_STRING("costa "));
             ConvertIntToDecimalStringN(gStringVar2, c->costo, STR_CONV_MODE_LEFT_ALIGN, 3);
             StringAppend(riga, gStringVar2);
+            StringAppend(riga, COMPOUND_STRING(" fama"));
         }
-        Riga(FIN_MODALE, MOD_L * 8 - 8 - GetStringWidth(FONT_NORMAL, riga, 0), RIGA_CARTA(i), riga);
+        AddTextPrinterParameterized3(FIN_MODALE, FONT_SMALL, X_NOME, RIGA_CARTA(i) + 13,
+                                     sSuBianco, TEXT_SKIP_DRAW, riga);
     }
     {
         const struct Carta *c = &sCarte[sP->carte[sP->cursore]];

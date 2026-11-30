@@ -5,7 +5,7 @@
 // L e R, il REGISTRO DELLE LEGGENDE: le 88 sagome, che si colorano quando
 // una leggenda viene con te. Una collezione si gode guardandola.
 //
-// Pagina 0 = la scheda; 1..3 = il registro, 32 per pagina.
+// Pagina 0 = la scheda; 1 = i tipi; dalla 2 il registro, 32 per pagina.
 
 #include "global.h"
 #include "bg.h"
@@ -41,6 +41,7 @@
 #define TAG_SEGNO  6200
 #define TAG_OMBRA  6201
 #define NESSUNO_SPR 0xFF
+#define PRIMA_DEL_REGISTRO 2   // scheda e tipi
 
 enum { FIN_TESTA, FIN_CORPO, FIN_PIEDE };
 
@@ -93,6 +94,13 @@ static const struct OamData sOamSegno = {
 };
 static void Pulsa(struct Sprite *sprite)
 {
+    // fuori dal registro resta spento: il lampeggio lo riaccendeva anche
+    // sopra la scheda e i tipi
+    if (sS != NULL && sS->pagina < 2)
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
     if (++sprite->data[0] > 24)
     {
         sprite->data[0] = 0;
@@ -107,15 +115,16 @@ static const struct SpriteTemplate sModelloSegno = {
 
 // LE SAGOME: chi non e' ancora nel registro si vede, ma tutto scuro.
 static const u16 sOmbra_Pal[16] = {
-    RGB(0, 0, 0), RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7),
-    RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7),
-    RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7), RGB(3, 4, 7),
+    // grigio-azzurro, non quasi nero: sul pannello scuro non si vedevano
+    RGB(0, 0, 0), RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18),
+    RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18),
+    RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18), RGB(12, 14, 18),
 };
 static const struct SpritePalette sPaletteOmbra = { sOmbra_Pal, TAG_OMBRA };
 
 static u32 Pagine(void)
 {
-    return 1 + (QuanteLeggendeInTutto() + PER_PAGINA - 1) / PER_PAGINA;
+    return PRIMA_DEL_REGISTRO + (QuanteLeggendeInTutto() + PER_PAGINA - 1) / PER_PAGINA;
 }
 
 static void Riga(u32 fin, u32 x, u32 y, const u8 *colori, const u8 *testo)
@@ -135,7 +144,11 @@ static void Testa(void)
     u8 riga[48];
 
     FillWindowPixelBuffer(FIN_TESTA, PIXEL_FILL(PANNELLO));
-    if (sS->pagina == 0)
+    if (sS->pagina == 1)
+    {
+        StringCopy(riga, COMPOUND_STRING("TIPI APERTI E CHIUSI"));
+    }
+    else if (sS->pagina == 0)
     {
         StringCopy(riga, COMPOUND_STRING("PALESTRA "));
         StringAppend(riga, sNomiTipo[(VarGet(VAR_TIPO) >= 1 && VarGet(VAR_TIPO) <= 18)
@@ -164,9 +177,11 @@ static void Piede(void)
         ScriviObiettivo(riga);
         Riga(FIN_PIEDE, 0, 0, sChiaro, riga);
     }
-    if (sS->pagina > 0)
+    if (sS->pagina == 1)
+        Riga(FIN_PIEDE, 0, 0, sSpento, COMPOUND_STRING("Ogni tipo chiuso lo apre un Elite."));
+    if (sS->pagina >= PRIMA_DEL_REGISTRO)
     {
-        i = (sS->pagina - 1) * PER_PAGINA + sS->cursore;
+        i = (sS->pagina - PRIMA_DEL_REGISTRO) * PER_PAGINA + sS->cursore;
         if (LeggendaNumeroPresa(i))
             StringCopy(riga, GetSpeciesName(SpecieDellaLeggenda(i)));
         else
@@ -203,25 +218,33 @@ static void Scheda(void)
     StringAppend(riga, sAtti[atto < 4 ? atto : 1]);
     Riga(FIN_CORPO, 96, 0, sChiaro, riga);
     Numero(riga, COMPOUND_STRING("Fama "), VarGet(VAR_FAMA));
-    Riga(FIN_CORPO, 0, 16, sChiaro, riga);
+    Riga(FIN_CORPO, 0, 14, sChiaro, riga);
     Numero(riga, COMPOUND_STRING("Rispetto "), VarGet(VAR_RISPETTO));
-    Riga(FIN_CORPO, 96, 16, sChiaro, riga);
+    Riga(FIN_CORPO, 96, 14, sChiaro, riga);
     Numero(riga, COMPOUND_STRING("Vittorie "), VarGet(VAR_VITTORIE));
-    Riga(FIN_CORPO, 0, 32, sChiaro, riga);
+    Riga(FIN_CORPO, 0, 28, sChiaro, riga);
     Numero(riga, COMPOUND_STRING("Staff "), QuantoStaff());
-    Riga(FIN_CORPO, 96, 32, sChiaro, riga);
+    Riga(FIN_CORPO, 96, 28, sChiaro, riga);
 
     // IL RIVALE: a che punto e' lui
-    Riga(FIN_CORPO, 0, 48, sSpento, COMPOUND_STRING("Rivale"));
+    Riga(FIN_CORPO, 0, 42, sSpento, COMPOUND_STRING("Rivale"));
     DescriviRivale(riga);
-    Riga(FIN_CORPO, 48, 48, sChiaro, riga);
+    Riga(FIN_CORPO, 48, 42, sChiaro, riga);
 
-    // I TIPI: accesi quelli aperti, spenti quelli che un Elite tiene chiusi.
-    // Sei colonne in carattere piccolo: con quello normale uscivano dal
-    // riquadro in basso.
+    Riga(FIN_CORPO, 0, 64, sSpento, COMPOUND_STRING("{L_BUTTON}{R_BUTTON}: i tipi, poi il registro"));
+    CopyWindowToVram(FIN_CORPO, COPYWIN_FULL);
+}
+
+// I TIPI, in una pagina loro: in fondo alla scheda non ci stavano e si
+// accavallavano. Tre colonne, carattere normale; accesi gli aperti.
+static void Tipi(void)
+{
+    u32 i;
+
+    FillWindowPixelBuffer(FIN_CORPO, PIXEL_FILL(PANNELLO));
     for (i = 0; i < 18; i++)
-        AddTextPrinterParameterized3(FIN_CORPO, FONT_SMALL, (i % 6) * 37, 68 + (i / 6) * 12,
-                                     TipoSbloccato(i) ? sChiaro : sSpento, TEXT_SKIP_DRAW, sNomiTipo[i]);
+        Riga(FIN_CORPO, (i % 3) * 76, (i / 3) * 16,
+             TipoSbloccato(i) ? sChiaro : sSpento, sNomiTipo[i]);
     CopyWindowToVram(FIN_CORPO, COPYWIN_FULL);
 }
 
@@ -239,8 +262,9 @@ static void TogliIcone(void)
 
 static void PosizioneIcona(u32 k, s16 *x, s16 *y)
 {
+    // quattro righe fra 40 e 112: l'ultima finiva sopra il testo in fondo
     *x = 24 + (k % COLONNE) * 28;
-    *y = 44 + (k / COLONNE) * 26;
+    *y = 40 + (k / COLONNE) * 24;
 }
 
 static void Registro(void)
@@ -252,7 +276,7 @@ static void Registro(void)
     CopyWindowToVram(FIN_CORPO, COPYWIN_FULL);
     for (k = 0; k < PER_PAGINA; k++)
     {
-        u32 i = (sS->pagina - 1) * PER_PAGINA + k;
+        u32 i = (sS->pagina - PRIMA_DEL_REGISTRO) * PER_PAGINA + k;
 
         if (i >= QuanteLeggendeInTutto())
             break;
@@ -275,7 +299,7 @@ static void Segno(void)
 
     if (sS->segno >= MAX_SPRITES)
         return;
-    gSprites[sS->segno].invisible = (sS->pagina == 0);
+    gSprites[sS->segno].invisible = (sS->pagina < PRIMA_DEL_REGISTRO);
     PosizioneIcona(sS->cursore, &x, &y);
     gSprites[sS->segno].x = x;
     gSprites[sS->segno].y = y + 2;
@@ -287,6 +311,8 @@ static void Disegna(void)
     Testa();
     if (sS->pagina == 0)
         Scheda();
+    else if (sS->pagina == 1)
+        Tipi();
     else
         Registro();
     Piede();
@@ -295,7 +321,7 @@ static void Disegna(void)
 
 static u32 QuanteInPagina(void)
 {
-    u32 dopo = (sS->pagina - 1) * PER_PAGINA, tutte = QuanteLeggendeInTutto();
+    u32 dopo = (sS->pagina - PRIMA_DEL_REGISTRO) * PER_PAGINA, tutte = QuanteLeggendeInTutto();
 
     return tutte - dopo < PER_PAGINA ? tutte - dopo : PER_PAGINA;
 }
@@ -331,7 +357,7 @@ static void Task_Scheda(u8 taskId)
         PlaySE(SE_SELECT);
         Disegna();
     }
-    else if (sS->pagina > 0)
+    else if (sS->pagina >= PRIMA_DEL_REGISTRO)
     {
         s32 c = sS->cursore, q = QuanteInPagina();
 
