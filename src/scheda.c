@@ -74,7 +74,7 @@ static const struct WindowTemplate sFinestreScheda[] = {
 // qualunque sfondo (vedi la nota in premio.c)
 #define PANNELLO 14
 static const u8 sChiaro[] = { PANNELLO, TEXT_COLOR_WHITE, 10 };
-static const u8 sSpento[] = { PANNELLO, TEXT_COLOR_DARK_GRAY, PANNELLO };
+static const u8 sSpento[] = { PANNELLO, TEXT_COLOR_LIGHT_GRAY, PANNELLO };
 
 // lo stesso ordine di sTipiScelti in creazione.c: i primi sei sono aperti
 static const u8 sNomiTipo[18][12] = {
@@ -259,8 +259,13 @@ static void Registro(void)
         PosizioneIcona(k, &x, &y);
         sS->icone[k] = CreateMonIconNoPersonality(SpecieDellaLeggenda(i),
                            LeggendaNumeroPresa(i) ? SpriteCB_MonIcon : SpriteCallbackDummy, x, y, 0);
-        if (sS->icone[k] < MAX_SPRITES && !LeggendaNumeroPresa(i))
-            gSprites[sS->icone[k]].oam.paletteNum = ombra;
+        if (sS->icone[k] < MAX_SPRITES)
+        {
+            // sopra il pannello scuro (BG0 ha priorita' 0): se no spariscono
+            gSprites[sS->icone[k]].oam.priority = 0;
+            if (!LeggendaNumeroPresa(i))
+                gSprites[sS->icone[k]].oam.paletteNum = ombra;
+        }
     }
 }
 
@@ -391,6 +396,8 @@ void CB2_ApriScheda(void)
     LoadSpriteSheet(&sFogliaSegno);
     LoadSpritePalette(&sPaletteSegno);
     sS->segno = CreateSprite(&sModelloSegno, 0, 0, 1);
+    if (sS->segno < MAX_SPRITES)
+        gSprites[sS->segno].oam.priority = 0;
 
     for (i = 0; i < ARRAY_COUNT(sFinestreScheda) - 1; i++)
         PutWindowTilemap(i);

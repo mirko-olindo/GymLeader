@@ -48,8 +48,11 @@ u16 TraguardoDelGiorno(void)
     u32 fama = VarGet(VAR_FAMA), r = Ritirati();
     u32 spedizioniDate = r >> SPEDIZIONI_SHIFT;
     u32 spedizioniDovute = VarGet(VAR_ELITE_BATTUTI) / ELITE_PER_LEGGENDA;
+    // Alla Lega non si parte (bussano e basta), e nemmeno con l'invito al
+    // torneo in sospeso: la spedizione aspetta, non si perde.
+    bool32 siParte = AttoCorrente() != ATTO_LEGA && VarGet(VAR_TORNEO) == 0;
 
-    if (spedizioniDovute > spedizioniDate)
+    if (siParte && spedizioniDovute > spedizioniDate)
     {
         VarSet(VAR_TRAGUARDI, (r & 0xFF) | ((spedizioniDate + 1) << SPEDIZIONI_SHIFT));
         return TRAGUARDO_LEGGENDA;
@@ -64,7 +67,7 @@ u16 TraguardoDelGiorno(void)
         VarSet(VAR_TRAGUARDI, r | BIT_FAMA_2);
         return TRAGUARDO_FAMA_2;
     }
-    if (fama >= 300 && !(r & BIT_FAMA_3))
+    if (siParte && fama >= 300 && !(r & BIT_FAMA_3))
     {
         VarSet(VAR_TRAGUARDI, r | BIT_FAMA_3);
         return TRAGUARDO_FAMA_3;
@@ -72,10 +75,10 @@ u16 TraguardoDelGiorno(void)
     return TRAGUARDO_NIENTE;
 }
 
+// direttamente in dest: gStringVar1 non si tocca, puo' servire a chi chiama
 static u8 *Numero(u8 *dest, u32 n)
 {
-    ConvertIntToDecimalStringN(gStringVar1, n, STR_CONV_MODE_LEFT_ALIGN, 4);
-    return StringCopy(dest, gStringVar1);
+    return ConvertIntToDecimalStringN(dest, n, STR_CONV_MODE_LEFT_ALIGN, 4);
 }
 
 // Una riga: il prossimo obiettivo, coi numeri a che punto sei.
@@ -87,9 +90,12 @@ void ScriviObiettivo(u8 *dest)
     {
         dest = StringCopy(dest, COMPOUND_STRING("TORNEO: vittorie "));
         dest = Numero(dest, v < TORNEO_VITTORIE ? v : TORNEO_VITTORIE);
-        dest = StringCopy(dest, COMPOUND_STRING("/10, Elite "));
+        dest = StringCopy(dest, COMPOUND_STRING("/"));
+        dest = Numero(dest, TORNEO_VITTORIE);
+        dest = StringCopy(dest, COMPOUND_STRING(", Elite "));
         dest = Numero(dest, e < TORNEO_ELITE ? e : TORNEO_ELITE);
-        StringCopy(dest, COMPOUND_STRING("/2"));
+        dest = StringCopy(dest, COMPOUND_STRING("/"));
+        Numero(dest, TORNEO_ELITE);
         return;
     }
     if (fama < 300)
@@ -117,4 +123,18 @@ u16 GiocatoreQui(void)
 {
     return gSaveBlock1Ptr->pos.x == gSpecialVar_0x8004
         && gSaveBlock1Ptr->pos.y == gSpecialVar_0x8005;
+}
+
+// Per il messaggio dell'invito: i numeri dalle costanti, non scritti a mano.
+void NumeriDelTorneo(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, TORNEO_VITTORIE, STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar2, TORNEO_ELITE, STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// Se il regalo dei 50 di fama non entra nella borsa, il traguardo resta da
+// ritirare: domattina si riprova.
+void TraguardoFama1NonRitirato(void)
+{
+    VarSet(VAR_TRAGUARDI, VarGet(VAR_TRAGUARDI) & ~BIT_FAMA_1);
 }

@@ -532,7 +532,9 @@ static void DisegnaSquadra(void)
     StringExpandPlaceholders(gStringVar4,
         COMPOUND_STRING("presi {STR_VAR_1}/2   {DPAD_UPDOWN}{DPAD_LEFTRIGHT} scorri   {A_BUTTON} scegli"));
     Scrivi(FIN_AIUTO, gStringVar4, TRUE);
-    FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(PANNELLO));
+    // TRASPARENTE: qui ci passa la terza riga delle icone, e un pannello le
+    // copriva a meta'
+    FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(0));
     CopyWindowToVram(FIN_NOME, COPYWIN_GFX);
 }
 

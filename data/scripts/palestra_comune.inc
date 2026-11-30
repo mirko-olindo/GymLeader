@@ -219,6 +219,7 @@ Palestra_EventScript_PreparaCoda::
 	clearflag FLAG_RIVALE_OGGI
 	clearflag FLAG_SORPRESA_OGGI
 	clearflag FLAG_INTERRUZIONE_OGGI
+	clearflag FLAG_MATTINA_FATTA
 	clearflag FLAG_SFIDANTE_0
 	clearflag FLAG_SFIDANTE_1
 	clearflag FLAG_SFIDANTE_2
@@ -324,11 +325,15 @@ Palestra_EventScript_RegistroForse::
 
 @ --- LA MATTINA: traguardi e obiettivo (src/traguardi.c) ---
 Palestra_EventScript_Mattina::
-	goto_if_set FLAG_BACHECA_FATTA, Palestra_EventScript_MattinaFine
+@ una volta al giorno: dopo una pausa non si ripete (e i premi non
+@ si ritirano due volte)
+	goto_if_set FLAG_MATTINA_FATTA, Palestra_EventScript_MattinaFine
+	setflag FLAG_MATTINA_FATTA
 @ il torneo: prima bisognava parlare col funzionario per saperlo
 	specialvar VAR_RESULT, TempoDelTorneo
 	goto_if_eq VAR_RESULT, FALSE, Palestra_EventScript_MattinaPremi
 	setvar VAR_TORNEO, 1
+	special NumeriDelTorneo
 	playfanfare MUS_OBTAIN_BADGE
 	msgbox Palestra_Text_TorneoPronto, MSGBOX_DEFAULT
 	waitfanfare
@@ -348,7 +353,11 @@ Palestra_EventScript_MattinaFine::
 Palestra_EventScript_TraguardoFama1::
 	msgbox Palestra_Text_Fama1, MSGBOX_DEFAULT
 	giveitem ITEM_LEFTOVERS
+	goto_if_eq VAR_RESULT, FALSE, Palestra_EventScript_Fama1Piena
 	giveitem ITEM_RARE_CANDY, 3
+	goto Palestra_EventScript_MattinaObiettivo
+Palestra_EventScript_Fama1Piena::
+	special TraguardoFama1NonRitirato
 	goto Palestra_EventScript_MattinaObiettivo
 Palestra_EventScript_TraguardoFama2::
 	msgbox Palestra_Text_Fama2, MSGBOX_DEFAULT
@@ -1149,7 +1158,8 @@ Palestra_Text_ApriDopo:
 	.string "postazione davanti al registro.$"
 
 Palestra_Text_TorneoPronto:
-	.string "Traguardo! 10 vittorie e 2 Elite.\p"
+	.string "Traguardo raggiunto!\n"
+	.string "{STR_VAR_1} vittorie e {STR_VAR_2} Elite.\p"
 	.string "La Lega ti invita al TORNEO.\n"
 	.string "Parla col funzionario per partire.$"
 

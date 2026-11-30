@@ -20,5 +20,7 @@ u16 TraguardoDelGiorno(void);
 void ObiettivoDelGiorno(void);
 void ScriviObiettivo(u8 *dest);
 u16 GiocatoreQui(void);
+void NumeriDelTorneo(void);
+void TraguardoFama1NonRitirato(void);
 
 #endif // GUARD_TRAGUARDI_H
