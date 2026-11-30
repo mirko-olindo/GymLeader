@@ -257,11 +257,23 @@ Palestra_EventScript_RegistroNormale::
 @ --- LA PAUSA fra un incontro e l'altro ---
 @ Come alla Torre Lotta: si tira il fiato, si mette in ordine la
 @ squadra, si salva. Restituisce 1 se vuoi continuare subito.
+@ UN MENU SOLO, non due domande di fila a ogni lotta: avanti,
+@ squadra (riordina, oggetti, mosse dal riassunto: EiAL97), o ci si
+@ ferma, salvando o no. B vale 'avanti'.
 Palestra_EventScript_Pausa::
-	msgbox Palestra_Text_Pausa, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Palestra_EventScript_PausaAvanti
-	msgbox Palestra_Text_TiFermi, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PausaSenzaSalvare
+	message Palestra_Text_Pausa
+	waitmessage
+	dynmultichoice 18, 6, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Palestra_Text_OpzAvanti, Palestra_Text_OpzSquadra, Palestra_Text_OpzSalva, Palestra_Text_OpzFermati
+	goto_if_eq VAR_RESULT, 1, Palestra_EventScript_PausaSquadra
+	goto_if_eq VAR_RESULT, 2, Palestra_EventScript_PausaSalva
+	goto_if_eq VAR_RESULT, 3, Palestra_EventScript_PausaSenzaSalvare
+	goto Palestra_EventScript_PausaSubito
+Palestra_EventScript_PausaSquadra::
+	closemessage
+	special SistemaLaSquadra
+	waitstate
+	goto Palestra_EventScript_PausaSubito
+Palestra_EventScript_PausaSalva::
 	call Common_EventScript_SaveGame
 Palestra_EventScript_PausaSenzaSalvare::
 	msgbox Palestra_Text_QuandoVuoi, MSGBOX_DEFAULT
@@ -271,16 +283,8 @@ Palestra_EventScript_PausaSenzaSalvare::
 	setvar VAR_RESULT, 0
 	return
 
-Palestra_EventScript_PausaAvanti::
-	closemessage
-@ Prima del prossimo: la squadra si aggiusta adesso. Da qui si
-@ riordina, si danno oggetti e — dal riassunto — si cambiano le
-@ mosse, che questo gioco le fa ricordare tutte. (EiAL97)
-	msgbox Palestra_Text_CambiSquadra, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Palestra_EventScript_PausaSubito
-	special SistemaLaSquadra
-	waitstate
 Palestra_EventScript_PausaSubito::
+	closemessage
 	setvar VAR_RESULT, 1
 	return
 
@@ -306,13 +310,25 @@ Palestra_EventScript_GiornataNormale::
 	call Coda_EventScript_RifaiFacce
 	call Common_EventScript_OutOfCenterPartyHeal
 	setvar VAR_FASE, 0
+	call Palestra_EventScript_DomaniSubito
+	return
+
+@ FINE GIORNATA: si chiede se ricominciare subito. Prima ci si alzava
+@ e basta, e la giornata dopo partiva solo risalendo sulla casella
+@ della postazione (i trigger scattano quando ci si SALE): nessuno
+@ lo capiva. VAR_0x800B = 1: si riparte subito.
+Palestra_EventScript_DomaniSubito::
 	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
+	msgbox Palestra_Text_RicominciamoSubito, MSGBOX_YESNO
 	closemessage
-@ TI ALZI DALLA POSTAZIONE. La giornata dopo la fa partire il
-@ trigger sulla casella della postazione, e i trigger scattano solo
-@ quando ci si SALE: restandoci fermi sopra non succede niente.
+	setvar VAR_0x800B, 1
+	goto_if_eq VAR_RESULT, YES, Palestra_EventScript_DomaniSubitoSi
+	setvar VAR_0x800B, 0
+	msgbox Palestra_Text_RicominciaDopo, MSGBOX_DEFAULT
+	closemessage
 	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
 	waitmovement 0
+Palestra_EventScript_DomaniSubitoSi::
 	return
 
 Palestra_EventScript_RegistroForse::
@@ -727,10 +743,7 @@ Palestra_EventScript_ChiusaPerOggi::
 	call Coda_EventScript_RifaiFacce
 	call Common_EventScript_OutOfCenterPartyHeal
 	setvar VAR_FASE, 0
-	msgbox Palestra_Text_Domani, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Palestra_Mov_AlzatiDalPosto
-	waitmovement 0
+	call Palestra_EventScript_DomaniSubito
 	setvar VAR_RESULT, 1
 	return
 
@@ -1056,8 +1069,8 @@ Palestra_Text_CambiSquadra:
 	.string "Vuoi sistemare la squadra?$"
 
 Palestra_Text_Pausa:
-	.string "Un altro sta gia' salendo.\p"
-	.string "Vuoi andare avanti, o ti fermi\nun attimo?$"
+	.string "Un altro sta gia' salendo.\n"
+	.string "Che fai?$"
 
 Palestra_Text_TiFermi:
 	.string "Vuoi salvare?$"
@@ -1182,6 +1195,25 @@ Palestra_Text_AvvistamentoPremio:
 	.string "{STR_VAR_3}\p"
 	.string "Oggi la palestra resta chiusa.\n"
 	.string "Si parte subito!$"
+
+Palestra_Text_OpzAvanti:
+	.string "Avanti$"
+
+Palestra_Text_OpzSquadra:
+	.string "Squadra$"
+
+Palestra_Text_OpzSalva:
+	.string "Salva e fermati$"
+
+Palestra_Text_OpzFermati:
+	.string "Fermati$"
+
+Palestra_Text_RicominciamoSubito:
+	.string "Apriamo subito la giornata dopo?$"
+
+Palestra_Text_RicominciaDopo:
+	.string "Quando vuoi ricominciare, torna\n"
+	.string "alla postazione davanti al registro.$"
 
 Palestra_Text_Autografo:
 	.string "C'e' un bambino alla porta: vuole\n"

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fotografo.h"
 #include "config/palestra.h"
 #include "crt0.h"
 #include "malloc.h"
@@ -270,6 +271,9 @@ void InitKeys(void)
 static void ReadKeys(void)
 {
     u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;
+
+    // il fotografo gioca da solo (spento nella ROM normale, src/fotografo.c)
+    keyInput |= FotografoTasti();
 
 #if MODO_COLLAUDO
     // Il banco di prova preme A da solo, ogni mezzo secondo: cosi' la

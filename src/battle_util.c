@@ -265,6 +265,11 @@ bool32 EndOrContinueWeather(void)
     }
     else
     {
+        // IL METEO DELL'ARENA e' permanente (durata zero): ricordarlo a ogni
+        // turno ("Il sole e' intenso.") aggiungeva una scritta per turno a ogni
+        // lotta in palestra. Si avvisa solo il meteo a tempo, quello delle mosse.
+        if (gBattleStruct->weatherDuration == 0)
+            return FALSE;
         gBattleCommunication[MULTISTRING_CHOOSER] = sBattleWeatherInfo[currBattleWeather].continuesMessage;
         gBattleScripting.animArg1 = sBattleWeatherInfo[currBattleWeather].animation;
         BattleScriptCall(BattleScript_WeatherContinues);

@@ -334,6 +334,12 @@ static const struct SpriteSheet sSpriteSheets[];
 static const struct SpritePalette sSpritePalettes[];
 
 static void CB2_LoadNamingScreen(void);
+
+// per il fotografo (src/fotografo.c): siamo nella schermata del nome?
+bool32 SchermataNomeAperta(void)
+{
+    return sNamingScreen != NULL;
+}
 static void NamingScreen_Init(void);
 static void NamingScreen_InitBGs(void);
 static void CreateNamingScreenTask(void);

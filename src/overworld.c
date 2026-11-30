@@ -1,5 +1,6 @@
 #include "global.h"
 #include "sorprese.h"
+#include "fotografo.h"
 #include "overworld.h"
 #include "creazione.h"
 #include "palestre.h"
@@ -1961,12 +1962,15 @@ void CB2_NuovaPartitaConCreazione(void)
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     gMain.state = 0;
-    if (MODO_COLLAUDO && COLLAUDO_SALTA_SCELTE)
+    if ((MODO_COLLAUDO && COLLAUDO_SALTA_SCELTE) || FotografoAcceso())
     {
         VarSet(VAR_TIPO, 1);
         VarSet(VAR_CITTA, 0);
         if (!COLLAUDO_TORNEO)
             ScriptGiveMon(SPECIES_TORCHIC, 5, ITEM_NONE);
+        // il fotografo parte come un giocatore vero: due Pokemon, non uno
+        if (FotografoAcceso())
+            ScriptGiveMon(SPECIES_PONYTA, 5, ITEM_NONE);
         if (COLLAUDO_TORNEO)
         {
             // dritti al torneo: serve a provarlo senza giocare venti giornate

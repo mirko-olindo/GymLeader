@@ -58,6 +58,7 @@ PalestraPsico_EventScript_Apertura::
 	msgbox Inizio_Text_Aperta, MSGBOX_DEFAULT
 	goto_if_ne VAR_FASE, 1, PalestraPsico_EventScript_AperturaInPausa
 	call Palestra_EventScript_ChiudeDaSola
+	goto_if_eq VAR_0x800B, 1, PalestraPsico_EventScript_Ricevi
 PalestraPsico_EventScript_AperturaInPausa::
 	releaseall
 	end
@@ -73,7 +74,7 @@ PalestraPsico_EventScript_Ricevi::
 @ LA BACHECA: la mattina, prima del primo. Se la carta chiude la
 @ giornata (allenamento, spedizione, voce) la fila oggi non c'e'.
 	call Palestra_EventScript_Bacheca
-	goto_if_eq VAR_RESULT, 1, PalestraPsico_EventScript_InPausa
+	goto_if_eq VAR_RESULT, 1, PalestraPsico_EventScript_ChiusaDallaBacheca
 @ IL RIVALE: certi giorni entra prima della fila
 	call Palestra_EventScript_Rivale
 @ e ogni tanto qualcosa che non ti aspetti (src/sorprese.c)
@@ -82,6 +83,8 @@ PalestraPsico_EventScript_Ricevi::
 	call PalestraPsico_EventScript_Fila
 	goto_if_ne VAR_FASE, 1, PalestraPsico_EventScript_InPausa
 	call Palestra_EventScript_ChiudeDaSola
+PalestraPsico_EventScript_ChiusaDallaBacheca::
+	goto_if_eq VAR_0x800B, 1, PalestraPsico_EventScript_Ricevi
 PalestraPsico_EventScript_InPausa::
 	releaseall
 	end
