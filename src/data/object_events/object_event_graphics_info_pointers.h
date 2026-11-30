@@ -39,6 +39,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PsychicM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maniac;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HexManiac;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Secchione;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ragazza;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Campeggiatrice;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Campeggiatore;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mirmo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Justina;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Strega;
@@ -457,6 +461,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SCHOOL_KID_M] =             &gObjectEventGraphicsInfo_SchoolKidM,
     [OBJ_EVENT_GFX_MANIAC] =                   &gObjectEventGraphicsInfo_Maniac,
     [OBJ_EVENT_GFX_HEX_MANIAC] =               &gObjectEventGraphicsInfo_HexManiac,
+    [OBJ_EVENT_GFX_SECCHIONE] = &gObjectEventGraphicsInfo_Secchione,
+    [OBJ_EVENT_GFX_RAGAZZA] = &gObjectEventGraphicsInfo_Ragazza,
+    [OBJ_EVENT_GFX_CAMPEGGIATRICE] = &gObjectEventGraphicsInfo_Campeggiatrice,
+    [OBJ_EVENT_GFX_CAMPEGGIATORE] = &gObjectEventGraphicsInfo_Campeggiatore,
     [OBJ_EVENT_GFX_MIRMO] = &gObjectEventGraphicsInfo_Mirmo,
     [OBJ_EVENT_GFX_JUSTINA] = &gObjectEventGraphicsInfo_Justina,
     [OBJ_EVENT_GFX_STREGA] = &gObjectEventGraphicsInfo_Strega,

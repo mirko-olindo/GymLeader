@@ -3195,3 +3195,51 @@ static const struct SpriteFrameImage sPicTable_Mirmo[] = {
     overworld_frame(gObjectEventPic_Mirmo, 2, 4, 7),
     overworld_frame(gObjectEventPic_Mirmo, 2, 4, 8),
 };
+
+static const struct SpriteFrameImage sPicTable_Campeggiatore[] = {
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Campeggiatore, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_Campeggiatrice[] = {
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Campeggiatrice, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_Ragazza[] = {
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Ragazza, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_Secchione[] = {
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Secchione, 2, 4, 8),
+};

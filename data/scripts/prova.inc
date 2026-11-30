@@ -3,7 +3,7 @@
 
 Prova_EventScript_Menu::
 	lockall
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Prova_Text_Rivale, Prova_Text_Fama, Prova_Text_Tipi, Prova_Text_Livelli, Prova_Text_Elite, Prova_Text_Sorpresa, Prova_Text_Voce, Prova_Text_Interr, Prova_Text_Esci
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Prova_Text_Rivale, Prova_Text_Fama, Prova_Text_Tipi, Prova_Text_Livelli, Prova_Text_Elite, Prova_Text_Sorpresa, Prova_Text_Voce, Prova_Text_Interr, Prova_Text_Passanti, Prova_Text_Esci
 	switch VAR_RESULT
 	case 0, Prova_EventScript_Rivale
 	case 1, Prova_EventScript_Fama
@@ -13,6 +13,7 @@ Prova_EventScript_Menu::
 	case 5, Prova_EventScript_Sorpresa
 	case 6, Prova_EventScript_Voce
 	case 7, Prova_EventScript_Interr
+	case 8, Prova_EventScript_Passanti
 Prova_EventScript_Fine::
 	releaseall
 	end
@@ -67,6 +68,11 @@ Prova_EventScript_Interr::
 	msgbox Prova_Text_DopoLotta, MSGBOX_DEFAULT
 	goto Prova_EventScript_Fine
 
+Prova_EventScript_Passanti::
+	special ProvaPassanti
+	msgbox Prova_Text_Domani, MSGBOX_DEFAULT
+	goto Prova_EventScript_Fine
+
 Prova_EventScript_Voce::
 	releaseall
 	lockall
@@ -97,6 +103,8 @@ Prova_Text_I3:
 Prova_Text_DopoLotta:
 	.string "Fatto. Arriva dopo la prossima\n"
 	.string "lotta.$"
+Prova_Text_Passanti:
+	.string "Domani fila di passanti$"
 Prova_Text_Esci:
 	.string "Esci$"
 Prova_Text_E0:

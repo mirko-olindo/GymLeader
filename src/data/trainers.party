@@ -18440,3 +18440,63 @@ Mugshot: Purple
 
 Zigzagoon
 Level: 5
+
+=== TRAINER_PASSANTE_0 ===
+Name: PASSANTE
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Zigzagoon
+Level: 5
+
+=== TRAINER_PASSANTE_1 ===
+Name: PASSANTE
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Zigzagoon
+Level: 5
+
+=== TRAINER_PASSANTE_2 ===
+Name: PASSANTE
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Zigzagoon
+Level: 5
+
+=== TRAINER_PASSANTE_3 ===
+Name: PASSANTE
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Zigzagoon
+Level: 5
+
+=== TRAINER_PASSANTE_4 ===
+Name: PASSANTE
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Basic Trainer
+
+Zigzagoon
+Level: 5

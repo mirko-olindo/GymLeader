@@ -312,6 +312,32 @@ static u32 Urna(u16 *urna, const u8 *tipi, u32 quantiTipi, bool32 leggende, u32 
     return quanti;
 }
 
+// Per i passanti (src/passanti.c): quanti Pokemon diversi di quei tipi, della
+// forma e della forza giuste per oggi. Restituisce quanti ne ha trovati.
+u32 PescaSquadraDelTipo(const u8 *tipi, u32 quantiTipi, u16 *fuori, u32 quanti)
+{
+    u16 *urna = Alloc(MAX_CANDIDATI * sizeof(u16));
+    u32 n, presi = 0, prova;
+
+    if (urna == NULL)
+        return 0;
+    n = Urna(urna, tipi, quantiTipi, FALSE, 0);
+    for (prova = 0; prova < 60 && presi < quanti && n > 0; prova++)
+    {
+        u32 k = Random() % n, j;
+
+        for (j = 0; j < presi; j++)
+            if (fuori[j] == urna[k])
+                break;
+        if (j == presi)
+            fuori[presi++] = urna[k];
+    }
+    Free(urna);
+    if (presi == 0)
+        fuori[presi++] = SPECIES_EEVEE;
+    return presi;
+}
+
 static u32 Pesca(const u16 *urna, u32 quanti, u32 giaPresi)
 {
     u32 prova, j, s;

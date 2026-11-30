@@ -929,6 +929,12 @@
 // Lo specchio: una sorpresa (src/sorprese.c)
 #define TRAINER_SPECCHIO_M                     914
 #define TRAINER_SPECCHIO_F                     915
+// I passanti: uno per posto della fila, chi sono lo decide src/passanti.c
+#define TRAINER_PASSANTE_0                     916
+#define TRAINER_PASSANTE_1                     917
+#define TRAINER_PASSANTE_2                     918
+#define TRAINER_PASSANTE_3                     919
+#define TRAINER_PASSANTE_4                     920
 #define CAPO_PRIMO                             904
 #define CAPO_ULTIMO                            911
 
@@ -1035,7 +1041,7 @@
 //
 // Non da' nessun errore in compilazione: e' solo aritmetica che sfora.
 
-#define TRAINERS_COUNT_EMERALD     916
+#define TRAINERS_COUNT_EMERALD     921
 #define MAX_TRAINERS_COUNT_EMERALD 960   // 896 servono, 64 di margine
 
 #if IS_FRLG

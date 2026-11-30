@@ -13,6 +13,7 @@
 #include "constants/flags.h"
 #include "constants/opponents.h"
 #include "elite.h"
+#include "passanti.h"
 #include "event_data.h"
 #include "random.h"
 #include "sprite.h"
@@ -153,6 +154,9 @@ u16 SorteggiaGiornata(void)
         }
     }
 
+    // qualche posto va a uno sconosciuto (src/passanti.c)
+    MischiaPassanti();
+
     if (atto == ATTO_LEGA)
     {
         // Alla Lega non bussa piu' nessun ragazzino: solo gente che ha un
@@ -216,7 +220,8 @@ u16 SconfittaFatale(void)
     case ATTO_PALESTRA:
         return FALSE;                       // si perde e si va avanti
     case ATTO_TITOLO:
-        return chi >= PRIMO_CAPO_IN_FILA;   // solo chi viene per il posto
+        // solo chi viene per il posto (un passante no)
+        return chi >= PRIMO_CAPO_IN_FILA && chi != PASSANTE_IN_FILA;
     default:
         // ALLA LEGA CHIUNQUE. Entrando nell'atto III il gioco dice "da qui in
         // avanti ogni sconfitta e' l'ultima", e qui invece contava solo la

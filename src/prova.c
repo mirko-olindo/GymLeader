@@ -56,6 +56,13 @@ void ProvaElite(void)
     VarSet(VAR_ELITE_PERSO, 0);
 }
 
+extern u8 gPassantiForzati;
+
+void ProvaPassanti(void)
+{
+    gPassantiForzati = 1;
+}
+
 // VAR_0x8004: quale interruzione (INTERRUZIONE_*)
 void ProvaInterruzione(void)
 {

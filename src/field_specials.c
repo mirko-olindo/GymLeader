@@ -5795,7 +5795,7 @@ void SceltaSessoDalCorpo(void)
 {
     u32 aspetto = VarGet(VAR_ASPETTO);   // 1 Brendan, 2 May, 3 Red, 4 Leaf
 
-    gSaveBlock2Ptr->playerGender = (aspetto == 2 || aspetto == 4) ? FEMALE : MALE;
+    gSaveBlock2Ptr->playerGender = SessoDelCorpo(aspetto);
 }
 
 // Rifa' lo sprite del giocatore sul posto, cosi' il cambio si vede subito

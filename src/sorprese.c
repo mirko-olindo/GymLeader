@@ -25,6 +25,7 @@
 #include "text.h"
 #include "rivale.h"
 #include "sorprese.h"
+#include "field_player_avatar.h"
 #include "leggende.h"
 
 extern u8 gSorpresaForzata;
@@ -84,8 +85,7 @@ u16 SorpresaDelGiorno(void)
             FlagSet(FLAG_GIORNO_STORTO);
         if (s == SORPRESA_SPECCHIO)
         {
-            VarSet(VAR_OBJ_GFX_ID_D, ERagazza() ? OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
-                                                : OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL);
+            VarSet(VAR_OBJ_GFX_ID_D, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
             gSpecialVar_0x8009 = ERagazza() ? 2 : 1;
         }
         return s;
@@ -113,8 +113,7 @@ u16 SorpresaDelGiorno(void)
 
     if (AttoCorrente() != ATTO_LEGA && oggi >= SPECCHIO_DAL && (Random() % SPECCHIO_UNO_SU) == 0)
     {
-        VarSet(VAR_OBJ_GFX_ID_D, ERagazza() ? OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
-                                            : OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL);
+        VarSet(VAR_OBJ_GFX_ID_D, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
         gSpecialVar_0x8009 = ERagazza() ? 2 : 1;
         return SORPRESA_SPECCHIO;
     }

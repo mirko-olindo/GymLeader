@@ -32,5 +32,6 @@ void ModoPremioDopoLotta(void);
 void DaiStrumentoAlMon(void);
 void SostituisciConPremio(void);
 void ConsegnaSpecie(u32 specie, u32 livello, bool32 cromatico);
+u32 PescaSquadraDelTipo(const u8 *tipi, u32 quantiTipi, u16 *fuori, u32 quanti);
 
 #endif // GUARD_PREMIO_H

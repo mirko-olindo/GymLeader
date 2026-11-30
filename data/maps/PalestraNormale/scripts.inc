@@ -98,7 +98,10 @@ PalestraNormale_EventScript_Fila0::
 	call Palestra_EventScript_Spie
 	addobject 1
 @ tutti salgono dal primo posto: la fila e' avanzata
+@ un passante (49) entra come uno qualunque
+	goto_if_eq VAR_SFIDA_0, 49, PalestraNormale_EventScript_Fila0Normale
 	goto_if_ge VAR_SFIDA_0, 29, PalestraNormale_EventScript_Fila0Grande
+PalestraNormale_EventScript_Fila0Normale::
 	applymovement 1, PalestraNormale_Mov_Sale
 	goto PalestraNormale_EventScript_Fila0Salito
 PalestraNormale_EventScript_Fila0Grande::
@@ -138,7 +141,10 @@ PalestraNormale_EventScript_Fila1::
 	call Palestra_EventScript_Spie
 	addobject 2
 @ tutti salgono dal primo posto: la fila e' avanzata
+@ un passante (49) entra come uno qualunque
+	goto_if_eq VAR_SFIDA_1, 49, PalestraNormale_EventScript_Fila1Normale
 	goto_if_ge VAR_SFIDA_1, 29, PalestraNormale_EventScript_Fila1Grande
+PalestraNormale_EventScript_Fila1Normale::
 	applymovement 2, PalestraNormale_Mov_Sale
 	goto PalestraNormale_EventScript_Fila1Salito
 PalestraNormale_EventScript_Fila1Grande::
@@ -178,7 +184,10 @@ PalestraNormale_EventScript_Fila2::
 	call Palestra_EventScript_Spie
 	addobject 3
 @ tutti salgono dal primo posto: la fila e' avanzata
+@ un passante (49) entra come uno qualunque
+	goto_if_eq VAR_SFIDA_2, 49, PalestraNormale_EventScript_Fila2Normale
 	goto_if_ge VAR_SFIDA_2, 29, PalestraNormale_EventScript_Fila2Grande
+PalestraNormale_EventScript_Fila2Normale::
 	applymovement 3, PalestraNormale_Mov_Sale
 	goto PalestraNormale_EventScript_Fila2Salito
 PalestraNormale_EventScript_Fila2Grande::
@@ -218,7 +227,10 @@ PalestraNormale_EventScript_Fila3::
 	call Palestra_EventScript_Spie
 	addobject 4
 @ tutti salgono dal primo posto: la fila e' avanzata
+@ un passante (49) entra come uno qualunque
+	goto_if_eq VAR_SFIDA_3, 49, PalestraNormale_EventScript_Fila3Normale
 	goto_if_ge VAR_SFIDA_3, 29, PalestraNormale_EventScript_Fila3Grande
+PalestraNormale_EventScript_Fila3Normale::
 	applymovement 4, PalestraNormale_Mov_Sale
 	goto PalestraNormale_EventScript_Fila3Salito
 PalestraNormale_EventScript_Fila3Grande::
@@ -258,7 +270,10 @@ PalestraNormale_EventScript_Fila4::
 	call Palestra_EventScript_Spie
 	addobject 5
 @ tutti salgono dal primo posto: la fila e' avanzata
+@ un passante (49) entra come uno qualunque
+	goto_if_eq VAR_SFIDA_4, 49, PalestraNormale_EventScript_Fila4Normale
 	goto_if_ge VAR_SFIDA_4, 29, PalestraNormale_EventScript_Fila4Grande
+PalestraNormale_EventScript_Fila4Normale::
 	applymovement 5, PalestraNormale_Mov_Sale
 	goto PalestraNormale_EventScript_Fila4Salito
 PalestraNormale_EventScript_Fila4Grande::

@@ -1066,6 +1066,8 @@ Coda_EventScript_Faccia4_48::
 	setvar VAR_OBJ_GFX_ID_4, OBJ_EVENT_GFX_JUAN
 	goto Coda_EventScript_FatteFacce4
 Coda_EventScript_FatteFacce4::
+@ e i passanti: la loro faccia la sceglie src/passanti.c
+	special FacceDeiPassanti
 	return
 
 Coda_EventScript_RifaiFacce::
@@ -1090,6 +1092,7 @@ Coda_EventScript_RifaiFacce::
 
 Coda_EventScript_Sfida0::
 	copyvar VAR_0x8000, VAR_SFIDA_0
+	goto_if_eq VAR_0x8000, 49, Coda_EventScript_DuelloPassante0
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello0_0
 	goto_if_eq VAR_0x8000, 1, Coda_EventScript_Duello0_1
 	goto_if_eq VAR_0x8000, 2, Coda_EventScript_Duello0_2
@@ -1437,6 +1440,7 @@ Coda_EventScript_Duello0_48::
 
 Coda_EventScript_Sfida1::
 	copyvar VAR_0x8000, VAR_SFIDA_1
+	goto_if_eq VAR_0x8000, 49, Coda_EventScript_DuelloPassante1
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello1_0
 	goto_if_eq VAR_0x8000, 1, Coda_EventScript_Duello1_1
 	goto_if_eq VAR_0x8000, 2, Coda_EventScript_Duello1_2
@@ -1784,6 +1788,7 @@ Coda_EventScript_Duello1_48::
 
 Coda_EventScript_Sfida2::
 	copyvar VAR_0x8000, VAR_SFIDA_2
+	goto_if_eq VAR_0x8000, 49, Coda_EventScript_DuelloPassante2
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello2_0
 	goto_if_eq VAR_0x8000, 1, Coda_EventScript_Duello2_1
 	goto_if_eq VAR_0x8000, 2, Coda_EventScript_Duello2_2
@@ -2131,6 +2136,7 @@ Coda_EventScript_Duello2_48::
 
 Coda_EventScript_Sfida3::
 	copyvar VAR_0x8000, VAR_SFIDA_3
+	goto_if_eq VAR_0x8000, 49, Coda_EventScript_DuelloPassante3
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello3_0
 	goto_if_eq VAR_0x8000, 1, Coda_EventScript_Duello3_1
 	goto_if_eq VAR_0x8000, 2, Coda_EventScript_Duello3_2
@@ -2478,6 +2484,7 @@ Coda_EventScript_Duello3_48::
 
 Coda_EventScript_Sfida4::
 	copyvar VAR_0x8000, VAR_SFIDA_4
+	goto_if_eq VAR_0x8000, 49, Coda_EventScript_DuelloPassante4
 	goto_if_eq VAR_0x8000, 0, Coda_EventScript_Duello4_0
 	goto_if_eq VAR_0x8000, 1, Coda_EventScript_Duello4_1
 	goto_if_eq VAR_0x8000, 2, Coda_EventScript_Duello4_2
@@ -2831,6 +2838,8 @@ Coda_EventScript_Esito0::
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto0
 @ era un capopalestra? allora e' uno di meno fra quelli che
 @ possono toglierti la palestra
+@ un passante: niente tipi da aprire, niente posto da difendere
+	goto_if_eq VAR_SFIDA_0, 49, Palestra_EventScript_HaiVinto
 	goto_if_ge VAR_SFIDA_0, 41, Coda_EventScript_CapoBattuto0
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_0, 29, Palestra_EventScript_HaiVinto
@@ -2850,6 +2859,8 @@ Coda_EventScript_Esito1::
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto1
 @ era un capopalestra? allora e' uno di meno fra quelli che
 @ possono toglierti la palestra
+@ un passante: niente tipi da aprire, niente posto da difendere
+	goto_if_eq VAR_SFIDA_1, 49, Palestra_EventScript_HaiVinto
 	goto_if_ge VAR_SFIDA_1, 41, Coda_EventScript_CapoBattuto1
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_1, 29, Palestra_EventScript_HaiVinto
@@ -2869,6 +2880,8 @@ Coda_EventScript_Esito2::
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto2
 @ era un capopalestra? allora e' uno di meno fra quelli che
 @ possono toglierti la palestra
+@ un passante: niente tipi da aprire, niente posto da difendere
+	goto_if_eq VAR_SFIDA_2, 49, Palestra_EventScript_HaiVinto
 	goto_if_ge VAR_SFIDA_2, 41, Coda_EventScript_CapoBattuto2
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_2, 29, Palestra_EventScript_HaiVinto
@@ -2888,6 +2901,8 @@ Coda_EventScript_Esito3::
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto3
 @ era un capopalestra? allora e' uno di meno fra quelli che
 @ possono toglierti la palestra
+@ un passante: niente tipi da aprire, niente posto da difendere
+	goto_if_eq VAR_SFIDA_3, 49, Palestra_EventScript_HaiVinto
 	goto_if_ge VAR_SFIDA_3, 41, Coda_EventScript_CapoBattuto3
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_3, 29, Palestra_EventScript_HaiVinto
@@ -2907,6 +2922,8 @@ Coda_EventScript_Esito4::
 	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, Coda_EventScript_Caduto4
 @ era un capopalestra? allora e' uno di meno fra quelli che
 @ possono toglierti la palestra
+@ un passante: niente tipi da aprire, niente posto da difendere
+	goto_if_eq VAR_SFIDA_4, 49, Palestra_EventScript_HaiVinto
 	goto_if_ge VAR_SFIDA_4, 41, Coda_EventScript_CapoBattuto4
 @ era un Elite? allora hai appena aperto il suo tipo
 	goto_if_lt VAR_SFIDA_4, 29, Palestra_EventScript_HaiVinto
@@ -3065,7 +3082,7 @@ Coda_Text_Sfida2:
 	.string "Vengo da lontano apposta.$"
 
 Coda_Text_Sconfitta2:
-	.string "Sono venuto da lontano per questo. Ne valeva la pena.$"
+	.string "Sono venuto da lontano per questo.\nNe valeva la pena.$"
 
 Coda_Text_Sfida3:
 	.string "Passavo di qui. Facciamo due tiri.$"
@@ -3197,7 +3214,7 @@ Coda_Text_Sfida24:
 	.string "Li amo tutti. Anche i tuoi.$"
 
 Coda_Text_Sconfitta24:
-	.string "Li amo tutti. Anche i tuoi. Soprattutto adesso.$"
+	.string "Li amo tutti. Anche i tuoi.\nSoprattutto adesso.$"
 
 Coda_Text_Sfida25:
 	.string "Alla mia eta' si combatte per abitudine.$"
@@ -3335,11 +3352,123 @@ Coda_Text_Sfida47:
 	.string "Mio fratello resta a casa. Basto io.$"
 
 Coda_Text_Sconfitta47:
-	.string "Mio fratello aveva ragione a restare a casa.$"
+	.string "Mio fratello aveva ragione\na restare a casa.$"
 
 Coda_Text_Sfida48:
 	.string "Con eleganza, ti tolgo la palestra.$"
 
 Coda_Text_Sconfitta48:
 	.string "Con eleganza, mi ritiro.$"
+
+@ --- I PASSANTI: gente nuova ogni giorno (src/passanti.c) ---
+Coda_EventScript_DuelloPassante0::
+	setvar VAR_0x8004, 0
+	specialvar VAR_RESULT, DescriviPassante
+	call Coda_EventScript_DicePassante
+	closemessage
+	cleartrainerflag TRAINER_PASSANTE_0
+	trainerbattle_no_intro TRAINER_PASSANTE_0, Coda_Text_PassanteBattuto0
+	goto Coda_EventScript_Esito0
+
+Coda_EventScript_DuelloPassante1::
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, DescriviPassante
+	call Coda_EventScript_DicePassante
+	closemessage
+	cleartrainerflag TRAINER_PASSANTE_1
+	trainerbattle_no_intro TRAINER_PASSANTE_1, Coda_Text_PassanteBattuto1
+	goto Coda_EventScript_Esito1
+
+Coda_EventScript_DuelloPassante2::
+	setvar VAR_0x8004, 2
+	specialvar VAR_RESULT, DescriviPassante
+	call Coda_EventScript_DicePassante
+	closemessage
+	cleartrainerflag TRAINER_PASSANTE_2
+	trainerbattle_no_intro TRAINER_PASSANTE_2, Coda_Text_PassanteBattuto2
+	goto Coda_EventScript_Esito2
+
+Coda_EventScript_DuelloPassante3::
+	setvar VAR_0x8004, 3
+	specialvar VAR_RESULT, DescriviPassante
+	call Coda_EventScript_DicePassante
+	closemessage
+	cleartrainerflag TRAINER_PASSANTE_3
+	trainerbattle_no_intro TRAINER_PASSANTE_3, Coda_Text_PassanteBattuto3
+	goto Coda_EventScript_Esito3
+
+Coda_EventScript_DuelloPassante4::
+	setvar VAR_0x8004, 4
+	specialvar VAR_RESULT, DescriviPassante
+	call Coda_EventScript_DicePassante
+	closemessage
+	cleartrainerflag TRAINER_PASSANTE_4
+	trainerbattle_no_intro TRAINER_PASSANTE_4, Coda_Text_PassanteBattuto4
+	goto Coda_EventScript_Esito4
+
+Coda_EventScript_DicePassante::
+	goto_if_eq VAR_RESULT, 0, Coda_EventScript_DicePassante0
+	goto_if_eq VAR_RESULT, 1, Coda_EventScript_DicePassante1
+	goto_if_eq VAR_RESULT, 2, Coda_EventScript_DicePassante2
+	goto_if_eq VAR_RESULT, 3, Coda_EventScript_DicePassante3
+	goto_if_eq VAR_RESULT, 4, Coda_EventScript_DicePassante4
+	goto_if_eq VAR_RESULT, 5, Coda_EventScript_DicePassante5
+	return
+
+Coda_EventScript_DicePassante0::
+	msgbox Coda_Text_DicePassante0, MSGBOX_DEFAULT
+	return
+
+Coda_EventScript_DicePassante1::
+	msgbox Coda_Text_DicePassante1, MSGBOX_DEFAULT
+	return
+
+Coda_EventScript_DicePassante2::
+	msgbox Coda_Text_DicePassante2, MSGBOX_DEFAULT
+	return
+
+Coda_EventScript_DicePassante3::
+	msgbox Coda_Text_DicePassante3, MSGBOX_DEFAULT
+	return
+
+Coda_EventScript_DicePassante4::
+	msgbox Coda_Text_DicePassante4, MSGBOX_DEFAULT
+	return
+
+Coda_EventScript_DicePassante5::
+	msgbox Coda_Text_DicePassante5, MSGBOX_DEFAULT
+	return
+
+Coda_Text_DicePassante0:
+	.string "{STR_VAR_1}:\pHo sentito parlare bene di\nquesta palestra. Vediamo se e' vero!$"
+
+Coda_Text_DicePassante1:
+	.string "{STR_VAR_1}:\pPassavo di qui per caso.\nUna lotta veloce?$"
+
+Coda_Text_DicePassante2:
+	.string "{STR_VAR_1}:\pMi alleno da mesi per\nquesto momento!$"
+
+Coda_Text_DicePassante3:
+	.string "{STR_VAR_1}:\pIl mio amico ha perso qui.\nSono venuto a vendicarlo!$"
+
+Coda_Text_DicePassante4:
+	.string "{STR_VAR_1}:\pNon sono famoso, ma i miei\nPokemon si'!$"
+
+Coda_Text_DicePassante5:
+	.string "{STR_VAR_1}:\pUna vittoria in piu' per\nla mia collezione. Iniziamo!$"
+
+Coda_Text_PassanteBattuto0:
+	.string "Sconfitto, ma ne valeva la pena.\nTornero' piu' forte!$"
+
+Coda_Text_PassanteBattuto1:
+	.string "Accidenti! Racconteranno di te\nin tutta Hoenn.$"
+
+Coda_Text_PassanteBattuto2:
+	.string "Ok, ok, hai vinto tu.\nBella palestra, davvero.$"
+
+Coda_Text_PassanteBattuto3:
+	.string "Non me l'aspettavo cosi' forte.\nMi alleno e torno!$"
+
+Coda_Text_PassanteBattuto4:
+	.string "Ho perso... ma ho imparato\nqualcosa. Grazie!$"
 

@@ -729,3 +729,7 @@ const u16 gObjectEventPal_DivisaRedLeafColeottero[] = INCGFX_U16("graphics/objec
 const u16 gObjectEventPal_DivisaRedLeafVeleno[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_veleno.pal", ".gbapal");
 const u16 gObjectEventPal_DivisaRedLeafGhiaccio[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_ghiaccio.pal", ".gbapal");
 const u16 gObjectEventPal_DivisaRedLeafNormale[] = INCGFX_U16("graphics/object_events/palettes/divisa_red_leaf_normale.pal", ".gbapal");
+const u32 gObjectEventPic_Campeggiatore[] = INCGFX_U32("graphics/object_events/pics/people/campeggiatore.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Campeggiatrice[] = INCGFX_U32("graphics/object_events/pics/people/campeggiatrice.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Ragazza[] = INCGFX_U32("graphics/object_events/pics/people/ragazza.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Secchione[] = INCGFX_U32("graphics/object_events/pics/people/secchione.png", ".4bpp", "-mwidth 2 -mheight 4");

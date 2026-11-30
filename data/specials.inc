@@ -701,6 +701,9 @@ gSpecials::
 	def_special ProvaElite
 	def_special ProvaSorpresa
 	def_special ProvaInterruzione
+	def_special FacceDeiPassanti
+	def_special DescriviPassante
+	def_special ProvaPassanti
 	def_special QualeInterruzione
 	def_special PreparaAvvistamento
 	def_special SistemaLaSquadra, waitstate=1

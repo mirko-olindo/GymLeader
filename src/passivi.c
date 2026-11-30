@@ -12,6 +12,7 @@
 // E' la sfida al buio del progetto: senza staff non sai niente.
 
 #include "global.h"
+#include "passanti.h"
 #include "battle.h"
 #include "battle_scripts.h"
 #include "battle_util.h"
@@ -177,6 +178,8 @@ static u32 AllenatoreAlPosto(u32 k)
 {
     u32 v = VarGet(sPostiInFila[k < ARRAY_COUNT(sPostiInFila) ? k : 0]);
 
+    if (v == PASSANTE_IN_FILA)
+        return TRAINER_PASSANTE_0 + k;
     if (v >= PRIMO_CAPO_IN_FILA)
         return TRAINER_CAPO_1 + (v - PRIMO_CAPO_IN_FILA);
     return SFIDANTE_PRIMO + v;

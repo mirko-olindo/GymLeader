@@ -7,6 +7,7 @@
 // Pokemon.
 
 #include "global.h"
+#include "field_player_avatar.h"
 #include "sfondo.h"
 #include "battle_main.h"
 #include "bg.h"
@@ -59,7 +60,7 @@ enum {
 // con l'aspetto 1 arriva in palestra). Il guasto non e' il ritratto — l'ho
 // gia' messo in sicurezza — quindi sta piu' a fondo nei corpi di Kanto.
 // Meglio due che funzionano che quattro di cui due rompono la partita.
-#define N_CORPI      2
+#define N_CORPI      10
 #define N_TIPI       18
 #define N_TIPI_APERTI 6
 // DUE. Si combatte sempre in doppio, quindi la coppia di partenza e' la
@@ -107,12 +108,31 @@ struct Creazione
 static EWRAM_DATA struct Creazione sDati = {0};
 static struct Creazione *const sC = &sDati;
 
+// I CORPI. I primi due sono i protagonisti di Smeraldo, con la divisa del
+// tipo; gli altri sono allenatori del gioco e personaggi del pacco Helyut, coi
+// loro vestiti. VAR_ASPETTO li conta da 1: Brendan 1, May 2, (3 e 4 erano Red e
+// Leaf, che si schiantavano), poi dal 5. La tabella degli sprite in campo sta
+// in field_player_avatar.c (sCorpiCapopalestra), stesso ordine.
 static const u8 sNomiCorpi[N_CORPI][14] = {
-    _("BRENDAN"), _("MAY"),
+    _("BRENDAN"), _("MAY"), _("KARATEKA"), _("PSICHICO"), _("BELLEZZA"),
+    _("STREGA"), _("CHITARRISTA"), _("ESPLORATORE"), _("CAMPEGGIANTE"), _("SCOLARA"),
 };
 static const u8 sPicCorpi[N_CORPI] = {
-    TRAINER_PIC_BRENDAN, TRAINER_PIC_MAY,
+    TRAINER_PIC_BRENDAN, TRAINER_PIC_MAY, TRAINER_PIC_BLACK_BELT, TRAINER_PIC_PSYCHIC_M,
+    TRAINER_PIC_BEAUTY, TRAINER_PIC_HEX_MANIAC, TRAINER_PIC_GUITARIST,
+    TRAINER_PIC_RUIN_MANIAC, TRAINER_PIC_PICNICKER, TRAINER_PIC_LASS,
 };
+static const u8 sAspettoCorpi[N_CORPI] = { 1, 2, 5, 6, 7, 8, 9, 10, 11, 12 };
+
+static u32 CorpoDaAspetto(u32 aspetto)
+{
+    u32 i;
+
+    for (i = 0; i < N_CORPI; i++)
+        if (sAspettoCorpi[i] == aspetto)
+            return i;
+    return 0;
+}
 // I sei aperti stanno per primi. Gli altri si vedono ma non si scelgono:
 // e' la promessa della partita successiva, non un elenco morto.
 static const u8 sTipiScelti[N_TIPI] = {
@@ -411,10 +431,16 @@ static void DisegnaAvatar(void)
     sC->grande = CreateTrainerPicSprite(sPicCorpi[sC->avatar], TRUE, 120, 72, 8,
                                         TARGA_ALLENATORE(sPicCorpi[sC->avatar]));
     Scrivi(FIN_TITOLO, COMPOUND_STRING("Chi vedranno entrare?"), TRUE);
-    // niente nome sotto: "BRENDAN" o "MAY" non dicono niente, il nome
-    // tuo lo scegli al passo dopo
-    FillWindowPixelBuffer(FIN_NOME, PIXEL_FILL(0));
-    CopyWindowToVram(FIN_NOME, COPYWIN_GFX);
+    // sotto, a quale sei: con dieci corpi serve sapere quanti ne restano
+    {
+        u8 riga[16];
+
+        ConvertIntToDecimalStringN(riga, sC->avatar + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(riga, COMPOUND_STRING(" / "));
+        ConvertIntToDecimalStringN(gStringVar1, N_CORPI, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(riga, gStringVar1);
+        Scrivi(FIN_NOME, riga, TRUE);
+    }
     Scrivi(FIN_AIUTO, COMPOUND_STRING("{DPAD_LEFTRIGHT} scegli    {A_BUTTON} conferma"), TRUE);
 }
 
@@ -548,10 +574,10 @@ static void Task_Creazione(u8 taskId)
         {
             PlaySE(SE_SELECT);
             if (MODO_COLLAUDO) DebugPrintf("TAPPA 1: scelto avatar %d", sC->avatar);
-            VarSet(VAR_ASPETTO, sC->avatar + 1);
+            VarSet(VAR_ASPETTO, sAspettoCorpi[sC->avatar]);
             // il genere prima del nome: e' lui a decidere la faccia che
             // compare accanto alla tastiera
-            gSaveBlock2Ptr->playerGender = (sC->avatar == 1) ? FEMALE : MALE;
+            gSaveBlock2Ptr->playerGender = SessoDelCorpo(sAspettoCorpi[sC->avatar]);
             // Il cambio schermata NON si fa qui: si accende la dissolvenza e
             // ci pensa PASSO_NOME al fotogramma dopo. Farlo nello stesso
             // istante del tasto mandava tutto in crash.
@@ -738,7 +764,7 @@ void CB2_CreazioneCapopalestra(void)
     memset(sC, 0, sizeof(*sC));
     if (VarGet(VAR_ASPETTO) != 0)
     {
-        sC->avatar = VarGet(VAR_ASPETTO) - 1;
+        sC->avatar = CorpoDaAspetto(VarGet(VAR_ASPETTO));
         sC->passo = PASSO_TIPO;      // la faccia e il nome sono gia' scelti
     }
     else

@@ -276,9 +276,15 @@ static inline u16 GetPartnerIdFromTrainerId(u16 trainerId)
     return (trainerId - TRAINER_PARTNER(PARTNER_NONE));
 }
 
+bool32 TrainerEPassante(u32 trainerNum);
+const struct Trainer *StrutturaPassante(u32 trainerNum);
+
 static inline const struct Trainer *GetTrainerStructFromId(u16 trainerId)
 {
     if (gIsDebugBattle) return GetDebugAiTrainer();
+    // i passanti cambiano ogni giorno: la scheda la costruisce src/passanti.c
+    if (TrainerEPassante(trainerId))
+        return StrutturaPassante(trainerId);
     enum DifficultyLevel difficulty;
 
     if (IsPartnerTrainerId(trainerId))
