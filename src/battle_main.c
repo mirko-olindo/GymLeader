@@ -2313,7 +2313,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 
         ZeroPartyMons(party);
         for (i = 0; i < quanti; i++)
+        {
+            // CreateMon non da' mosse. Senza questo il rivale scendeva in
+            // campo con quattro caselle vuote e l'IA sapeva solo cambiare.
             CreateMon(&party[i], specie[i], 5, Random32(), OTID_STRUCT_RANDOM_NO_SHINY);
+            GiveMonInitialMoveset(&party[i]);
+        }
         ScalaSquadraSfidante(party, quanti, bonus + LivelliInPiuOggi(), trainerNum);
         return quanti;
     }
@@ -2377,6 +2382,13 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         ScalaSquadraSfidante(party, retVal, BONUS_DIFESA, trainerNum);
     }
     return retVal;
+}
+
+// Per i collaudi (test/capopalestra_squadre.c): la squadra vera di un
+// allenatore, come la costruirebbe una lotta.
+u8 CreaSquadraPerCollaudo(struct Pokemon *party, u16 trainerNum)
+{
+    return CreateNPCTrainerParty(party, trainerNum);
 }
 
 void CreateTrainerPartyForPlayer(void)

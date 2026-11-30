@@ -156,7 +156,11 @@ u32 SquadraPassante(struct Pokemon *party, u32 trainerNum)
 
     quanti = PescaSquadraDelTipo(c->tipi, 2, specie, quanti);
     for (i = 0; i < quanti; i++)
+    {
+        // CreateMon non da' mosse: senza, l'IA cambiava Pokemon per sempre
         CreateMon(&party[i], specie[i], 5, Random32(), OTID_STRUCT_RANDOM_NO_SHINY);
+        GiveMonInitialMoveset(&party[i]);
+    }
     return quanti;
 }
 
