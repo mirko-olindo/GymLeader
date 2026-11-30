@@ -17466,34 +17466,45 @@ AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / W
 Mugshot: Pink
 Starting Status: Trick Room Temporary
 
+Indeedee-F @ Sitrus Berry
+Ability: Psychic Surge
+Level: 8
+Calm Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Follow Me
+- Psychic
+- Helping Hand
+- Protect
+
 Hatterene @ Life Orb
 Ability: Magic Bounce
 Level: 8
+Shiny: Yes
 Quiet Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-- Trick Room
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Dazzling Gleam
-- Psychic
+- Psyshock
+- Mystical Fire
 - Protect
 
 Reuniclus @ Leftovers
 Ability: Magic Guard
-Level: 8
-Quiet Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-- Trick Room
-- Psychic
-- Focus Blast
-- Protect
-
-Gardevoir @ Choice Specs
 Level: 9
 Quiet Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Trick Room
+
+Gardevoir @ Gardevoirite
+Level: 10
+Modest Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Voice
 - Psychic
 - Moonblast
-- Mystical Fire
-- Trick
+- Protect
 
 === TRAINER_SFIDANTE_32 ===
 Name: JUSTINA
@@ -17553,32 +17564,44 @@ AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / W
 Mugshot: Blue
 Starting Status: Sea Of Fire Player Temporary
 
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 8
+Jolly Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Dragon Darts
+- Phantom Force
+- Will-O-Wisp
+- Protect
+
 Haxorus @ Life Orb
 Ability: Mold Breaker
 Level: 8
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Dragon Claw
-- Iron Head
-- Rock Slide
+- Close Combat
+- Poison Jab
 - Protect
 
-Goodra @ Assault Vest
-Level: 8
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Muddy Water
-- Dragon Pulse
-- Flamethrower
-- Sludge Bomb
-
-Dragapult @ Focus Sash
+Kommo-o @ Throat Spray
+Ability: Bulletproof
 Level: 9
-Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
-- Dragon Pulse
-- Thunderbolt
+Shiny: Yes
+Lonely Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Clanging Scales
+- Close Combat
+- Flamethrower
+- Protect
+
+Salamence @ Salamencite
+Level: 10
+Adamant Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double-Edge
+- Dragon Claw
+- Earthquake
 - Protect
 
 === TRAINER_SFIDANTE_34 ===
@@ -17592,34 +17615,44 @@ AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / W
 Mugshot: Yellow
 Starting Status: Rainbow Opponent Temporary
 
+Hitmontop @ Sitrus Berry
+Ability: Intimidate
+Level: 8
+Shiny: Yes
+Adamant Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Fake Out
+- Close Combat
+- Sucker Punch
+- Wide Guard
+
 Conkeldurr @ Flame Orb
 Ability: Guts
 Level: 8
 Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Mach Punch
 - Drain Punch
 - Knock Off
 - Protect
 
-Lucario @ Focus Sash
-Ability: Inner Focus
-Level: 8
-Jolly Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Close Combat
-- Bullet Punch
-- Extreme Speed
-- Protect
-
-Falinks @ Life Orb
-Ability: Defiant
+Hawlucha @ Sitrus Berry
+Ability: Unburden
 Level: 9
 Jolly Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- No Retreat
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Close Combat
-- Rock Slide
+- Acrobatics
+- Swords Dance
+- Detect
+
+Lucario @ Lucarionite
+Level: 10
+Timid Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
 - Protect
 
 === TRAINER_SFIDANTE_35 ===
@@ -17636,30 +17669,41 @@ Starting Status: Tailwind Opponent Temporary
 Talonflame @ Life Orb
 Ability: Gale Wings
 Level: 8
-Jolly Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Brave Bird
 - Flare Blitz
 - Tailwind
 - Protect
 
-Corviknight @ Leftovers
-Level: 8
-Impish Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
-- Iron Head
-- Roost
-- Protect
-
 Togekiss @ Sitrus Berry
 Ability: Serene Grace
-Level: 9
+Level: 8
+Shiny: Yes
 Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Air Slash
 - Dazzling Gleam
 - Follow Me
+- Protect
+
+Corviknight @ Leftovers
+Ability: Mirror Armor
+Level: 9
+Impish Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Brave Bird
+- Iron Head
+- Bulk Up
+- Roost
+
+Pidgeot @ Pidgeotite
+Level: 10
+Timid Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hurricane
+- Heat Wave
+- U-turn
 - Protect
 
 === TRAINER_SFIDANTE_36 ===
@@ -17673,11 +17717,22 @@ AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / W
 Mugshot: Yellow
 Starting Status: Swamp Player Temporary
 
-Excadrill @ Focus Sash
-Ability: Mold Breaker
+Hippowdon @ Leftovers
+Ability: Sand Stream
 Level: 8
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Shiny: Yes
+Impish Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- High Horsepower
+- Slack Off
+- Stealth Rock
+- Protect
+
+Excadrill @ Focus Sash
+Ability: Sand Rush
+Level: 8
+Jolly Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - High Horsepower
 - Iron Head
 - Rock Slide
@@ -17685,21 +17740,20 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Mudsdale @ Leftovers
 Ability: Stamina
-Level: 8
-Brave Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Level: 9
+Adamant Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - High Horsepower
-- Body Press
 - Heavy Slam
+- Rock Slide
 - Protect
 
-Garchomp @ Life Orb
-Ability: Rough Skin
-Level: 9
+Garchomp @ Garchompite
+Level: 10
 Jolly Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Dragon Claw
-- Stomping Tantrum
+- High Horsepower
 - Rock Slide
 - Protect
 
@@ -17717,32 +17771,42 @@ Starting Status: Stealth Rock Player
 Gigalith @ Leftovers
 Ability: Sand Stream
 Level: 8
-Sassy Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Adamant Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Rock Slide
-- Body Press
-- Wide Guard
+- Heavy Slam
+- Stealth Rock
+- Protect
+
+Aerodactyl @ Focus Sash
+Ability: Unnerve
+Level: 8
+Shiny: Yes
+Jolly Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Rock Slide
+- Dual Wingbeat
+- Tailwind
 - Protect
 
 Coalossal @ Weakness Policy
-Ability: Flame Body
-Level: 8
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Heat Wave
+Ability: Steam Engine
+Level: 9
+Quiet Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Rock Slide
-- Body Press
+- Heat Wave
+- Will-O-Wisp
 - Protect
 
-Tyranitar @ Assault Vest
-Ability: Sand Stream
-Level: 9
+Tyranitar @ Tyranitarite
+Level: 10
 Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Rock Slide
 - Crunch
-- Stomping Tantrum
-- Ice Punch
+- High Horsepower
+- Protect
 
 === TRAINER_SFIDANTE_38 ===
 Name: NINO
@@ -17755,32 +17819,44 @@ AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / W
 Mugshot: Green
 Starting Status: Sticky Web Player
 
-Golisopod @ Focus Sash
+Galvantula @ Focus Sash
+Ability: Compound Eyes
 Level: 8
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- First Impression
-- Liquidation
-- Sucker Punch
+Timid Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Thunder
+- Bug Buzz
+- Electroweb
 - Protect
 
-Scizor @ Life Orb
-Ability: Technician
+Golisopod @ Life Orb
+Ability: Emergency Exit
 Level: 8
 Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bullet Punch
-- Dual Wingbeat
-- U-turn
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- First Impression
+- Liquidation
+- Leech Life
 - Protect
 
 Volcarona @ Leftovers
+Ability: Flame Body
 Level: 9
+Shiny: Yes
 Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Quiver Dance
-- Heat Wave
+- Fiery Dance
 - Bug Buzz
+- Protect
+
+Scizor @ Scizorite
+Level: 10
+Adamant Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Bullet Punch
+- X-Scissor
+- Swords Dance
 - Protect
 
 === TRAINER_SFIDANTE_39 ===
@@ -17798,41 +17874,41 @@ Amoonguss @ Rocky Helmet
 Ability: Regenerator
 Level: 8
 Calm Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Spore
 - Rage Powder
-- Pollen Puff
+- Sludge Bomb
 - Protect
 
 Salazzle @ Focus Sash
 Ability: Corrosion
 Level: 8
 Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sludge Bomb
-- Flamethrower
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Fake Out
 - Toxic
-- Protect
-
-Dragalge @ Life Orb
-Ability: Adaptability
-Level: 8
-Modest Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
 - Sludge Bomb
-- Dragon Pulse
-- Hydro Pump
-- Protect
 
 Toxapex @ Black Sludge
 Ability: Regenerator
 Level: 9
+Shiny: Yes
 Bold Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Scald
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Baneful Bunker
-- Haze
 - Toxic
+- Scald
+- Recover
+
+Gengar @ Gengarite
+Level: 10
+Timid Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sludge Bomb
+- Shadow Ball
+- Focus Blast
+- Protect
 
 === TRAINER_SFIDANTE_40 ===
 Name: GELA
@@ -17845,33 +17921,44 @@ AI: Check Bad Move / Try To Faint / Check Viability / HP Aware / Try To 2HKO / W
 Mugshot: Blue
 Starting Status: Misty Terrain Temporary
 
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 8
+Shiny: Yes
+Timid Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Aurora Veil
+- Blizzard
+- Moonblast
+- Protect
+
 Froslass @ Focus Sash
 Ability: Cursed Body
 Level: 8
 Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Icy Wind
 - Shadow Ball
-- Destiny Bond
-- Protect
-
-Weavile @ Life Orb
-Level: 8
-Jolly Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Icicle Crash
-- Knock Off
-- Ice Shard
+- Will-O-Wisp
 - Protect
 
 Baxcalibur @ Loaded Dice
 Ability: Thermal Exchange
 Level: 9
 Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Icicle Spear
-- Dragon Claw
+- Glaive Rush
 - Ice Shard
+- Protect
+
+Glalie @ Glalitite
+Level: 10
+Adamant Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double-Edge
+- Ice Shard
+- Crunch
 - Protect
 
 === TRAINER_SFIDANTE_41 ===
@@ -17888,41 +17975,41 @@ Starting Status: Magic Room Temporary
 Obstagoon @ Flame Orb
 Ability: Guts
 Level: 8
-Jolly Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Facade
+- Obstruct
 - Knock Off
 - Close Combat
-- Obstruct
 
 Bewear @ Assault Vest
 Ability: Fluffy
 Level: 8
 Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Drain Punch
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Double-Edge
-- Darkest Lariat
+- Drain Punch
 - Ice Punch
+- Rock Slide
 
-Snorlax @ Leftovers
-Ability: Thick Fat
-Level: 9
-Brave Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-- Body Slam
-- Heavy Slam
-- High Horsepower
-- Protect
-
-Ursaring @ Flame Orb
+Ursaluna @ Flame Orb
 Ability: Guts
 Level: 9
-Adamant Nature
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Shiny: Yes
+Brave Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Facade
-- Close Combat
-- Crunch
+- Headlong Rush
+- Rock Slide
+- Protect
+
+Kangaskhan @ Kangaskhanite
+Level: 10
+Adamant Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fake Out
+- Double-Edge
+- Sucker Punch
 - Protect
 
 === TRAINER_CAPO_1 ===

@@ -163,6 +163,16 @@ u16 FotografoTasti(void)
     // A ogni 10 fotogrammi; Start ogni tanto per titolo e menu all'inizio;
     // B di rado, per uscire dai menu dove A porta per sbaglio (squadra,
     // riepilogo).
+    // in lotta i suoi Pokemon non cadono mai: il veleno, la confusione e il
+    // danno minimo li portavano a KO, e il menu del cambio lo incastrava
+    if (gMain.inBattle)
+    {
+        u32 b;
+
+        for (b = 0; b < gBattlersCount; b++)
+            if (GetBattlerSide(b) == B_SIDE_PLAYER && gBattleMons[b].hp != 0)
+                gBattleMons[b].hp = gBattleMons[b].maxHP;
+    }
     // In lotta ma in un altro menu. Se e' la squadra dopo un KO bisogna
     // scegliere: giu' e A (sul primo in piedi, poi "in campo"). Se ci si e'
     // finiti per sbaglio (borsa), ogni tanto B fa uscire.
@@ -202,10 +212,11 @@ u16 FotografoTasti(void)
 scatto:
     // le lotte si fotografano di rado: le foto servono ai momenti fra una
     // lotta e l'altra (mattina, bacheca, premi, pausa)
-    if (f % FOTO_OGNI == 45 && (!gMain.inBattle || (f / FOTO_OGNI) % 6 == 0))
+    // (nella scena 3, quella degli Elite, le lotte si fotografano tutte)
+    if (f % FOTO_OGNI == 45 && (!gMain.inBattle || gFotografo == 3 || (f / FOTO_OGNI) % 6 == 0))
     {
         Scatta();
-        if (++sFoto >= FOTO_MASSIMO)
+        if (++sFoto >= (gFotografo == 3 ? FOTO_MASSIMO * 3 : FOTO_MASSIMO))
         {
             register u32 codice asm("r0") = 0;
             asm volatile("swi 0x3" :: "r" (codice));

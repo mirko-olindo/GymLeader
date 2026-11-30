@@ -1,6 +1,7 @@
 #include "global.h"
 #include "sorprese.h"
 #include "fotografo.h"
+#include "atti.h"
 #include "overworld.h"
 #include "creazione.h"
 #include "palestre.h"
@@ -1972,7 +1973,7 @@ void CB2_NuovaPartitaConCreazione(void)
         if (FotografoAcceso())
             ScriptGiveMon(SPECIES_PONYTA, 5, ITEM_NONE);
         // scena 2: a meta' corsa, per vedere rivale, pubblico, voce, traguardi
-        if (FotografoScena() == 2)
+        if (FotografoScena() >= 2)
         {
             u32 i, liv = 30;
 
@@ -1990,6 +1991,9 @@ void CB2_NuovaPartitaConCreazione(void)
             VarSet(VAR_RISPETTO, 90);
             VarSet(VAR_VITTORIE, 9);
             VarSet(VAR_ELITE_BATTUTI, 1);
+            // saltando l'apertura del primo giorno la fila non si sorteggia:
+            // tutti i posti a zero, sempre lo stesso sfidante
+            SorteggiaGiornata();
         }
         if (COLLAUDO_TORNEO)
         {

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/opponents.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -61,6 +62,79 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
 {
     [DIFFICULTY_NORMAL] =
     {
+        // GLI ELITE parlano in lotta: quando megaevolvono, quando entra
+        // l'ultimo, quando sono alle strette. Sono la fine della giornata.
+        [TRAINER_SFIDANTE_30] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Abomasnow, fai nevicare\nsulla mia radura!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("L'ultimo seme e' il piu'\nduro da sradicare.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Le radici tengono.\nAncora un poco.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_31] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("L'avevo sognato: Gardevoir\nche risplende cosi'.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Questa parte del futuro\nnon te l'avevo detta.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Strano... nel sogno\nfiniva in un altro modo.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_32] =
+        {
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Greninja.\nAdesso si fa sul serio.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("...{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_33] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Salamence! Mostragli\nil cielo da vicino.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Adesso alza gli occhi.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Un drago non cade.\nAl massimo atterra.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_34] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Lucario! Senti l'aura?\nE' ora di chiudere.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Ultima serie.\nLa piu' dura.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Ancora una ripetizione!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_35] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Pidgeot! Prendi il vento\ne non lasciarlo piu'.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Il vento gira.\nSempre a mio favore.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Una corrente contraria.\nSuccede.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_36] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Garchomp! Scava fino a\nsvegliare chi dorme!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Sotto i tuoi piedi c'e'\nancora qualcosa.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("La terra trema.\nIo no.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_37] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Tyranitar! Questa e'\nla parete piu' dura.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Ultimo appiglio.\nNon mollo.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Ho visto cime crollare.\nNon questa.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_38] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Scizor! Le chele,\nadesso!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Dodici zampe... no, due\nchele. Bastano.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Shhh... respira ancora.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_39] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Gengar!\nGhghghghghgh!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Ti e' caduto anche\nquesto, mi sa.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Ehm... ops.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_40] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Glalie! Raffreddiamo\nun po' questa stanza.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Finalmente un po'\ndi fresco.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Si sta sciogliendo\nqualcosa. Non io.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SFIDANTE_41] =
+        {
+            [TRAINER_SLIDE_MEGA_EVOLUTION] = COMPOUND_STRING("Kangaskhan! Mamma e figlio:\ndoppio allenamento!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_SWITCHIN] = COMPOUND_STRING("Ultimo set.\nMassimo carico!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_LAST_LOW_HP] = COMPOUND_STRING("Brucia! Vuol dire\nche funziona!{PAUSE_UNTIL_PRESS}"),
+        },
     },
 };
 

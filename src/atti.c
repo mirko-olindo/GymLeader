@@ -14,6 +14,7 @@
 #include "constants/opponents.h"
 #include "elite.h"
 #include "passanti.h"
+#include "fotografo.h"
 #include "event_data.h"
 #include "random.h"
 #include "sprite.h"
@@ -196,6 +197,12 @@ u16 SorteggiaGiornata(void)
         capo = CapoDelGiorno();
         if (capo < QUANTI_CAPI)
             VarSet(VAR_SFIDA_4, PRIMO_CAPO_IN_FILA + capo);
+    }
+    // il fotografo, scena 3: due Elite in testa, per vedere Mega e battute
+    if (FotografoScena() == 3)
+    {
+        VarSet(VAR_SFIDA_0, PRIMO_ELITE_IN_FILA + 3);    // DRAGO, Mega Salamence
+        VarSet(VAR_SFIDA_1, PRIMO_ELITE_IN_FILA + 11);   // PEPO, Mega Kangaskhan
     }
     if (MODO_COLLAUDO)
         DebugPrintf("GIORNATA: atto %d, fila %d %d %d %d %d", atto,

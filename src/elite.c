@@ -17,6 +17,7 @@
 #include "text.h"
 #include "atti.h"
 #include "traguardi.h"
+#include "fotografo.h"
 extern u8 gEliteForzato;
 
 // Una flag per tipo. La tabella invece di FLAG_TIPO_00 + i: gli indirizzi
@@ -174,4 +175,10 @@ void ProvaEliteInTesta(void)
 #if PROVA_ELITE_SUBITO
     VarSet(VAR_SFIDA_0, VarGet(VAR_SFIDA_4));
 #endif
+    // il fotografo, scena 3: anche il primo giorno, due Elite in testa
+    if (FotografoScena() == 3)
+    {
+        VarSet(VAR_SFIDA_0, PRIMO_ELITE_IN_FILA + 3);    // DRAGO
+        VarSet(VAR_SFIDA_1, PRIMO_ELITE_IN_FILA + 11);   // PEPO
+    }
 }
